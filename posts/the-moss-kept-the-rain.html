@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The moss kept the rain — Ben Miller</title>
+    <meta name="description" content="Above Hebden Bridge, a moorland model called Flush tells a crew where to block every old drainage ditch. A woman who has been flooded three times keeps a rain gauge in her yard, and her grandson learns the hill from the gamekeeper who never wanted the work.">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+
+
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500&family=Caveat:wght@500;600&display=swap");
+
+      :root {
+        --night: #181410;
+        --ink: #eee6d4;
+        --mute: #9a8e7c;
+        --cream: #f2ead8;
+        --gold: #e0b050;
+        --yolk: #f0c86a;
+        --leaf: #3a7a44;
+        --cool: #6a9aa0;
+        --ember: #c45a30;
+        --alert: #a83828;
+        --bark: #4a3220;
+        --lamp: #ffe8c0;
+        --steel: #8a9a90;
+      }
+
+      html { background: var(--night); }
+
+      body.story-page {
+        margin: 0;
+        background: var(--night);
+        color: var(--ink);
+        font-family: Karla, system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .paint, .fog, .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .paint {
+        background:
+          radial-gradient(ellipse 52% 32% at 80% 6%, rgba(220, 160, 70, 0.16), transparent 60%),
+          radial-gradient(ellipse 46% 28% at 10% 20%, rgba(80, 120, 70, 0.12), transparent 58%),
+          radial-gradient(ellipse 42% 26% at 28% 88%, rgba(140, 80, 40, 0.09), transparent 60%),
+          radial-gradient(ellipse 36% 22% at 88% 76%, rgba(90, 140, 130, 0.07), transparent 60%),
+          linear-gradient(180deg, #221c16 0%, #1a1510 36%, #14110e 70%, #100e0c 100%);
+        animation: paint-breathe 44s ease-in-out infinite alternate;
+      }
+
+      .fog {
+        background:
+          radial-gradient(ellipse 90% 24% at 50% 100%, rgba(180, 210, 220, 0.06), transparent 70%),
+          linear-gradient(90deg, transparent, rgba(200, 220, 230, 0.03), transparent);
+        animation: fog-drift 60s linear infinite alternate;
+      }
+
+      .grain {
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+      }
+
+      .story {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.4rem 8rem;
+      }
+
+      .story-top { margin-bottom: 0; }
+
+      .story a.wordmark {
+        color: #d4dcd8;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .hero { margin: 2.6rem 0 3.4rem; }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        font-weight: 600;
+        font-style: italic;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--cream);
+        text-shadow: 0 0 40px rgba(220, 160, 70, 0.28), 0 0 2px rgba(255, 220, 160, 0.30);
+        margin: 1.8rem 0 0.6rem;
+      }
+
+      .hero time {
+        display: block;
+        color: var(--mute);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .prose {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.28rem;
+        font-weight: 500;
+        line-height: 1.72;
+        color: #ece4d4;
+      }
+
+      .prose p { margin: 0; }
+      .prose p + p { margin-top: 1.35rem; }
+      .prose em { font-style: italic; color: #d48a52; }
+      .prose strong { font-weight: 700; color: #f0e4c8; }
+
+      hr.break {
+        border: 0;
+        width: 4.6rem;
+        height: 0.7rem;
+        margin: 3rem auto;
+        background:
+          radial-gradient(circle, rgba(224, 176, 80, 0.95) 0 1.5px, rgba(200, 140, 60, 0.3) 2.5px, transparent 4px) center / 1.55rem 100% repeat-x;
+        filter: drop-shadow(0 0 6px rgba(200, 140, 60, 0.4));
+        opacity: 0.85;
+      }
+      hr.break.lead { margin-bottom: 0; }
+
+      .scene {
+        position: relative;
+        margin: 3rem -0.4rem 3.4rem;
+        min-height: 16rem;
+        border-radius: 0.4rem;
+        overflow: hidden;
+        isolation: isolate;
+        background: #16120e;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(200, 160, 80, 0.14);
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .scene.tall { min-height: 20rem; height: 20rem; }
+
+      .scene::after, .moss-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 84% 74% at 50% 46%, transparent 56%, rgba(12, 8, 4, 0.62) 100%),
+          repeating-linear-gradient(112deg, rgba(255, 240, 220, 0.018) 0 2px, transparent 2px 7px),
+          repeating-linear-gradient(24deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 5px);
+      }
+
+      .scene > *, .moss-hero > * { position: absolute; }
+
+      .brush { border-radius: 50%; filter: blur(16px); }
+      .stroke { border-radius: 50%; filter: blur(5px); z-index: 25; mix-blend-mode: soft-light; }
+      .stroke.t1 { left: -6%; top: 8%; width: 56%; height: 9%; background: rgba(170, 195, 230, 0.14); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; top: 44%; width: 48%; height: 7%; background: rgba(255, 180, 110, 0.12); transform: rotate(8deg); }
+      .stroke.t3 { left: 16%; bottom: 7%; width: 54%; height: 6%; background: rgba(120, 150, 190, 0.14); transform: rotate(-3deg); }
+
+      .label {
+        left: 0; right: 0; bottom: 4.5%;
+        z-index: 28;
+        text-align: center;
+        font-family: Karla, system-ui, sans-serif;
+        font-size: 0.5rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(244, 234, 214, 0.88);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+
+
+
+      .hero .dek { font-size: 1.15em; line-height: 1.5; opacity: .82; margin: .4em 0 .8em; }
+      .moss-hero .label, .scene.ms .label { color: rgba(255, 248, 230, .98); text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 10px rgba(0,0,0,.8), 0 0 18px rgba(0,0,0,.6); }
+
+      .moss-hero { position: relative; height: 26rem; margin: 0 -.4rem; border-radius: .5rem; overflow: hidden; isolation: isolate; container-type: size;
+        box-shadow: 0 34px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(200,160,80,.16); background: #1a1610; }
+      .moss-hero > * { position: absolute; }
+      .scene.ms { background: #16120e; container-type: size; }
+
+      .sky { inset: 0; background: linear-gradient(180deg, #4a5a62 0%, #7a8a88 48%, #c4b090 100%); }
+      .sky.dusk { background: linear-gradient(180deg, #3a3230 0%, #6a5040 50%, #c49a60 100%); }
+      .sky.firewet { background: linear-gradient(180deg, #3a4a50 0%, #6a7a78 42%, #a8b0a0 100%); }
+      .sky.fire { background: linear-gradient(180deg, #2a201c 0%, #5a3a28 40%, #8a5040 100%); }
+      .sky.night { background: linear-gradient(180deg, #1a1c22 0%, #2a3238 60%, #3a4448 100%); }
+      .sky.paper { background: linear-gradient(180deg, #2a241c, #1c1814 70%, #16120e); }
+      .sky.room { background: linear-gradient(180deg, #2a2620, #1c1a16); }
+      .sky.storm { background: linear-gradient(180deg, #2a3036 0%, #3a4448 50%, #4a5450 100%); }
+
+      /* moss skin: green rust crimson gold over black peat */
+      .hill { z-index: 2; left: 0; right: 0; bottom: 0; width: 100%; height: 70%;
+        background:
+          radial-gradient(circle, #c46a38 0 .7cqw, transparent .9cqw) 0 0 / 7cqw 6.2cqw,
+          radial-gradient(circle, #3a7a44 0 .9cqw, transparent 1.2cqw) 3cqw 2cqw / 8cqw 7cqw,
+          radial-gradient(circle, #a83828 0 .6cqw, transparent .85cqw) 5cqw 1cqw / 6.5cqw 6cqw,
+          radial-gradient(circle, #e0b050 0 .55cqw, transparent .8cqw) 1.5cqw 4cqw / 7.5cqw 6.8cqw,
+          radial-gradient(circle, #5a8a4a 0 .8cqw, transparent 1.1cqw) 4cqw 3cqw / 9cqw 8cqw,
+          linear-gradient(180deg, #4a3a28 0%, #2a1e14 42%, #1a1410 100%);
+        clip-path: polygon(0 12%, 14% 6%, 30% 12%, 48% 3%, 66% 10%, 84% 2%, 100% 8%, 100% 100%, 0 100%); }
+      .flush { z-index: 3; background: linear-gradient(180deg, rgba(160,200,130,.2), rgba(150,196,130,.7) 40%, rgba(120,170,110,.8));
+        clip-path: polygon(38% 0, 62% 0, 78% 100%, 22% 100%);
+        filter: blur(.15cqw);
+        box-shadow: 0 0 3cqw rgba(180,220,150,.25); }
+      .pool { z-index: 4; border-radius: 50%;
+        background: linear-gradient(180deg, #8aa0a8, #4a6a70);
+        box-shadow: inset 0 -.3cqw .5cqw rgba(255,255,255,.25), 0 .3cqw .6cqw rgba(0,0,0,.3); }
+      .pool.full { box-shadow: inset 0 -.3cqw .5cqw rgba(255,255,255,.35), 0 0 .8cqw rgba(140,180,170,.25); }
+
+      .sill { left: 0; right: 0; bottom: 0; height: 18%; z-index: 2;
+        background: linear-gradient(180deg, #4a3e32, #2e261e); }
+      .peat { left: 0; right: 0; bottom: 0; height: 24%; z-index: 2;
+        background: linear-gradient(180deg, #3a2a1c, #1c1610); }
+
+      /* exercise books */
+      .book { z-index: 6; background: #3a6a48; border-radius: .25cqw .6cqw .6cqw .25cqw;
+        box-shadow: 0 .5cqw 1cqw rgba(0,0,0,.35), inset -0.4cqw 0 0 rgba(0,0,0,.12); }
+      .book.thin { background: #4a7a58; }
+      .book.amber { background: #c4a060; }
+      .book .page { position: absolute; left: 12%; right: 10%; top: 10%; bottom: 10%;
+        background: #efe8d4; box-shadow: inset 0 0 0 .15cqw rgba(80,60,30,.08); }
+
+      /* grip map */
+      .map { position: relative; z-index: 5; background: #3a3228;
+        box-shadow: inset 0 0 0 .3cqw rgba(200,180,120,.08); overflow: hidden; clip-path: inset(0); }
+      .grips { position: absolute; inset: 8% 6%; overflow: hidden; contain: paint; }
+      .grips i { position: absolute; height: .45cqw; background: #4a8aaa; border-radius: .2cqw;
+        box-shadow: 0 0 .3cqw rgba(74,138,170,.35); }
+
+      /* work dots */
+      .dots { z-index: 5; display: grid; grid-template-columns: repeat(14, 2cqw); gap: 2.6cqw 1.2cqw; align-content: center; justify-content: center; }
+      .dots.row { display: flex; flex-wrap: nowrap; gap: .7cqw; align-items: center; justify-content: center; }
+      .dots.mark { grid-template-columns: repeat(4, 3.4cqw); gap: 1.2cqw; }
+      .dots.mark i { width: 3.4cqw; height: 3.4cqw; box-shadow: 0 0 0 .28cqw rgba(234,224,200,.4), 0 0 .6cqw rgba(58,122,68,.45); }
+      .dots i { position: relative; width: 2.1cqw; height: 2.1cqw; border-radius: 50%; background: #3a7a44;
+        box-shadow: 0 0 .4cqw rgba(58,122,68,.3); }
+      .dots i.or { background: #c45a30; box-shadow: 0 0 .6cqw rgba(196,90,48,.4); }
+      .dots i.d::after { content: "D"; position: absolute; left: 50%; top: 115%; transform: translateX(-50%);
+        font-family: Karla, system-ui, sans-serif; font-size: 1.45cqw; letter-spacing: 0; color: #d0ccc4;
+        text-shadow: 0 1px 2px rgba(0,0,0,.8); text-transform: none; }
+
+      /* hydrograph */
+      .graph { z-index: 5; background: #1a1612; box-shadow: inset 0 0 0 .3cqw rgba(200,180,120,.08); }
+      .graph .trace { position: absolute; left: 8%; right: 8%; bottom: 18%; height: 64%; }
+      .graph .trace b, .graph .trace g { position: absolute; left: 0; right: 0; bottom: 0; top: 0; }
+      /* grey: slow afternoon rise then a cliff after dark */
+      .graph .trace b { background: #8a8680; clip-path: polygon(0 88%, 18% 78%, 32% 70%, 42% 66%, 48% 18%, 58% 14%, 72% 28%, 88% 50%, 100% 62%, 100% 66%, 88% 54%, 72% 32%, 58% 18%, 48% 22%, 42% 70%, 32% 74%, 18% 82%, 0 92%); }
+      /* blue: rises longer, peaks later and lower */
+      .graph .trace g { background: #4a8aaa; clip-path: polygon(0 90%, 16% 82%, 30% 72%, 46% 58%, 62% 42%, 78% 32%, 88% 30%, 100% 34%, 100% 38%, 88% 34%, 78% 36%, 62% 46%, 46% 62%, 30% 76%, 16% 86%, 0 94%); opacity: .95; }
+
+      .gauge { position: absolute; z-index: 6; width: 3.2cqw; background: linear-gradient(90deg, #5a8a92, #8ab0b4 40%, #4a7a82);
+        border-radius: 0 0 1.4cqw 1.4cqw; box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.3); }
+      .gauge::before { content: ""; position: absolute; left: -20%; right: -20%; top: -1.2cqw; height: 2cqw;
+        background: #c4a060; border-radius: 50%; box-shadow: 0 .2cqw .4cqw rgba(0,0,0,.25); }
+      .gauge.plastic { background: linear-gradient(90deg, #6a8a86, #a0c0b8 40%, #5a7a76);
+        border-radius: 0 0 1.2cqw 1.2cqw; }
+      .gauge.plastic::before { background: #8aa8a4; }
+      .post { position: absolute; z-index: 5; width: 1cqw; background: #4a3a28; }
+
+      /* fire / wet line */
+      .firedry { z-index: 3; background: linear-gradient(90deg, #8a3a28, #c45a30 70%, #a84828);
+        clip-path: polygon(0 0, 58% 0, 54% 18%, 60% 36%, 52% 55%, 58% 72%, 50% 100%, 0 100%); }
+      .firewet { z-index: 3; background: linear-gradient(90deg, #2a5a4a, #3a7a5a);
+        clip-path: polygon(54% 0, 100% 0, 100% 100%, 50% 100%, 58% 72%, 52% 55%, 60% 36%, 54% 18%); }
+      .flame { z-index: 5; background: #e07030;
+        clip-path: polygon(0 100%, 8% 60%, 18% 80%, 30% 40%, 42% 70%, 55% 20%, 68% 55%, 80% 10%, 92% 45%, 100% 100%);
+        filter: blur(.15cqw); }
+      .tongue { z-index: 6; background: #d45a28;
+        clip-path: polygon(0 40%, 40% 20%, 100% 45%, 80% 80%, 20% 85%); }
+
+      .phone { z-index: 7; background: #1a1c1e; border-radius: .8cqw;
+        box-shadow: 0 .5cqw 1.2cqw rgba(0,0,0,.45), inset 0 0 0 .35cqw #2a2e32; }
+      .phone .screen { position: absolute; left: 8%; right: 8%; top: 10%; bottom: 10%; background: #0e1210; border-radius: .3cqw; }
+      .phone .msg { position: absolute; left: 8%; right: 8%; top: 30%; font-family: Karla, system-ui, sans-serif;
+        font-size: 1.7cqw; line-height: 1.4; color: #e8e0c8; text-align: center; text-shadow: none;
+        letter-spacing: .01em; text-transform: none; }
+
+      /* river wall */
+      .wall { z-index: 5; background: #4a4e50;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 .4cqw .8cqw rgba(0,0,0,.3); }
+      .river { z-index: 4; background: linear-gradient(180deg, #3a4038, #2a2e28 40%, #1c1e1a);
+        box-shadow: inset 0 1px 0 rgba(180,190,170,.15); }
+      .slop { z-index: 6; background: rgba(60,70,60,.7); border-radius: 40%; }
+
+      .step { z-index: 5; background: #5a5248; }
+
+      /* diary card */
+      .leaf { z-index: 6; background: #efe8d4; box-shadow: 0 .5cqw 1.2cqw rgba(0,0,0,.35);
+        transform: rotate(-2deg); }
+      .leaf .hand { position: absolute; left: 8%; right: 8%; top: 12%; font-family: Karla, system-ui, sans-serif;
+        font-variant-numeric: lining-nums; font-size: 1.7cqw; line-height: 1.45; color: #2a3a6a; text-shadow: none;
+        letter-spacing: .01em; text-transform: none; font-weight: 400; }
+
+      /* hand + moss */
+      .handful { z-index: 6; width: 22cqw; height: 18cqw;
+        background: #c4a888; border-radius: 40% 50% 40% 40%;
+        box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.25); }
+      .mossbit { z-index: 7; border-radius: 50%;
+        background:
+          radial-gradient(circle at 30% 30%, #5a8a4a, #3a6a38 50%, #c46a38 80%);
+        box-shadow: 0 .3cqw .6cqw rgba(0,0,0,.25); }
+      .drip { z-index: 8; width: .7cqw; background: linear-gradient(180deg, rgba(180,210,210,.9), rgba(140,180,180,.3));
+        border-radius: 40%; }
+
+      .curlew { z-index: 6; }
+      .curlew .body { position: absolute; width: 8cqw; height: 3.4cqw; background: #7a6a58; border-radius: 50%; }
+      .curlew .wing { position: absolute; width: 6cqw; height: 2.2cqw; background: #5a4a3a; border-radius: 50% 50% 40% 40%; transform: rotate(-28deg); }
+      .curlew .bill { position: absolute; width: 6cqw; height: .4cqw; background: #3a3228; border-radius: 40%;
+        transform: rotate(-32deg); transform-origin: left center; }
+
+      .person { position: absolute; z-index: 7; width: 5.4cqw; height: 13cqw; }
+      .person > * { position: absolute; }
+      .person .hd { left: 50%; top: 0; width: 2.4cqw; height: 2.4cqw; margin-left: -1.2cqw; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #e8d0b0, #c4a888 70%); }
+      .person .bd { left: 24%; top: 2.3cqw; width: 52%; bottom: 0; background: #3a4a38; border-radius: .3cqw .3cqw 0 0; }
+      .person.wax .bd { background: #3a4a3a; }
+      .person.keep .bd { background: #4a3a28; }
+
+      .fridge { z-index: 5; background: #c8c4bc; border-radius: .3cqw;
+        box-shadow: 0 .5cqw 1cqw rgba(0,0,0,.3); }
+      .shot { z-index: 6; background: #efe8d4; box-shadow: 0 .3cqw .6cqw rgba(0,0,0,.3);
+        transform: rotate(4deg); }
+
+      @keyframes paint-breathe { from { filter: hue-rotate(0deg) brightness(1); } to { filter: hue-rotate(8deg) brightness(1.04); } }
+      @keyframes fog-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .paint, .fog { animation: none !important; }
+        .moss-hero *, .scene.ms *, .moss-hero *::before, .moss-hero *::after, .scene.ms *::before, .scene.ms *::after,
+        .paint, .fog { animation: none !important; transition: none !important; }
+        .scene { animation: none !important; opacity: 1; transform: none; }
+      }
+
+      @media (max-width: 600px) {
+        .moss-hero { height: 22rem; }
+        .scene.ms .label, .moss-hero .label { letter-spacing: .12em; font-size: .46rem; }
+        .leaf .hand { font-size: 2.8cqw; }
+        .phone .msg { font-size: 2.3cqw; }
+        .dots i.d::after { font-size: 2cqw; }
+      }
+    </style>
+  </head>
+  <body class="story-page">
+    <div class="paint" aria-hidden="true"></div>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <article class="story">
+      <header class="site-header story-top">
+        <a class="wordmark" href="/">Ben Miller</a>
+      </header>
+
+      <header class="hero">
+        <div class="moss-hero" aria-hidden="true">
+          <div class="sky wet"></div>
+          <div class="hill" style="height:78%"></div>
+          <div class="flush" style="left:24%;top:30%;width:36%;bottom:16%"></div>
+          <div class="pool full" style="left:34%;top:40%;width:8cqw;height:4.2cqw"></div>
+          <div class="pool full" style="left:38%;top:50%;width:9cqw;height:4.6cqw"></div>
+          <div class="pool full" style="left:42%;top:62%;width:10cqw;height:5cqw"></div>
+          <div class="pool full" style="left:46%;top:74%;width:11cqw;height:5.2cqw"></div>
+          <div class="label">That's a flush</div>
+        </div>
+        <h1>The moss kept the rain</h1>
+        <p class="dek">Above Hebden Bridge, a moorland model called Flush tells a crew where to block every old drainage ditch. A woman who has been flooded three times keeps a rain gauge in her yard, and her grandson learns the hill from the gamekeeper who never wanted the work.</p>
+        <time datetime="2026-11-30">30 November 2026</time>
+      </header>
+
+      <div class="prose">
+        <p>Joan Uttley kept a diary of every flood that had come into her house, and by the winter of 2033 it ran to three exercise books, the kind with a times table printed on the back, because that was what the newsagent on Market Street had in stock the first time she needed one. The first book began on the twenty-sixth of December 2015, written that night by torchlight at her sister's in Heptonstall, in a hand that went downhill across the page: <em>Water came under the front door at ten past eight. By nine it was over the second stair. Lost the settee, the freezer, Dad's chair, the photographs in the sideboard. Kieran asleep upstairs through all of it. Thank God for that.</em></p>
+        <p>Kieran had been four months old then, her daughter Leanne's boy, left with his nan for Christmas while Leanne worked a shift at the Co-op in Todmorden, and he had slept through the Calder coming into Holme Street with the particular untroubled sleep of a baby who has been fed and does not know what a river is. Joan had carried him up the hill in a laundry basket with a bin bag over the top. She told that story at every christening and funeral for the next eighteen years, and Kieran, who had heard it so many times he could have told it himself, would roll his eyes and say that he still had no memory of it whatsoever and could she please stop describing him as cargo.</p>
+        <p>The second book covered 2020, when Storm Ciara came in February and did the same thing on a Sunday morning, and Joan, who had learned by then, had the rugs rolled and the good things upstairs before the water reached the doorstep. The third book was thinner and mostly lists: dates when the Environment Agency text had come through, heights she had read off the painted gauge on the wall of the old packhorse bridge, times when she had carried the sandbags in from the yard and times when she had carried them back out again unused, which was most of the times, but not all of them. In 2029 it had come in again, only six inches, but six inches of the Calder was enough to lift every floorboard in a terrace that had been built for mill workers in 1880 and had never been asked to be a boat.</p>
+      </div>
+
+      <figure class="scene tall ms bk-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="sill" style="height:22%"></div>
+        <div class="book" style="left:14%;bottom:20%;width:22%;height:58%;transform:rotate(-8deg)"><div class="page"></div></div>
+        <div class="book" style="left:38%;bottom:22%;width:22%;height:58%;transform:rotate(2deg)"><div class="page"></div></div>
+        <div class="book thin" style="left:62%;bottom:24%;width:20%;height:46%;transform:rotate(7deg)"><div class="page"></div></div>
+        <div class="label">three exercise books</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>So when the woman from the moorland partnership came to the community centre in January 2033 to talk about the tops, Joan went along with her diaries in a carrier bag, not because she believed anything the woman was going to say, but because she had sat through enough of these evenings to know that the only thing that ever got written down was what somebody in the room had brought in writing.</p>
+        <p>The woman's name was Shazia Akhtar. She was forty-one and had grown up in Burnley, on the other side of the watershed, and she had a way of standing at the front of a room with her hands in the pockets of a waxed jacket that made her look as if she had just come down off a hill, which, as it turned out, she had. She did not have a slideshow. She had a single printed map of the Upper Calder, the moors above Hebden Bridge and Heptonstall and Blackshaw Head, Walshaw and Widdop and Heptonstall Moor and the long brown back of Wadsworth, and she had drawn on it in felt tip a great many short blue lines, so many that from the back of the room the map looked as though somebody had spilled a box of matches across it.</p>
+        <p>"These are grips," she said. "Drainage ditches. Most of them were dug in the nineteen-fifties and sixties, when the government paid landowners to drain the moors for sheep. There are about four hundred kilometres of them above this valley. Every one of them is a gutter that takes rain off the hill faster than the hill would have let it go. And the peat they run through is drying out and blowing away, and when it dries it doesn't hold anything, so when it rains, it all comes down at once."</p>
+        <p>She said they had been blocking grips for twenty years already, and that was true, Joan knew it was true, there had been volunteers with spades and bales of heather brash since before the 2015 flood, and men from the water company and the National Trust and Moors for the Future, and every year somebody wrote a piece in the <em>Hebden Bridge Times</em> about it. What Shazia said was different now was the scale and the speed, and the reason for the scale and the speed was a piece of software.</p>
+        <p>"We've got a model," she said, and a few people in the room shifted in the way people did in 2033 when somebody said that. "It's called Flush. A flush, on a bog, is the wet bit, where water runs through the moss in a sheet instead of a stream. Some of you will know that word from walking. It reads the hill. It's got every drone survey, every rain gauge, every water-table probe we've ever put in, the LiDAR from the Agency, the old Ordnance Survey sheets with the grips drawn on, and it works out where each dam should go and how high, and where we should plant moss, so that the water stays up there. Not one dam. All of them, together. It thinks about the whole hill at once."</p>
+      </div>
+
+      <figure class="scene tall ms grip-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="map" style="left:10%;top:10%;width:80%;height:72%">
+          <div class="grips">
+          <i style="left:6%;top:8%;width:6cqw;transform:rotate(-40deg)"></i>
+          <i style="left:23%;top:28%;width:9cqw;transform:rotate(-21deg)"></i>
+          <i style="left:40%;top:37%;width:12cqw;transform:rotate(-2deg)"></i>
+          <i style="left:57%;top:57%;width:8cqw;transform:rotate(17deg)"></i>
+          <i style="left:74%;top:66%;width:11cqw;transform:rotate(36deg)"></i>
+          <i style="left:91%;top:75%;width:7cqw;transform:rotate(-25deg)"></i>
+          <i style="left:22%;top:17%;width:10cqw;transform:rotate(-6deg)"></i>
+          <i style="left:39%;top:26%;width:6cqw;transform:rotate(13deg)"></i>
+          <i style="left:56%;top:35%;width:9cqw;transform:rotate(32deg)"></i>
+          <i style="left:73%;top:55%;width:12cqw;transform:rotate(-29deg)"></i>
+          <i style="left:90%;top:64%;width:8cqw;transform:rotate(-10deg)"></i>
+          <i style="left:21%;top:73%;width:11cqw;transform:rotate(9deg)"></i>
+          <i style="left:38%;top:15%;width:7cqw;transform:rotate(28deg)"></i>
+          <i style="left:55%;top:24%;width:10cqw;transform:rotate(-33deg)"></i>
+          <i style="left:72%;top:44%;width:6cqw;transform:rotate(-14deg)"></i>
+          <i style="left:89%;top:53%;width:9cqw;transform:rotate(5deg)"></i>
+          <i style="left:20%;top:62%;width:12cqw;transform:rotate(24deg)"></i>
+          <i style="left:37%;top:82%;width:8cqw;transform:rotate(-37deg)"></i>
+          <i style="left:54%;top:13%;width:11cqw;transform:rotate(-18deg)"></i>
+          <i style="left:71%;top:22%;width:7cqw;transform:rotate(1deg)"></i>
+          <i style="left:88%;top:42%;width:10cqw;transform:rotate(20deg)"></i>
+          <i style="left:19%;top:51%;width:6cqw;transform:rotate(39deg)"></i>
+          <i style="left:36%;top:60%;width:9cqw;transform:rotate(-22deg)"></i>
+          <i style="left:53%;top:80%;width:12cqw;transform:rotate(-3deg)"></i>
+          <i style="left:70%;top:11%;width:8cqw;transform:rotate(16deg)"></i>
+          <i style="left:87%;top:31%;width:11cqw;transform:rotate(35deg)"></i>
+          <i style="left:18%;top:40%;width:7cqw;transform:rotate(-26deg)"></i>
+          <i style="left:35%;top:49%;width:10cqw;transform:rotate(-7deg)"></i>
+          <i style="left:52%;top:69%;width:6cqw;transform:rotate(12deg)"></i>
+          <i style="left:69%;top:78%;width:9cqw;transform:rotate(31deg)"></i>
+          <i style="left:86%;top:9%;width:12cqw;transform:rotate(-30deg)"></i>
+          <i style="left:17%;top:29%;width:8cqw;transform:rotate(-11deg)"></i>
+          <i style="left:34%;top:38%;width:11cqw;transform:rotate(8deg)"></i>
+          <i style="left:51%;top:47%;width:7cqw;transform:rotate(27deg)"></i>
+          <i style="left:68%;top:67%;width:10cqw;transform:rotate(-34deg)"></i>
+          <i style="left:85%;top:76%;width:6cqw;transform:rotate(-15deg)"></i>
+          <i style="left:16%;top:18%;width:9cqw;transform:rotate(4deg)"></i>
+          <i style="left:33%;top:27%;width:12cqw;transform:rotate(23deg)"></i>
+          <i style="left:50%;top:36%;width:8cqw;transform:rotate(-38deg)"></i>
+          <i style="left:67%;top:56%;width:11cqw;transform:rotate(-19deg)"></i>
+          <i style="left:84%;top:65%;width:7cqw;transform:rotate(0deg)"></i>
+          <i style="left:15%;top:74%;width:10cqw;transform:rotate(19deg)"></i>
+          <i style="left:32%;top:16%;width:6cqw;transform:rotate(38deg)"></i>
+          <i style="left:49%;top:25%;width:9cqw;transform:rotate(-23deg)"></i>
+          <i style="left:66%;top:34%;width:12cqw;transform:rotate(-4deg)"></i>
+          <i style="left:83%;top:54%;width:8cqw;transform:rotate(15deg)"></i>
+          </div>
+        </div>
+        <div class="label">These are grips.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>A man near the front, whom Joan recognised as somebody's husband from the allotments, asked whether it was going to be a computer telling people with spades where to dig, and Shazia said yes, that was more or less exactly what it was going to be, and she said it so plainly that several people laughed, and the man laughed too.</p>
+        <p>"We need people," she said. "Hundreds of them, over years. Paid crews and volunteers. And we need anybody who knows how the water behaves down here, because the model can see the hill but it can't see your kitchen."</p>
+        <p>Joan put her hand up then, which she had not planned to do, and said that she had three books of exactly that, if anybody wanted them, and Shazia came down the aisle and knelt by her chair and asked if she could borrow them, and Joan, who had never lent those books to anyone, not even Leanne, found herself handing over the carrier bag.</p>
+        <p>On the way home, in the dark, with the river loud under the bridge the way it always was in January, she rang her grandson. Kieran was seventeen and had left the sixth form at Calder High in November without finishing his A levels, for reasons he described as complicated and Leanne described as a girl, and since then he had been working nights stacking shelves in Halifax and sleeping through the days in the back bedroom of his mum's flat, and Joan had been worried about him in the low steady way that grandmothers worry, which is to say all the time and mostly in silence.</p>
+        <p>"They want people on the tops," she said. "Paid. Outdoors. You like outdoors."</p>
+        <p>"I like outdoors in summer, Nan."</p>
+        <p>"It's a ten-year job, love. There'll be a summer in it."</p>
+        <p>He started on the first Monday in March, which was a mistake on everybody's part, because the first Monday in March on Walshaw Moor was four degrees with a wind that came straight over from Lancashire and did not stop for anything, and the crew minibus left the Clough Hole car park at half seven, and Kieran had been asleep at half seven every morning for four months.</p>
+        <p>There were eight of them on Shazia's crew that spring. Two were ecology graduates from Leeds who talked about sphagnum species by their Latin names. One was a retired fireman from Mytholmroyd called Graham who had volunteered on the moors for twelve years and regarded the paid staff with a tolerance he made no effort to hide. One was a woman of about thirty called Precious who had been a care worker in Bradford and had come out for a day's volunteering the previous autumn and then simply never gone back. The others changed week to week. Kieran was the youngest by six years and the only one who had turned up in trainers.</p>
+        <p>Flush did not look like anything. That was the first thing he noticed. He had expected a screen, or a voice, or at least an app with a logo, and what there was instead was the tablet in Shazia's rucksack and the cheap phones each of them carried in a waterproof pouch round their necks, and on the phones there was a map, and on the map there were dots. Each dot was a thing to do. A dam here, peat, forty centimetres high, keyed in at the sides. A dam there, plastic piling, because the grip was too deep for peat. Sphagnum plugs here, three hundred of them, in a grid that was not quite a grid, because Flush had worked out where the water would sit once the dams upstream were in, and was planting for next year's water rather than this year's.</p>
+        <p>When you finished a thing you took a photograph of it, and the dot went from orange to green, and that was all. It was so ordinary that it was almost boring, and on the first day Kieran said so, at lunch, sitting on a sit-mat behind a hag of black peat with the wind tearing at his hood, and Graham the fireman laughed so hard he had to put his flask down.</p>
+      </div>
+
+      <figure class="scene tall ms dot-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="dots" style="left:12%;top:18%;width:76%;height:58%"><i></i><i></i><i></i><i class="or"></i><i></i><i></i><i></i><i></i><i class="or"></i><i></i><i></i><i></i><i></i><i></i><i class="or"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="or"></i><i></i><i></i><i></i><i></i><i></i><i class="or"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="or"></i><i></i><i></i><i></i><i></i><i></i><i class="or"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="or"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="label">the dot went from orange to green</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Boring," Graham said. "Lad, I spent eight years up here with a paper map and a GPS that lost signal behind every hag, and we used to argue for an hour about where the next dam went. We'd put one in and the water'd go round it and cut a new channel and we'd have made it worse. Boring is the best thing that ever happened to this hill."</p>
+        <p>It was not boring, after the first week, or not only boring. It was hard, and the hardness had a shape to it that Kieran found he liked. You cut a turf of peat with a spade the width of the grip and you lifted it, wet and heavy as a sack of cement, and you set it into the channel and you trod it down, and then another, and another, until there was a wall across the ditch that was a little higher in the middle than at the sides, so that when the water came it would spread out across the moss instead of cutting round the end. Flush told you the height. Flush told you how far back to set the next one, so that the water behind each dam just reached the foot of the dam above it, and the grip became a staircase of small still pools instead of a gutter. Kieran learned to read the ground before he looked at the phone, and then to check whether the phone agreed with him, and by May it mostly did, and when it didn't he was usually wrong, and once or twice he wasn't.</p>
+        <p>The first time he wasn't, it was a dam above Graining Water where Flush wanted peat and Kieran, standing in the grip with water to his shins, could feel through his boots that the bottom was not peat at all but a seam of hard grey clay, and that peat set onto clay would slide. He took a photograph of the bottom of the grip and typed underneath it, slowly, with his thumb, because his fingers were cold, <em>clay under here, peat won't key in, think it needs piling</em>. Shazia looked at the photo that evening. Flush had already changed the dot. The next morning, on the minibus, she showed him that it had also changed nineteen other dots across three moors, every one of them over the same seam of clay, which ran, Flush now thought, in a band about two hundred metres wide from Walshaw Dean down towards Hardcastle Crags, and which no survey had ever marked because nobody had ever stood in it and noticed.</p>
+        <p>"It read your photo," Shazia said. "It's been told that when we say something's wrong, it should go and look for everywhere else that might be wrong in the same way. That's you, that band. You found that."</p>
+      </div>
+
+      <figure class="scene tall ms clay-scene" aria-hidden="true">
+        <div class="sky wet"></div>
+        <div class="hill" style="height:72%"></div>
+        <div class="flush" style="left:0;top:48%;width:100%;height:16%;clip-path:none;filter:none;background:linear-gradient(90deg, #6a6a62, #8a8680 40%, #6a6a62);opacity:.82"></div>
+        <div class="dots row" style="left:10%;top:46%;width:80%;height:16%"><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i><i class="or"></i></div>
+        <div class="label">You found that.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>He did not say anything to that, but he sent the screenshot to his mum, who sent it to his nan, who had it printed at the library and put it on the fridge.</p>
+        <p>The land above the reservoirs belonged, in the way that land in England belongs, to an estate that had been shooting grouse on it since before the reservoirs were built, and the estate's head keeper was a man of about sixty called Dennis Crabtree, who had been born in a farmhouse at Widdop and had worked those moors since he was fifteen. Dennis had not wanted the project. Dennis had said, at a meeting the previous year that Shazia described with a straight face as robust, that he had been managing heather for forty-five years and did not need a laptop to tell him how. The estate had signed up anyway, because the rewetting money was now better than the shooting money, and that was not something that had ever been true before.</p>
+        <p>So Dennis was there, on the hill, most days, in a Land Rover that was older than Kieran, and he watched them. He did not talk much. He did not use the phones. But in June, when the crew was working the grips on the north side of Heptonstall Moor, he came over one afternoon and stood at the edge of the work and watched Kieran setting a dam for perhaps ten minutes, and then he said, "That'll go."</p>
+        <p>"Flush says forty centimetres," Kieran said.</p>
+        <p>"Flush has never seen a snow drift lie in there," Dennis said. "It drifts in that hollow every winter. Six foot, some years. When it thaws, it comes down that grip like a train. You put forty centimetres in, it'll be in the Calder by March."</p>
+        <p>Kieran took a photograph of the hollow, and then, because Dennis was still standing there and it seemed rude not to, he asked him where else the snow lay.</p>
+        <p>It took the rest of that summer. Dennis would not touch the phone, so Kieran carried it, and on wet afternoons when the crew could not work, the two of them drove round the estate in the Land Rover and Dennis pointed at things out of the window and Kieran photographed them and typed what Dennis said, as closely as he could, in Dennis's words. <em>Snow lies here. Always first to thaw on this face, sun gets it. Spring comes up here after heavy rain, you'd not know it was there in summer. Old shooting butt, there was a culvert under it in my dad's time, God knows if it's still there. Curlew nest in this bit, every year, don't put your size nines in it in May.</em> Flush took all of it. Flush, it turned out, had been waiting for exactly this kind of thing and had no other way to get it, because the snow did not lie in the same place two winters running in any survey and so the model had treated it as noise.</p>
+        <p>By September there were four hundred and twelve dots on the estate that had changed because of something Dennis Crabtree had said out of a car window, and Flush had started labelling them, on Shazia's tablet, with a small grey letter D, which nobody had asked it to do and which Shazia, after some thought, decided to leave alone. She did not tell Dennis about the D. Kieran did, in October, and Dennis said nothing at all for most of the drive back down to Widdop, and then, as he dropped Kieran at the car park, said, "Tell it about the curlews again. It'll forget."</p>
+      </div>
+
+      <figure class="scene tall ms d-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="dots" style="left:10%;top:14%;width:80%;height:64%"><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="d"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+        <div class="label">a small grey letter D</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>It would not forget. But Kieran told it again anyway.</p>
+        <p>Joan's diaries came back to her in a padded envelope in the spring of 2034, with a note from Shazia that said thank you and that the books had been scanned and read and were, in her words, the most useful flood record anybody had given them, and would Joan be willing to come up to the office in Hebden and see why.</p>
+        <p>The office was two rooms above a bike shop on Bridge Gate. Shazia made her a cup of tea in a mug that said WORLD'S OKAYEST ECOLOGIST and sat her in front of a large screen and showed her the river.</p>
+        <p>It was the Calder through the town, drawn as a line, with the hours along the bottom and the height of the water up the side, and there were two lines, a grey one and a blue one. The grey one was Boxing Day 2015. It climbed from nothing to a peak in a shape Joan knew without being told, because she had lived inside it: a slow rise in the afternoon and then, after dark, a cliff. The blue line was the same rain, the exact same rain, falling on the hill as Flush now thought the hill would be in ten years if the work went on. It rose more slowly. It rose for longer. It came to a peak three hours and forty minutes later than the grey line, and the peak was lower, not a lot lower, but lower, by a little under half a metre at the packhorse bridge.</p>
+      </div>
+
+      <figure class="scene tall ms graph-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="graph" style="left:10%;top:10%;width:80%;height:72%">
+          <div class="trace"><b></b><g></g></div>
+        </div>
+        <div class="label">a grey one and a blue one</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"That's not enough," Joan said. "Half a metre. It was over my second stair."</p>
+        <p>"It's not enough on its own," Shazia said. "Nothing's enough on its own. There's the flood walls and the storage up at Mytholmroyd and everybody's door boards. But half a metre is the difference between your second stair and your front step, and three and a half hours is the difference between moving the settee and not. And this is just Walshaw and Heptonstall Moor." She clicked, and the map pulled back, and Joan saw, all at once, the whole long spine of the South Pennines from Marsden up past the Calder and over to the Worth and the Aire, and it was covered, every moor of it, with the small blue lines of grips and the dots of work done and to be done, so many that the hills looked stitched. "This is all of it. Every partnership from Kinder up to Ilkley. They all run Flush now. It was one model for one estate two years ago. Now it's one model for thirty thousand hectares, and it thinks about all of them at once, so when it puts a dam on Marsden Moor it knows what that does to the Colne, and when it puts one at Widdop it knows what that does to you."</p>
+        <p>The money, she explained, came from the same place as most money now, which was carbon. A drained bog bled carbon into the air every year it stayed dry, and a wet one kept it, and slowly, by the width of a fingernail a decade, laid more down. For twenty years nobody had paid for that properly, because nobody could prove it, hectare by hectare, in a way an accountant would sign. Flush could. It had the water table under every square metre of the hill from the probes and the satellites and the photographs the crews took of every dam, and it could say how wet each bit had been on each day and what that meant in tonnes, and since 2032 the national scheme had accepted its numbers, after a long fight in which Flush's estimates had been checked against core samples from eleven bogs and come out, as Shazia put it, annoyingly close. So now the bogs paid for themselves, and they paid for the crews, and they paid for Kieran.</p>
+        <p>"And this is why I wanted you here," Shazia said. She clicked again. It was a page from Joan's third book, scanned, with her own handwriting, in biro: <em>5 Feb 2027. Rain from 3am. Bridge gauge 1.9 at 11. Didn't come in. Bags back out at 4.</em> And underneath it, in plain type, Flush had written what it had made of the entry: the rainfall it had found for that night from the radar archive, the level at the Agency's gauge downstream, and a note that Joan's reading at the bridge was eleven centimetres lower than what the Agency's model had predicted for that spot, and that eleven of her fourteen readings were lower in the same way.</p>
+        <p>"The Agency's gauge is down at Mytholmroyd," Shazia said. "There isn't one in the middle of town. Never has been. So the model was guessing for your bit of river from three miles away, and it was guessing a bit high, and nobody knew, because nobody had written down what the bridge said, except you."</p>
+        <p>Joan sat with her tea and looked at her own handwriting for a while.</p>
+        <p>"I've got a rain gauge," she said eventually. "In the yard. Plastic one. Leanne got it me from Wilko's, before Wilko's shut. I write it down every morning."</p>
+      </div>
+
+      <figure class="scene tall ms gauge-scene" aria-hidden="true">
+        <div class="sky dusk"></div>
+        <div class="sill" style="height:28%"></div>
+        <div class="post" style="left:48%;bottom:22%;height:42%"></div>
+        <div class="gauge plastic" style="left:46.2%;bottom:58%;height:18%"></div>
+        <div class="label">I've got a rain gauge</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Since when?"</p>
+        <p>"Since 2016."</p>
+        <p>Shazia put her mug down.</p>
+        <p>By that summer there were two hundred and eighty of them. Flush had asked for it, in a way: Shazia had told it about Joan's gauge and asked what it would do with more like it, and it had produced, overnight, a map of the Upper Calder with every gap in the rain record shaded, and a list of the streets and farms where one more gauge would tell it the most, and the list was long and specific and had Heptonstall Slack at the top of it and the allotments by the Hebden Water fourth. The partnership bought proper gauges, cheap brass funnels that sat on a post, and a phone app that took a photo of the reading and sent it off. Joan ran the sign-up from a table in the community centre on Saturday mornings. She was good at it. She was, it turned out, very good at it, because she knew which houses had been flooded and which had not and which of the people in the houses that had been flooded would want to do something now and which would want to be left alone, and she went to the first kind first.</p>
+        <p>They called themselves the Rain Watchers, which was Precious's idea, and which Joan thought was daft, and then, after a few weeks, didn't. There was a retired headteacher on Birchcliffe Road and a family of six above the chip shop and a man with a wooden leg at Colden who walked to his gauge every morning at six whatever the weather because, he said, it was the only appointment he had. There was a lad of twelve called Tariq whose mum had signed him up to get him off his phone, which was funny, everybody agreed, given that it was a phone app. Each morning the numbers went into Flush and Flush put them into the hill, and slowly, as the year went round, the grey band on Shazia's screen where the model had been guessing grew thinner, and the blue line, the one that showed what the hill would do, grew sharper, and Shazia began to say, without hedging it much, that by the following winter they would know what the Calder was going to do in the middle of Hebden Bridge six hours before it did it, to the nearest few centimetres.</p>
+      </div>
+
+      <figure class="scene tall ms watch-scene" aria-hidden="true">
+        <div class="sky wet"></div>
+        <div class="peat" style="height:30%"></div>
+        <div class="post" style="left:12%;bottom:22%;height:18%"></div>
+        <div class="gauge" style="left:calc(12% - .6cqw);bottom:calc(22% + 16%);height:12%"></div>
+        <div class="post" style="left:28%;bottom:26%;height:18%"></div>
+        <div class="gauge" style="left:calc(28% - .6cqw);bottom:calc(26% + 16%);height:12%"></div>
+        <div class="post" style="left:44%;bottom:20%;height:18%"></div>
+        <div class="gauge" style="left:calc(44% - .6cqw);bottom:calc(20% + 16%);height:12%"></div>
+        <div class="post" style="left:60%;bottom:24%;height:18%"></div>
+        <div class="gauge" style="left:calc(60% - .6cqw);bottom:calc(24% + 16%);height:12%"></div>
+        <div class="post" style="left:76%;bottom:22%;height:18%"></div>
+        <div class="gauge" style="left:calc(76% - .6cqw);bottom:calc(22% + 16%);height:12%"></div>
+        <div class="post" style="left:20%;bottom:48%;height:18%"></div>
+        <div class="gauge" style="left:calc(20% - .6cqw);bottom:calc(48% + 16%);height:12%"></div>
+        <div class="post" style="left:36%;bottom:50%;height:18%"></div>
+        <div class="gauge" style="left:calc(36% - .6cqw);bottom:calc(50% + 16%);height:12%"></div>
+        <div class="post" style="left:52%;bottom:46%;height:18%"></div>
+        <div class="gauge" style="left:calc(52% - .6cqw);bottom:calc(46% + 16%);height:12%"></div>
+        <div class="post" style="left:68%;bottom:52%;height:18%"></div>
+        <div class="gauge" style="left:calc(68% - .6cqw);bottom:calc(52% + 16%);height:12%"></div>
+        <div class="label">They called themselves the Rain Watchers</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Kieran came round for his tea most Sundays now. He was brown in the face and had shoulders he had not had in January and he talked about sphagnum by its Latin names, which Joan pretended to find unbearable. He told her about Dennis and the snow, and the D on the map, and the clay. She told him about Tariq and the wooden leg. They found, somewhat to their surprise, that they were working on the same thing from opposite ends.</p>
+        <p>The summer of 2035 did not rain. It did not rain in June, which was normal enough, and it did not rain in July, which was less so, and by the second week of August the reservoirs at Walshaw Dean were down to their stone and the grass in the park by the river had gone the colour of digestive biscuits, and the Fire Service had put a sign at every car park on the tops that said NO BARBECUES in letters a foot high, which was a sign they put up every summer now, and which every summer somebody ignored.</p>
+        <p>On the fourteenth of August somebody ignored it on Crow Hill, above the Worth valley on the far side of the watershed, a little after four in the afternoon, and by six the smoke was standing over Hebden Bridge like a second weather.</p>
+        <p>Kieran was on the hill when it started. The crew had been pulled off planting in July, because you could not plant moss in a drought, and they had been sent instead to walk the dams, every one, and photograph the pools behind them so that Flush could see how much water the hill was still holding. It was holding more than anybody had expected. That was the thing Shazia had been saying all summer, quietly at first and then less quietly. On the bits of moor that had been dammed and planted three or four years before, the water table had dropped, of course it had, but it had dropped by centimetres, and in the old drained bits it had dropped by most of a metre and the peat had cracked into plates like a dry riverbed and gone grey on top, and you could put your hand into the cracks to the wrist and feel no damp at all.</p>
+        <p>The fire came over the watershed in the night, on a north-easterly. By the morning it was on Heptonstall Moor's far edge, on the old drained ground that belonged to a different estate and had never been rewetted, and it was burning not just the heather but the peat under it, which was the thing everybody on the tops was frightened of, because a heather fire passes and a peat fire stays, smouldering down into the ground for weeks, and when it is done there is nothing left but bare black mineral soil that will not hold anything for a hundred years.</p>
+        <p>Dennis Crabtree had fought fires on those moors since 1980. He was on the line by six in the morning with a beater and a knapsack sprayer and four of his own men and two crews from Todmorden and Halifax, and Shazia was beside him with the tablet, and Kieran and Graham and Precious were carrying water up from the Land Rovers in jerrycans, and nobody was talking about software.</p>
+        <p>Except that the software was talking, in its way. Shazia had asked it, at half five that morning, which way the fire would go, and Flush had said that it did not know how to model fire and would not pretend to, but that it did know, to within a few centimetres, how wet every square metre of the moor in front of the fire was, and it had put that on the map. The dry ground was red. The wet ground was blue. The line between them ran, wavering, across the top of Heptonstall Moor almost exactly along the old boundary between the two estates, because one side had been dammed and planted four winters running and the other side had not been dammed at all.</p>
+        <p>Dennis looked at the map on the tablet for a long time. It was the first time anybody on the crew had seen him look at it. Then he walked to the top of the rise and looked at the moor itself, and he said, "Aye. That's right. That's where it'll stop, if it stops."</p>
+        <p>They did not stop it there. Nobody could have stopped it; the wind was too strong and the heather too dry and there were not enough people on the hill for a fire that size, and by eleven there were helicopters coming in with buckets from the reservoirs at Gorple, and the news had it, and Joan was watching it on the television in Holme Street with the windows shut against the smoke. What they did was hold the edges. Dennis put his men and the fire crews on the red ground on either side of the blue, where it would try to get round, and he sent Kieran and Graham back down to bring up every jerrycan they could carry, and he said to Shazia, without looking at her, "Tell your machine to tell me if the blue goes red anywhere. Anywhere at all. I want to know before it does."</p>
+        <p>So for nine hours Flush watched the bog. It had a probe every fifty metres along that line, put in the year before, and the probes read the water table every ten minutes, and when one of them dropped faster than it should, which happened twice, once near a hag on the north side where a grip had been missed and once where a sheep track had worn a channel, Shazia's tablet chimed and she shouted a grid reference and Dennis sent people. The second time it was Kieran, with Precious, running across a mile of tussocks with forty litres of water between them and the smoke so thick they had to put their shirts over their faces, and when they got there the fire was already in the heather on the near side of the track and coming, and they emptied the cans onto the peat in front of it and beat at it with their jackets until the fire crews came.</p>
+        <p>It came to the blue line in the afternoon. You could see it from the rise, Joan was told afterwards, though she did not see it herself: the fire coming across the drained moor at a walking pace, low and orange in the heather, eating down into the peat behind it so that the ground smoked even after the flames had passed; and then, where the dams began, where the pools sat in the grips like a flight of small stairs, and the sphagnum, even in that drought, was still a dull red-green and cold to the touch, it slowed, and the heather on the wet side scorched and blackened and went out, and the peat under it did not catch. It went along the line, testing it. It got through in one place, on a slope where Flush's dot for a dam had been orange for two seasons because nobody had got to it, and burned a tongue of ground about the size of a football pitch before the helicopters drowned it. Everywhere else it stopped.</p>
+      </div>
+
+      <figure class="scene tall ms fire-scene" aria-hidden="true">
+        <div class="sky fire"></div>
+        <div class="firedry" style="inset:0"></div>
+        <div class="firewet" style="inset:0"></div>
+        <div class="flame" style="left:4%;top:18%;width:46%;height:28%"></div>
+        <div class="tongue" style="left:48%;top:42%;width:14%;height:16%"></div>
+        <div class="pool full" style="left:62%;top:30%;width:6cqw;height:3cqw"></div>
+        <div class="pool full" style="left:68%;top:42%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:72%;top:54%;width:8cqw;height:3.8cqw"></div>
+        <div class="label">Everywhere else it stopped.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>On the drained side the peat burned for nineteen days. On the wet side, by October, the heather was coming back green at the root.</p>
+        <p>Kieran went home that night black to the elbows and slept for fourteen hours. When he woke up there was a text from Dennis, the first text Dennis had ever sent him, which said, in full: <em>Get that orange one done before winter.</em></p>
+      </div>
+
+      <figure class="scene tall ms txt-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="phone" style="left:32%;top:10%;width:36%;height:72%">
+          <div class="screen"><div class="msg">Get that orange one done before winter.</div></div>
+        </div>
+        <div class="label">Get that orange one done before winter.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The storm the Met Office called Ingrid came in on the second Saturday of January 2036, and Joan knew it was coming four days before it came, because everybody did, because the forecasts were good now; what nobody had ever known before was what it would do when it got to Holme Street.</p>
+        <p>It was the same kind of rain as Boxing Day 2015. That was what frightened people. Flush said so first, on the Wednesday, in the dry way it said things to Shazia: that the band of rain coming in off the Atlantic was, in its total and its timing and the ground it was falling on, the closest thing to the 2015 event it had seen in twenty years of records, and that the moors were already wet from a December that had rained on nineteen days. The Agency put out its warnings. The council opened the rest centre at the high school. The flood wardens went round with leaflets, and on Thursday the people who had been flooded in 2015 and 2020 and 2029 started carrying things upstairs, and Joan, who had been flooded in all three, carried the photographs and Dad's replacement chair and the three exercise books up to the back bedroom and laid the sandbags at the front door and the back, and then sat down at the kitchen table with her phone.</p>
+        <p>Because the other thing that was different now was that on her phone there was a line.</p>
+        <p>It was the blue line, the one Shazia had shown her above the bike shop, but now it was not a picture of what might happen in ten years. It was a picture of Saturday. Flush had been putting it out to the Rain Watchers since the autumn, in the app, as a thank you more than anything, a forecast of the river at the packhorse bridge hour by hour for the next two days, with a shaded band around it for how sure it was. The band had been wide in October. It was narrow now. Two hundred and eighty gauges and three winters of probes on the hill had narrowed it. And on Thursday night the line said that the Calder at the bridge would peak at a little after four on Sunday morning, not on Saturday night, and that it would peak at two metres sixty, give or take twenty centimetres; and Joan, who had read that gauge more times than anybody alive, knew that two metres sixty was the top of the river wall on Holme Street, and that the water came in at two metres seventy-five.</p>
+        <p>She did not believe it. She did not disbelieve it either. She sat with it.</p>
+        <p>The rain started at ten on Saturday morning and did not stop. Joan went out in it at noon in her anorak and walked down to the bridge and read the gauge and typed the number into the app, and at two, and at four, and at six, when it was dark and the street lights were shining on water that was moving faster than anything she had ever seen move that wasn't a car. Other people were doing the same. She could see their numbers coming in on the app, the headteacher on Birchcliffe Road and the family above the chip shop and Tariq, who was fourteen now and had a gauge on the flat roof of the garage at the back of his mum's house and had texted her a photograph of it at three o'clock with the caption <em>it's going MENTAL Joan</em>.</p>
+        <p>On the tops, the crews were out. Not working, there was nothing you could build in that, but watching. Shazia had asked for volunteers to walk the high dams in daylight on Saturday, roped in pairs, and photograph them full, and Kieran had gone with Dennis, who had insisted on coming, and they had driven up to Widdop in the Land Rover in rain that came sideways out of the west and walked the grips on Heptonstall Moor from one till the light went.</p>
+        <p>Kieran rang his nan at five, from the Land Rover, with the heater roaring.</p>
+        <p>"It's holding," he said. "Nan, it's holding. Every pool's full to the lip. The water's going over the dams in a sheet, like it's meant to, like a weir. It's not coming down the grips. The whole hill's just a sponge. You can see it moving, all the moss, it's like it's breathing. Dennis says he's never seen it like this. Not in his life."</p>
+      </div>
+
+      <figure class="scene tall ms sponge-scene" aria-hidden="true">
+        <div class="sky storm"></div>
+        <div class="hill" style="height:78%"></div>
+        <div class="flush" style="left:28%;top:24%;width:28%;bottom:16%"></div>
+        <div class="pool full" style="left:28%;top:28%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:36%;top:28%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:44%;top:28%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:52%;top:28%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:60%;top:28%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:30%;top:42%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:38%;top:42%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:46%;top:42%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:54%;top:42%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:62%;top:42%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:32%;top:56%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:40%;top:56%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:48%;top:56%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:56%;top:56%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:64%;top:56%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:34%;top:70%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:42%;top:70%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:50%;top:70%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:58%;top:70%;width:7cqw;height:3.4cqw"></div>
+        <div class="pool full" style="left:66%;top:70%;width:7cqw;height:3.4cqw"></div>
+        <div class="label">The whole hill's just a sponge.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>She heard Dennis say something in the background and Kieran laughed.</p>
+        <p>"He says don't tell her that, she'll think we've done it. He says it's the rain that's done it, we've just stood in its way."</p>
+        <p>At ten o'clock the river at the bridge was at two metres twelve, which on Boxing Day 2015 it had passed before seven. Joan sat at the kitchen table with the sandbags at the door and the radio on and watched the blue line on her phone, and the numbers coming in under it, every one of them close, closer than the shaded band, so close that after a while she stopped checking. At midnight it was two metres forty. At two it was two metres fifty-three. Leanne rang and wanted her to come up to the flat in Heptonstall, and Joan said no, love, she was all right, she wanted to see it, and Leanne, who had known her mother for forty years, said she had thought she would say that.</p>
+        <p>At half three Joan put on her anorak and her wellies and went out with a torch. The street was empty except for the flood warden, a young man from the housing association in a hi-vis jacket who looked as though he had not slept since Thursday, and the river was the loudest thing she had ever heard. It was black and brown and full of branches and it was running at the top of the wall, at the very lip of it, and in two places along the street it was slopping over in small waves onto the pavement and running back down the gutter into the drains, the way the bath slops when you get in too quickly.</p>
+        <p>She stood on her front step with the warden and watched it. Neither of them said anything.</p>
+        <p>At four, it was two metres sixty-one. At quarter past four it was two metres sixty-one. At half past, it was two metres fifty-nine.</p>
+        <p>The warden let out a breath that went on for a long time and then he said, "Is that it?" and Joan looked at the river and looked at the phone and looked at the river again and said, "Aye, love. I think that's it." And she went back inside, and took off her wellies, and wrote it down in the fourth exercise book, which she had bought new on Thursday from the newsagent, which still had the kind with the times table on the back: <em>13 Jan 2036. Storm Ingrid. Peak 2.61 at bridge, 4.10am. Same rain as 2015, more or less. Didn't come in.</em></p>
+      </div>
+
+      <figure class="scene tall ms peak-scene" aria-hidden="true">
+        <div class="sky night"></div>
+        <div class="river" style="left:0;right:0;top:0;height:58%"></div>
+        <div class="wall" style="left:0;right:0;top:52%;height:10%"></div>
+        <div class="slop" style="left:28%;top:50%;width:8cqw;height:3cqw"></div>
+        <div class="slop" style="left:62%;top:50%;width:7cqw;height:2.6cqw"></div>
+        <div class="sill" style="height:32%;background:linear-gradient(180deg,#3a3632,#2a2622)"></div>
+        <div class="step" style="left:38%;bottom:26%;width:24%;height:8%"></div>
+        <div class="leaf" style="left:58%;bottom:10%;width:34%;height:36%;z-index:8">
+          <div class="hand">13 Jan 2036. Storm Ingrid. Peak 2.61 at bridge, 4.10am. Same rain as 2015, more or less. Didn't come in.</div>
+        </div>
+        <div class="label">Didn't come in.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Then she put the kettle on, and while it boiled, she cried, which she had not done in 2015 or 2020 or 2029, because in those years there had been too much to do.</p>
+        <p>The river stayed high for a week. That was the strange thing, the thing people in the town talked about afterwards in the Co-op queue and the pub and on the Facebook group, more than the night itself. In 2015 the Calder had come up like a slammed door and gone down nearly as fast, and left the town in mud. After Ingrid it came up slowly and went down slowly, and for six days after the storm had blown through to the North Sea it ran brown and full and loud between its walls, never over them, while the sun came out and people walked their dogs along it and looked at it as if it were a new animal in the valley that nobody had quite been introduced to.</p>
+        <p>"That's the hill letting go," Shazia said, when Joan asked her. "All that rain it held on Saturday night. It's still coming down. It'll be coming down for weeks. That's what it's supposed to do. That's what it did before anybody dug a ditch in it."</p>
+        <p>There was a piece in the <em>Guardian</em> about it, and a minister came, and stood on the packhorse bridge in a borrowed coat for the cameras, and Flush's numbers went into a report that went to Parliament, which said that the rewetted moors of the South Pennines had lowered the peak at Hebden Bridge during Storm Ingrid by an estimated forty-one centimetres and delayed it by three hours and fifty minutes, and that those forty-one centimetres had been, on Holme Street, the whole of the difference. Joan read the report on the screen above the bike shop. In an appendix at the back, among the acknowledgements, it thanked by name two hundred and eighty-three community rain observers in the Upper Calder valley, and the first name, because they were in the order they had signed up, was hers.</p>
+        <p>In April, when the curlews came back, Kieran took her up the hill.</p>
+        <p>She had not been on the tops since she was a girl. That was not unusual in the valley, whatever the walkers thought; you lived under the moors your whole life and looked up at them every morning and went up when you were eleven with the school and then not again, because there was always something to do down here. Kieran drove her up to Widdop in the partnership's minibus, which he was allowed to drive now, and Dennis was waiting at the gate in the Land Rover, and the three of them went up the estate track together as far as it went and then walked, slowly, because Joan was seventy-one and her knees had opinions, out onto Heptonstall Moor.</p>
+        <p>It was not what she had expected. She had expected brown. What she saw was a great rolling plain of wet, under a sky that seemed to start at her boots, and the wet had colour in it, all colours at once, the green and rust and crimson and gold of moss that had been planted as plugs the size of a golf ball three years ago and had grown together into a skin over the old black peat, so that the ground looked less like land than like the back of some enormous sleeping animal with its fur up. There were the pools in the old grips, a flight of them, each one still and full and holding the sky. There was cotton grass coming, not yet flowered. And there was the sound, which was nothing, and under it water, everywhere, very quiet, moving through the moss in a way you could hear only if you stood still.</p>
+        <p>"That's a flush," Dennis said, pointing, and she saw it: a broad pale-green band down the slope where the water ran through the moss in a sheet, glistening, not in a channel at all.</p>
+        <p>"Like the computer," she said.</p>
+        <p>"Other way round," said Dennis, who had come round to the computer in most respects but not that one.</p>
+        <p>Kieran showed her the dam above Graining Water, the one on the clay, with the plastic piling sunk in and the peat built over it so you could barely see it. He showed her the hollow where the snow lay, where he and Dennis had set the dam at a metre ten instead of forty centimetres, and it had held through Ingrid, and the snow from February was still there in a grubby wedge in the shade of the hag, slowly going. He showed her the place where the orange dot had been before the fire, the last one, which they had done in October in the rain, three of them and Dennis, and which was green on the map now like all the rest. He showed her the black ground on the far side of the boundary, the other estate's ground, where the peat fire had burned for nineteen days, and where a different crew from a different partnership, with the same model on their phones, had started in March laying out jute and seeding and setting the first dams on bare soil, a job, Kieran said, that would take thirty years to look like anything.</p>
+        <p>"You'll be fifty," Joan said.</p>
+        <p>"Fifty," he said. "And I'll have done it."</p>
+      </div>
+
+      <figure class="scene tall ms done-scene" aria-hidden="true">
+        <div class="sky wet"></div>
+        <div class="hill" style="height:70%"></div>
+        <div class="pool full" style="left:40%;top:44%;width:10cqw;height:5cqw"></div>
+        <div class="person keep" style="left:30%;bottom:22%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="person wax" style="left:54%;bottom:22%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="dots mark" style="left:64%;top:16%;width:28%;height:14%"><i></i><i></i><i></i><i></i></div>
+        <div class="label">And I'll have done it.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Then he said, "Hold your hand out, Nan," and she did, and he bent down and took up a handful of moss from beside the path, red-green and dripping, and put it in her palm. It was cold and heavier than it looked and it smelled of nothing much, of rain, of the inside of a cloud. "Squeeze it," he said.</p>
+        <p>She squeezed. Water ran out between her fingers, clear as tap water, more water than she would have believed a handful of anything could hold, and ran down her wrist and into the sleeve of her anorak, and kept coming, and she laughed out loud, a laugh that went off across the moor in that enormous quiet and startled a curlew up out of the grass twenty yards away. It went up crying, that long rising bubbling call that she had heard from the valley every spring of her life without ever once knowing what it was, and it circled once over the three of them and over the pools in the grips and the shining flush and came down again further off, where Dennis said, in a voice that was not quite his usual one, that it had been nesting every year since he was a lad.</p>
+        <p>Joan opened her hand. There was still water in the moss. She put it back where Kieran had taken it from, carefully, and pressed it down with her fingers, the way you press a dressing on a cut, and stood there for a moment longer with her wet sleeve and her knees aching, looking down at the place she lived, the town in the bottom of the valley with the river in it, small and grey and safe, and the river running quietly through it, carrying away the last of January.</p>
+      </div>
+
+      <figure class="scene tall ms hand-scene" aria-hidden="true">
+        <div class="sky wet"></div>
+        <div class="hill" style="height:62%"></div>
+        <div class="handful" style="left:30%;top:42%;width:24cqw;height:22cqw">
+        </div>
+        <div class="mossbit" style="left:38%;top:44%;width:12cqw;height:10cqw"></div>
+        <div class="drip" style="left:46%;top:62%;height:14%"></div>
+        <div class="drip" style="left:50%;top:66%;height:10%;width:.5cqw"></div>
+        <div class="curlew" style="left:68%;top:12%;width:16cqw;height:10cqw">
+          <div class="wing" style="left:2cqw;top:0"></div>
+          <div class="body" style="left:1cqw;top:2.2cqw"></div>
+          <div class="bill" style="left:7.4cqw;top:2.4cqw"></div>
+        </div>
+        <div class="label">There was still water in the moss.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+    </article>
+  </body>
+</html>
