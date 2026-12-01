@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The deck kept the malt — Ben Miller</title>
+    <meta name="description" content="On the Islay ferry, an AI holds deck space for the distilleries&#x27; malt and lets the dead go standby at thirty-eight pounds. The deck marshal who has waved hearses aboard for thirty-one years finds there is no box for Archie Currie.">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+
+
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500&family=Caveat:wght@500;600&display=swap");
+
+      :root {
+        --night: #080c12;
+        --ink: #c8d2d6;
+        --mute: #7a8890;
+        --cream: #dde6ea;
+        --gold: #c48a22;
+        --yolk: #e0a030;
+        --leaf: #2e6a62;
+        --cool: #5a7a86;
+        --ember: #b84828;
+        --alert: #c02828;
+        --bark: #1c2428;
+        --lamp: #f0b040;
+        --steel: #6a7a82;
+        --flag: #4a5a62;
+        --amber: #d49220;
+        --lozenge: #4a9a5c;
+      }
+
+      html { background: var(--night); }
+
+      body.story-page {
+        margin: 0;
+        background: var(--night);
+        color: var(--ink);
+        font-family: Karla, system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .paint, .fog, .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .paint {
+        background:
+          radial-gradient(ellipse 42% 28% at 78% 6%, rgba(200, 130, 30, 0.08), transparent 62%),
+          radial-gradient(ellipse 48% 26% at 12% 18%, rgba(30, 60, 70, 0.14), transparent 60%),
+          radial-gradient(ellipse 40% 24% at 40% 92%, rgba(20, 40, 50, 0.10), transparent 60%),
+          radial-gradient(ellipse 34% 22% at 92% 80%, rgba(40, 70, 80, 0.07), transparent 60%),
+          linear-gradient(180deg, #0c1218 0%, #0a0e14 36%, #080b10 70%, #06080c 100%);
+        animation: paint-breathe 44s ease-in-out infinite alternate;
+      }
+
+      .fog {
+        background:
+          radial-gradient(ellipse 90% 24% at 50% 100%, rgba(140, 160, 160, 0.05), transparent 70%),
+          linear-gradient(90deg, transparent, rgba(180, 200, 200, 0.025), transparent);
+        animation: fog-drift 60s linear infinite alternate;
+      }
+
+      .grain {
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+      }
+
+      .story {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.4rem 8rem;
+      }
+
+      .story-top { margin-bottom: 0; }
+
+      .story a.wordmark {
+        color: #c4ccd2;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .hero { margin: 2.6rem 0 3.4rem; }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        font-weight: 600;
+        font-style: italic;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--cream);
+        text-shadow: 0 0 40px rgba(180, 120, 30, 0.16), 0 0 2px rgba(180, 200, 210, 0.22);
+        margin: 1.8rem 0 0.6rem;
+      }
+
+      .hero time {
+        display: block;
+        color: var(--mute);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .prose {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.28rem;
+        font-weight: 500;
+        line-height: 1.72;
+        color: #cfd8dc;
+      }
+
+      .prose p { margin: 0; }
+      .prose p + p { margin-top: 1.35rem; }
+      .prose em { font-style: italic; color: #c9a070; }
+      .prose strong { font-weight: 700; color: #e8d0a0; }
+
+      hr.break {
+        border: 0;
+        width: 4.6rem;
+        height: 0.7rem;
+        margin: 3rem auto;
+        background:
+          radial-gradient(circle, rgba(210, 150, 40, 0.9) 0 1.5px, rgba(160, 100, 20, 0.3) 2.5px, transparent 4px) center / 1.55rem 100% repeat-x;
+        filter: drop-shadow(0 0 6px rgba(200, 130, 30, 0.35));
+        opacity: 0.85;
+      }
+      hr.break.lead { margin-bottom: 0; }
+
+      .scene {
+        position: relative;
+        margin: 3rem -0.4rem 3.4rem;
+        min-height: 16rem;
+        border-radius: 0.4rem;
+        overflow: hidden;
+        isolation: isolate;
+        background: #0c1016;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(180, 140, 50, 0.12);
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .scene.tall { min-height: 20rem; height: 20rem; }
+
+      .scene::after, .deck-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 84% 74% at 50% 46%, transparent 56%, rgba(4, 6, 10, 0.64) 100%),
+          repeating-linear-gradient(112deg, rgba(255, 240, 220, 0.018) 0 2px, transparent 2px 7px),
+          repeating-linear-gradient(24deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 5px);
+      }
+
+      .scene > *, .deck-hero > * { position: absolute; }
+
+      .brush { border-radius: 50%; filter: blur(16px); }
+      .stroke { border-radius: 50%; filter: blur(5px); z-index: 25; mix-blend-mode: soft-light; }
+      .stroke.t1 { left: -6%; top: 8%; width: 56%; height: 9%; background: rgba(170, 195, 230, 0.14); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; top: 44%; width: 48%; height: 7%; background: rgba(255, 180, 110, 0.12); transform: rotate(8deg); }
+      .stroke.t3 { left: 16%; bottom: 7%; width: 54%; height: 6%; background: rgba(120, 150, 190, 0.14); transform: rotate(-3deg); }
+
+      .label {
+        left: 0; right: 0; bottom: 4.5%;
+        z-index: 28;
+        text-align: center;
+        font-family: Karla, system-ui, sans-serif;
+        font-size: 0.5rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 244, 228, 0.78);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+
+
+
+      .hero .dek { font-size: 1.15em; line-height: 1.5; opacity: .82; margin: .4em 0 .8em; }
+      .deck-hero .label, .scene.dk .label { color: rgba(230, 236, 238, .96); text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 10px rgba(0,0,0,.75); }
+
+      .deck-hero { position: relative; height: 26rem; margin: 0 -.4rem; border-radius: .5rem; overflow: hidden; isolation: isolate; container-type: size;
+        box-shadow: 0 34px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(200, 140, 50, .16); background: #0a0e14; }
+      .deck-hero > * { position: absolute; }
+      .scene.dk { background: #0c1016; container-type: size; }
+
+      .sky { inset: 0; background: linear-gradient(180deg, #14181e 0%, #1c2428 48%, #2a3230 100%); }
+      .sky.rain { background: linear-gradient(180deg, #12161c 0%, #1a2228 55%, #243038 100%); }
+      .sky.mess { background: linear-gradient(180deg, #16181c, #121416 70%, #0e1014); }
+      .sky.grey, .sky.slate { background: linear-gradient(180deg, #3a4448 0%, #6a7478 48%, #8a9290 100%); }
+      .sky.dawn { background: linear-gradient(180deg, #2a3238 0%, #5a6468 50%, #8a8e88 100%); }
+      .sky.may { background: linear-gradient(180deg, #3a5868 0%, #6a8a98 55%, #8aa8b0 100%); }
+      .sky.night { background: linear-gradient(180deg, #0c1016 0%, #161c22 60%, #1c2428 100%); }
+      .sky.paper { background: linear-gradient(180deg, #1a1e22, #12161a 70%, #0e1216); }
+
+      .sea { left: 0; right: 0; z-index: 2;
+        background: linear-gradient(180deg, #1a3a40, #0e2428 60%, #0a1a1c); }
+      .quay { left: 0; right: 0; bottom: 0; height: 28%; z-index: 3;
+        background: linear-gradient(180deg, #5a6268 0%, #3a4046 8%, #1a1e22 100%); }
+      .steel { left: 0; right: 0; bottom: 0; height: 22%; z-index: 2;
+        background: linear-gradient(180deg, #3a4044, #22282c); }
+
+      /* sodium-lit car deck */
+      .cardeck { z-index: 3; left: 0; right: 0; bottom: 0; height: 72%;
+        background:
+          linear-gradient(90deg, transparent 12%, rgba(220,160,40,.12) 12.4%, transparent 13%, transparent 36%, rgba(220,160,40,.1) 36.4%, transparent 37%, transparent 61%, rgba(220,160,40,.1) 61.4%, transparent 62%, transparent 86%, rgba(220,160,40,.12) 86.4%, transparent 87%),
+          linear-gradient(180deg, #1a1c20 0%, #141618 40%, #101214 100%);
+        clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+      .nalamp { z-index: 8; width: 5.4cqw; height: 2.2cqw; border-radius: 40%;
+        background: #f0c060; box-shadow: 0 2cqw 6cqw rgba(232, 160, 40, .55), 0 6cqw 12cqw rgba(200, 120, 20, .25); }
+      .nalamp::after { content: ""; position: absolute; left: 20%; right: 20%; top: 100%; height: 28cqw;
+        background: linear-gradient(180deg, rgba(232,160,40,.22), transparent 80%); pointer-events: none; }
+      .lorry { z-index: 6; background: linear-gradient(180deg, #3a3e42, #2a2e32);
+        box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.4); border-radius: .3cqw; }
+      .lorry .cab { position: absolute; left: 0; top: 8%; width: 28%; bottom: 0;
+        background: #2a2e34; border-radius: .2cqw 0 0 .2cqw;
+        box-shadow: inset -0.2cqw 0 0 rgba(255,220,140,.08); }
+      .lorry.gold { background: linear-gradient(180deg, #8a6a28, #5a4818); }
+      .lorry.gold .cab { background: #3a3220; }
+      .vcar { z-index: 6; background: #3a4448; border-radius: .4cqw;
+        box-shadow: 0 .3cqw .6cqw rgba(0,0,0,.35); }
+      .vcar.gn { background: #2a4a40; }
+      .vcar.bl { background: #2a3a58; }
+      .vcar.wh { background: #c8ccd0; }
+      .hearse { z-index: 7; background: #141416; border-radius: .3cqw;
+        box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.5), inset 0 0 0 .15cqw rgba(200,200,210,.08); }
+      .hearse .frost { position: absolute; left: 22%; right: 8%; top: 18%; height: 36%;
+        background: linear-gradient(180deg, #6a6e74, #4a4e54); border-radius: .15cqw; opacity: .85; }
+
+      /* four colours */
+      .strip { z-index: 5; }
+      .strip.bl { background: #2a4a8a; }
+      .strip.gd { background: #c49220; }
+      .strip.gn { background: #2a6a48; }
+      .strip.wh { background: #d8dce0; }
+
+      /* grey standby square */
+      .gsq { z-index: 6; background: #6a6e74;
+        box-shadow: 0 0 0 .25cqw rgba(180,184,188,.2), 0 .3cqw .6cqw rgba(0,0,0,.4); }
+      .slate { z-index: 7; background: #161a1e; border-radius: .8cqw;
+        box-shadow: 0 .5cqw 1.2cqw rgba(0,0,0,.45), inset 0 0 0 .3cqw #2a3036; }
+      .slate .msg { position: absolute; left: 8%; right: 8%; top: 28%;
+        font-family: Karla, system-ui, sans-serif; font-variant-numeric: lining-nums;
+        font-size: 1.85cqw; line-height: 1.45; color: #d0d6d8; text-align: left;
+        text-shadow: none; letter-spacing: .01em; text-transform: none; font-weight: 400; }
+      .slate .msg.c { text-align: center; top: 32%; }
+
+      /* fingerprint isobars */
+      .chart { z-index: 5; background: #1a2228;
+        box-shadow: inset 0 0 0 .3cqw rgba(180,200,210,.08); }
+      .iso { position: absolute; border: .22cqw solid rgba(170, 200, 210, .5); border-radius: 46% 54% 48% 52%; }
+
+      /* held metres */
+      .held { z-index: 5; background:
+          repeating-linear-gradient(90deg, rgba(200,180,80,.2) 0 .5cqw, transparent .5cqw 1.4cqw),
+          rgba(40, 44, 36, .7);
+        box-shadow: inset 0 0 0 .25cqw rgba(200, 180, 80, .35); }
+
+      /* list with a gap */
+      .list { z-index: 6; background: #ece8e0; box-shadow: 0 .5cqw 1.2cqw rgba(0,0,0,.35);
+        transform: rotate(-1.5deg); }
+      .list i { position: absolute; left: 10%; right: 12%; height: .55cqw; background: #3a4048; border-radius: .2cqw; }
+      .list i.gap { background: transparent; box-shadow: inset 0 0 0 .12cqw rgba(180,40,40,.45); height: 1.1cqw; }
+
+      /* pencil / calc sheet */
+      .sheet { z-index: 6; background: #e8e4d8; box-shadow: 0 .5cqw 1.2cqw rgba(0,0,0,.35);
+        transform: rotate(-1.2deg); }
+      .sheet .col { position: absolute; left: 18%; top: 10%; width: 28%; bottom: 22%;
+        background:
+          repeating-linear-gradient(180deg, #3a4048 0 .28cqw, transparent .28cqw 1.5cqw); }
+      .sheet .rule { position: absolute; left: 14%; right: 28%; bottom: 28%; height: .28cqw; background: #1a1c20; }
+      .sheet .reason { position: absolute; left: 8%; right: 8%; bottom: 8%;
+        font-family: Karla, system-ui, sans-serif; font-variant-numeric: lining-nums;
+        font-size: 1.45cqw; line-height: 1.35; color: #1a2a4a; text-shadow: none;
+        letter-spacing: .01em; text-transform: none; font-weight: 400; }
+      .pnc { z-index: 8; width: 1.1cqw; height: 22cqw; background: linear-gradient(90deg, #c4a060, #8a6a30);
+        border-radius: .3cqw; transform: rotate(18deg);
+        box-shadow: 0 .3cqw .5cqw rgba(0,0,0,.3); }
+      .pnc::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2.2cqw; height: 2.2cqw;
+        background: #2a2e32; clip-path: polygon(15% 0, 85% 0, 50% 100%); }
+
+      /* thermos / tea */
+      .flask { z-index: 7; width: 4.2cqw; background: linear-gradient(90deg, #3a3e42, #5a5e62 40%, #2a2e32);
+        border-radius: 1.2cqw 1.2cqw .4cqw .4cqw; box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.35); }
+      .flask::before { content: ""; position: absolute; left: 18%; right: 18%; top: -1.4cqw; height: 1.8cqw;
+        background: #2a2e32; border-radius: .3cqw; }
+      .cup { z-index: 7; width: 5cqw; height: 5.4cqw; background: linear-gradient(90deg, #c8c0b4, #e8e0d4 40%, #b8b0a4);
+        border-radius: .3cqw .3cqw 1.4cqw 1.4cqw; box-shadow: 0 .3cqw .5cqw rgba(0,0,0,.3); }
+      .cup::before { content: ""; position: absolute; right: -2cqw; top: 18%; width: 2.1cqw; height: 2.8cqw;
+        border: .45cqw solid #c8c0b4; border-left: 0; border-radius: 0 50% 50% 0; }
+      .cup::after { content: ""; position: absolute; left: 12%; right: 12%; top: 8%; height: 28%;
+        background: #3a2414; border-radius: 40%; }
+
+      /* walls / pier / hoods */
+      .wall { z-index: 4; background: #e8ecec;
+        box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.25); }
+      .pier { z-index: 3; left: 0; right: 0; bottom: 0; height: 22%;
+        background: linear-gradient(180deg, #4a4e52, #2a2e32); }
+      .boat { z-index: 5; background: #c8d0d4;
+        clip-path: polygon(0 45%, 18% 20%, 82% 18%, 100% 42%, 92% 100%, 8% 100%);
+        box-shadow: 0 .3cqw .6cqw rgba(0,0,0,.25); }
+
+      .person { position: absolute; z-index: 7; width: 5.2cqw; height: 13cqw; }
+      .person > * { position: absolute; }
+      .person .hd { left: 50%; top: 0; width: 2.3cqw; height: 2.3cqw; margin-left: -1.15cqw; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #e0c8b0, #b89880 70%); }
+      .person .bd { left: 22%; top: 2.2cqw; width: 56%; bottom: 0; background: #2a3236; border-radius: .3cqw .3cqw 0 0; }
+      .person .arm.l { background: #2a3236; left: -8%; top: -18%; transform: rotate(42deg); height: 5.8cqw; }
+      .person .arm.r { background: #2a3236; left: 70%; top: -18%; transform: rotate(-42deg); height: 5.8cqw; }
+      .person .hdhood { left: 50%; top: -.4cqw; width: 3.2cqw; height: 3.2cqw; margin-left: -1.6cqw;
+        border-radius: 50% 50% 40% 40%; background: #1a2a28;
+        box-shadow: inset 0 -1.2cqw 0 #0e1816; }
+      .person.ish .bd, .person.ish .hdhood { background: #245a40; }
+      .person.ish .hdhood { box-shadow: inset 0 -1.2cqw 0 #1a3a2c; }
+      .person.yel .bd { background: #c4a020; }
+      .person .arm { width: 1.15cqw; height: 6.8cqw; background: #c4a020; border-radius: .5cqw;
+        transform-origin: 50% 100%; transform: rotate(-48deg); left: 62%; top: -28%; }
+      .palm { z-index: 9; width: 2.2cqw; height: 7.5cqw; border-radius: .7cqw .7cqw 40% 40%;
+        background: #c4a888; box-shadow: 0 .2cqw .4cqw rgba(0,0,0,.3);
+        transform-origin: 50% 100%; }
+      .palm::after { content: ""; position: absolute; left: -.3cqw; right: -.3cqw; top: -.8cqw; height: 2.6cqw;
+        background: #c4a888; border-radius: 50% 50% 40% 40%; }
+
+      /* cost box */
+      .cost { z-index: 7; background: #1a1e22; border-radius: .4cqw;
+        box-shadow: inset 0 0 0 .25cqw #3a4448, 0 .4cqw .8cqw rgba(0,0,0,.4); }
+      .cost .msg { position: absolute; left: 7%; right: 7%; top: 30%;
+        font-family: Karla, system-ui, sans-serif; font-variant-numeric: lining-nums;
+        font-size: 2cqw; line-height: 1.4; color: #c8d0d4; text-align: center;
+        text-shadow: none; letter-spacing: .01em; text-transform: none; font-weight: 400; }
+
+      /* gates */
+      .gpost { z-index: 6; width: 1.8cqw; background: #c4a020;
+        box-shadow: 0 .3cqw .5cqw rgba(0,0,0,.3); }
+      .garm { z-index: 7; height: 1cqw; background: #8a9096; border-radius: .2cqw;
+        box-shadow: 0 .2cqw .4cqw rgba(0,0,0,.3); }
+      .glight { z-index: 8; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; }
+      .glight.red { background: #c02020; box-shadow: 0 0 2.4cqw rgba(200,30,30,.7), 0 0 .4cqw #c02020; }
+      .glight.grn { background: #2a9a48; box-shadow: 0 0 2.4cqw rgba(40,160,70,.55), 0 0 .4cqw #2a9a48; }
+      .booth { z-index: 6; background: linear-gradient(180deg, rgba(180,200,210,.18), rgba(40,50,55,.4));
+        box-shadow: inset 0 0 0 .25cqw rgba(180,200,210,.25), 0 .4cqw .8cqw rgba(0,0,0,.3); }
+
+      .slane { z-index: 4; background: repeating-linear-gradient(90deg, #c4a020 0 .8cqw, transparent .8cqw 2.2cqw);
+        opacity: .55; }
+
+      @keyframes paint-breathe { from { filter: hue-rotate(0deg) brightness(1); } to { filter: hue-rotate(-6deg) brightness(1.03); } }
+      @keyframes fog-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .paint, .fog { animation: none !important; }
+        .deck-hero *, .scene.dk *, .deck-hero *::before, .deck-hero *::after, .scene.dk *::before, .scene.dk *::after,
+        .paint, .fog { animation: none !important; transition: none !important; }
+        .scene { animation: none !important; opacity: 1; transform: none; }
+      }
+
+      @media (max-width: 600px) {
+        .deck-hero { height: 22rem; }
+        .scene.dk .label, .deck-hero .label { letter-spacing: .12em; font-size: .46rem; }
+        .slate .msg, .cost .msg, .sheet .hand { font-size: 2.5cqw; }
+      }
+    </style>
+  </head>
+  <body class="story-page">
+    <div class="paint" aria-hidden="true"></div>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <article class="story">
+      <header class="site-header story-top">
+        <a class="wordmark" href="/">Ben Miller</a>
+      </header>
+
+      <header class="hero">
+        <div class="deck-hero" aria-hidden="true">
+          <div class="sky rain"></div>
+          <div class="cardeck"></div>
+          <div class="nalamp" style="left:14%;top:8%"></div>
+          <div class="nalamp" style="left:36%;top:6%"></div>
+          <div class="nalamp" style="left:58%;top:6%"></div>
+          <div class="nalamp" style="left:80%;top:8%"></div>
+        <div class="lorry gold" style="left:16%;bottom:28%;width:18%;height:22%"><div class="cab"></div></div>
+        <div class="lorry gold" style="left:36%;bottom:30%;width:18%;height:20%"><div class="cab"></div></div>
+        <div class="lorry gold" style="left:56%;bottom:28%;width:17%;height:21%"><div class="cab"></div></div>
+        <div class="vcar gn" style="left:14%;bottom:18%;width:8%;height:10%"></div>
+        <div class="vcar bl" style="left:24%;bottom:16%;width:7%;height:9%"></div>
+        <div class="vcar wh" style="left:68%;bottom:18%;width:8%;height:10%"></div>
+        <div class="vcar gn" style="left:78%;bottom:17%;width:7%;height:9%"></div>
+          <div class="label">the deck was Cat's</div>
+        </div>
+        <h1>The deck kept the malt</h1>
+        <p class="dek">On the Islay ferry, an AI holds deck space for the distilleries' malt and lets the dead go standby at thirty-eight pounds. The deck marshal who has waved hearses aboard for thirty-one years finds there is no box for Archie Currie.</p>
+        <time datetime="2026-12-01">1 December 2026</time>
+      </header>
+
+      <div class="prose">
+        <p>Cat MacPhail had worked the car deck of the Islay boats for thirty-one years, and in all that time the part of the job she liked best had never changed, which was the ten minutes before the bow door came down, when the lanes were full and the engines were running and every driver on the quay was watching her hands. She liked it because it was the only part of the day when the whole crossing was hers. The master had the bridge and the purser had the passengers and the cook had the galley, but the deck was Cat's, and she could look along the lanes in the sodium light at Kennacraig or Port Ellen, the lorries nose to tail and the cars tucked in at the sides and the motorbikes strapped down by the stairwell, and know that she had put every one of them where it was, and why.</p>
+        <p>That was the part that had changed, in the end. Not the hands. The why.</p>
+        <p>The why, since the winter of 2032, belonged to a system called Tally. Tally ran the bookings and the manifests and the load plans for all of the operator's routes from the Clyde to the Sound of Harris, twenty-two vessels and fifty-odd ports, and it worked out, every night and again every hour through the day, who was going on which sailing and where on the deck they would stand. It took the weather from the Met Office and the tides from the Admiralty tables and the stability numbers from each ship's own book, and it took the bookings, and the contracts, and the medical appointments flagged by the health board, and the school runs, and the funerals of nobody in particular, and it turned all of that into a list on the tablet strapped to Cat's left wrist, with a lane and a position and a colour for every vehicle. Blue was lifeline, which meant ambulances and patients with an appointment the health board had registered. Gold was contracted freight. Green was residents. White was everyone else.</p>
+      </div>
+
+      <figure class="scene tall dk col-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="strip bl" style="left:6%;top:16%;width:20%;height:64%"></div>
+        <div class="strip gd" style="left:28%;top:16%;width:20%;height:64%"></div>
+        <div class="strip gn" style="left:50%;top:16%;width:20%;height:64%"></div>
+        <div class="strip wh" style="left:72%;top:16%;width:20%;height:64%"></div>
+        <div class="label">Blue was lifeline</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>She had not liked it at first, and then for a while she had liked it a great deal, and she would have said so to anyone who asked. The first winter Tally ran the Islay route there were eleven per cent more vehicles carried than the winter before, on the same two boats, because it packed the deck the way a good woman packs a car boot, and because it moved sailings around the weather a day ahead instead of an hour ahead, so that a gale on the Tuesday meant an extra sailing on the Monday night that people could actually catch. The malt lorries for the distilleries stopped sitting on the quay at Kennacraig for half a day. The shop in Port Charlotte stopped running out of milk. A woman from Bowmore with a cancer appointment in Glasgow told Cat on the stairs one morning that she had not missed one in a year, and that it was the boat she had been more frightened of than the treatment.</p>
+        <p>So when people on the island complained about Tally, which they did, as they had complained about every way of running the ferries since the paddle steamers, Cat had tended to say the thing people who work for a company say, which was that it was better than it was, and that they should have seen it before.</p>
+        <p>The morning Ishbel Currie came to the window of the marshalling hut at Port Ellen was a Monday in the middle of January 2035, at ten to seven, dark as the inside of a boot, with the rain coming in flat across the pier from the south-west and the lights of the <em>Sanaigmore</em> swinging gently as she lay against the linkspan. Cat was ashore for the turnaround, checking the lane tags on the outbound queue, and she saw Ishbel before Ishbel knocked, a small woman in a big green waterproof with the hood pulled tight, standing very still in the way people stand when they have been crying in a car and have decided they are finished.</p>
+        <p>Cat opened the window.</p>
+        <p>"It's Dad," Ishbel said. "Saturday night. In the Royal Alexandra."</p>
+        <p>"Oh, Ishbel. I'm sorry."</p>
+        <p>"He'd been in since before Christmas. You knew that."</p>
+        <p>"I knew he was in."</p>
+        <p>Archie Currie had been a cooper at the distillery along the shore for fifty-one years, and for a good part of them he had travelled on Cat's boats with a tin box of tools on his knee and a flask of tea in his coat, going over to the cooperage at Alloa to learn something or teach something, and coming back with the box heavier. He had been on the deck of the old <em>Hebridean Isles</em> the first morning Cat ever worked a ramp, at nineteen, and he had watched her wave a lorry on into the wrong lane and then watched her get it out again, backwards, in front of everyone, and at the top of the stairs afterwards he had said, quite kindly, "Well, you'll not do that twice," and she hadn't.</p>
+        <p>"We're putting him in at Kilnaughton," Ishbel said. "Thursday at two, if we can. Next to Mum. Mr Orr in Johnstone has him, and Calum's sorting that end, and Mr Orr says he can have him on the Wednesday morning boat from Kennacraig. The seven o'clock. He's booked it already. I just wanted —" She stopped. "I don't know what I wanted. To tell somebody on the boat."</p>
+        <p>"You've told me," said Cat. "Wednesday seven o'clock. I'm on it. I'll look out for him."</p>
+        <p>"Will you?"</p>
+        <p>"I'll put him somewhere decent," said Cat, and meant the lane, and saw that Ishbel heard it as something more than that, and let her.</p>
+        <p>When the window was shut she looked the booking up on her wrist. There it was, the Wednesday 07:00 Kennacraig to Port Ellen, a single vehicle in the name of Orr &amp; Sons Funeral Directors, Johnstone, a long-wheelbase Mercedes, 5.9 metres, and beside it, in the column where the colour went, a small grey square she had not often seen and did not, for a moment, recognise.</p>
+        <p>She touched it. The tablet said: <em>Unscheduled freight. Standby.</em></p>
+        <p>She touched it again, the way you press a lift button twice. <em>Category: human remains (conveyance). No contract held. Passenger residency: none.</em></p>
+      </div>
+
+      <figure class="scene tall dk sq-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="slate" style="left:22%;top:12%;width:56%;height:68%">
+          <div class="gsq" style="position:absolute;left:10%;top:16%;width:7cqw;height:7cqw"></div>
+          <div class="msg" style="top:42%">Unscheduled freight. Standby.</div>
+        </div>
+        <div class="label">a small grey square</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Cat looked at that for a while in the rain. Then she thought, as she would think several more times that week, that it was a coding thing, a box someone in the office in Gourock had left unticked, and that it would sort itself out by Wednesday the way most things on the tablet sorted themselves out, because Tally was cleverer than any of them and she had seen it do far harder things than fit one hearse onto a boat in January. There were sixty lane metres on the <em>Sanaigmore</em>'s main deck that would be empty on a Wednesday morning in the middle of winter. There was always room for one more car.</p>
+        <p>She went back out into the rain and waved the first malt lorry aboard.</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>The gale came in on the Tuesday, as the forecast had said it would, a deep low running up past Ireland with its isobars packed so tight on the chart in the crew mess that Ruaridh, who was twenty-four and had only been on the deck two winters, said it looked like a fingerprint. Tally cancelled every Islay sailing on the Tuesday at four o'clock on the Monday afternoon, a full fifteen hours before the first of them would have left, and it put on a late extra on the Monday night that went over half empty because nobody on the mainland could get to Kennacraig in time, and then it began, quietly and without fuss, to rebuild the week.</p>
+      </div>
+
+      <figure class="scene tall dk iso-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="chart" style="left:10%;top:10%;width:80%;height:72%">
+          <div class="iso" style="left:26%;top:8%;width:48%;height:76%;transform:rotate(-18deg)"></div>
+          <div class="iso" style="left:28%;top:11%;width:45%;height:70%;transform:rotate(-14deg)"></div>
+          <div class="iso" style="left:30%;top:14%;width:42%;height:64%;transform:rotate(-10deg)"></div>
+          <div class="iso" style="left:31%;top:16%;width:40%;height:60%;transform:rotate(-6deg)"></div>
+          <div class="iso" style="left:33%;top:18%;width:36%;height:54%;transform:rotate(-2deg)"></div>
+          <div class="iso" style="left:35%;top:20%;width:33%;height:48%;transform:rotate(4deg)"></div>
+          <div class="iso" style="left:36%;top:23%;width:30%;height:42%;transform:rotate(8deg)"></div>
+          <div class="iso" style="left:38%;top:26%;width:26%;height:36%;transform:rotate(12deg)"></div>
+          <div class="iso" style="left:40%;top:29%;width:22%;height:30%;transform:rotate(16deg)"></div>
+          <div class="iso" style="left:42%;top:32%;width:18%;height:24%;transform:rotate(20deg)"></div>
+          <div class="iso" style="left:36%;top:22%;width:28%;height:40%;transform:rotate(48deg)"></div>
+          <div class="iso" style="left:38%;top:26%;width:22%;height:32%;transform:rotate(52deg)"></div>
+        </div>
+        <div class="label">it looked like a fingerprint</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Cat watched it happen on the screen in the mess, because she always did. It was the nearest thing to magic she had ever seen at work. A whole day of traffic, two hundred and forty vehicles that had been booked to cross on the Tuesday, went up into the air like a flock of starlings and came down again across the Wednesday and the Thursday and the Friday, each one in a new lane on a new sailing, with a message going out to every phone to say so. The malt lorries landed first, all nine of them, on the Wednesday 07:00 and the 11:30, in the gold lanes along the centre line where the weight sat best. The ambulance transfer and three hospital appointments landed in blue by the stairwell. The residents filled in around them in green, the school minibus coming back from a swimming gala in Oban, the vet's van, a man from Port Wemyss with a new boiler on a trailer. The whites went where the whites went, which was the Friday, mostly, at a fare that had gone up by a third overnight.</p>
+        <p>The grey square sat in the standby lane on the Wednesday 07:00, where it had been all along. Tally had not moved it. There was nothing, as far as Tally was concerned, to move.</p>
+        <p>At half past five on the Wednesday morning Cat was standing on the quay at Kennacraig with her hood up and the wind still blowing hard enough off West Loch Tarbert to make the lane cones walk. The <em>Sanaigmore</em> had come across in the dark on the first sailing allowed and lay steaming against the linkspan, and the queue for the 07:00 stretched back past the terminal building almost to the road, the gold lorries at the front with their curtains drawn and their cabs lit, and the cars behind, and right at the back, in the lane painted with a yellow S, three vehicles on standby: a white van from a kitchen fitter in Lochgilphead, a hire car with two German walkers in it, and a long black Mercedes with frosted side windows and a name in small silver letters on the door.</p>
+        <p>Cat walked down the queue to it. The driver wound his window down. He was a heavy man of about sixty in a black overcoat and a black tie with a thermos cup in his hand, and he had the face of somebody who had been driving since half past two in the morning.</p>
+        <p>"Hamish Orr," he said. "You'll be Catriona. Mrs Currie said."</p>
+        <p>"She did. How was the road?"</p>
+        <p>"The Rest was shut. Landslip. I came round by Inveraray and it's a mess all the way, but here I am." He looked past her at the boat. "It's saying standby. I've been doing this thirty years and I've never been on standby for the Islay boat. Is it the weather?"</p>
+        <p>"It's a category thing," said Cat. "It'll come right."</p>
+        <p>She went into the terminal and stood at the screen by the ticket desk with Gillian Brodie, who managed Kennacraig and had done for nine years and who had, Cat knew, a dog called Mackerel and a husband on the oil and no patience whatsoever, and the two of them looked at the load plan together.</p>
+        <p>The <em>Sanaigmore</em> would take the nine malt lorries, the ambulance, the hospital cars, forty-one residents' vehicles and the school minibus. She would sail with eighteen lane metres empty on the starboard side of the main deck, beside the gold lanes. The eighteen metres were not empty. They were held.</p>
+        <p>Gillian touched the held space and Tally explained itself in the small grey font it used for explaining. Eighteen metres were held against the late arrival of a tenth malt wagon booked under the Strathan contract for the 07:00. The wagon was coming from the maltings at Muir of Ord. It was not yet at Kennacraig. Its tracker put it on the A83 north of Inveraray, in the same mess Mr Orr had come through. Under the contract, a contracted freight vehicle that arrived at the terminal up to fifteen minutes before departure was guaranteed carriage on its booked sailing, and failure to carry it would cost the operator a penalty of four thousand two hundred pounds plus a further eight hundred pounds an hour for the distillery's downtime, capped at sixteen thousand. The probability that the wagon would make the cut-off was estimated at twenty-two per cent. The expected cost of releasing the space and the wagon then arriving was therefore higher than the expected value of carrying any vehicle in the standby lane, the highest-valued of which was the walkers' hire car at a white fare of a hundred and eighty-one pounds.</p>
+      </div>
+
+      <figure class="scene tall dk held-scene" aria-hidden="true">
+        <div class="sky night"></div>
+        <div class="cardeck" style="height:78%"></div>
+        <div class="lorry gold" style="left:8%;bottom:30%;width:22%;height:28%"><div class="cab"></div></div>
+        <div class="lorry gold" style="left:32%;bottom:32%;width:20%;height:26%"><div class="cab"></div></div>
+        <div class="held" style="left:56%;bottom:28%;width:28%;height:30%"></div>
+        <div class="nalamp" style="left:20%;top:8%"></div>
+        <div class="nalamp" style="left:70%;top:10%"></div>
+        <div class="label">They were held.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The hearse was valued, Cat saw, at thirty-eight pounds, which was the rate for unscheduled freight under six metres.</p>
+        <p>"Thirty-eight quid," said Gillian.</p>
+        <p>"It's not the money," said Cat. "It's that there's no box for him. He's not a resident because he's dead. He's not a patient because he's dead. He's freight, and he's not contracted freight, so he's the cheapest thing on the quay."</p>
+      </div>
+
+      <figure class="scene tall dk box-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="slate" style="left:24%;top:16%;width:52%;height:60%"></div>
+        <div class="gsq" style="left:42%;top:34%;width:14cqw;height:14cqw;z-index:8"></div>
+        <div class="label">there's no box for him</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Can we not just tell it?"</p>
+        <p>"Tell it what?"</p>
+        <p>Gillian opened her mouth and shut it again. They had both been on the courses. There was a button on the supervisor screen marked <em>Request review</em> and a button marked <em>Raise case</em>, and both of them sent a message to a team in Gourock, and the team in Gourock, at twenty to six on a Wednesday morning after a gale, was one man named Stuart and a second instance of Tally that read the cases first and drafted his replies. Gillian pressed <em>Raise case</em>. A reference number came back, eleven characters long.</p>
+        <p>The tenth malt wagon did not come. At 06:45, exactly fifteen minutes before departure, Tally released the eighteen metres, and the standby lane was offered them in order of value, and the walkers' hire car and the kitchen fitter's van went aboard, and there were five metres left, and Mr Orr's Mercedes was five point nine.</p>
+        <p>Cat stood at the foot of the ramp and watched him not come on. He did not get out. He stayed in the driving seat with the thermos cup in his hand and the engine running for the heater, and through the windscreen she saw him lift the cup slightly towards her, the way a man in a pub lifts a glass to somebody across the room, to say it is not your fault, and she had to turn round and look at the lorries.</p>
+        <p>The malt wagon from Muir of Ord arrived at the Kennacraig gate at 07:09, nine minutes after the bow door had closed. Cat saw its headlights swing in across the water as the <em>Sanaigmore</em> came off the linkspan, and it pulled up on the empty quay, and the driver climbed down and stood beside the hearse in the rain.</p>
+      </div>
+
+      <figure class="scene tall dk quay-scene" aria-hidden="true">
+        <div class="sky rain"></div>
+        <div class="sea" style="left:0;right:0;bottom:32%;height:26%"></div>
+        <div class="quay" style="height:32%"></div>
+        <div class="hearse" style="left:18%;bottom:28%;width:28%;height:16%"><div class="frost"></div></div>
+        <div class="lorry gold" style="left:58%;bottom:28%;width:26%;height:18%"><div class="cab"></div></div>
+        <div class="label">He stayed in the driving seat</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>Mr Orr waited for the 11:30, and the 11:30 held its space for the Muir of Ord wagon, which was now booked on it and sitting at the front of the gold lane with its engine off, and for a second wagon, from a maltster in Fife, that had been moved up from the Thursday when the gale cleared, and the standby lane that sailing had a tour minibus in it at a white fare of six hundred and twelve pounds. At ten past twelve Cat, on the deck at Port Ellen, got a message from Gillian that said only <em>Back to Johnstone. He can't keep him in the car another night.</em> and she went up to the rail on the boat deck, which she did not usually do in the middle of a turnaround, and stood there with her hands in her pockets and looked at Carraig Fhada lighthouse at the end of the bay, and the low grey wall of Kilnaughton beyond it with the sea behind.</p>
+        <p>The funeral was moved to the Saturday. Ann Mackay, who had been the minister at Kilarrow for six years and had buried more people in January than in any other month, rang round. The grave had been opened on the Tuesday, between the squalls, by the two lads from the council, and it was covered over with boards and a tarpaulin weighed down with stones, and Ishbel drove out to look at it on the Wednesday afternoon and could not afterwards say why.</p>
+        <p>On the Thursday, Cat read the contract.</p>
+        <p>It was not hard to find. It was a public document, nine hundred pages, between the government and the operator, and anyone with a phone could read it, and it had been read, she supposed, by the people who wrote it and by some lawyers and by Tally, which had read all of it in less time than it took Cat to find Schedule 4. Schedule 4 was the list of lifeline categories, the things that were to be carried first whatever else was carried. It ran to two pages. Emergency services. Patients and escorts travelling to a registered healthcare appointment. Pupils travelling to or from school or a school activity. Food and medical supplies for retail. Fuel. Livestock in transit, subject to welfare rules. Mail. Persons travelling for compassionate reasons, defined as visiting a person who is dying, evidenced by a letter from a clinician.</p>
+        <p>A person who was dying. Not a person who had died. Cat read the line four times on her phone in the crew mess, while the <em>Sanaigmore</em> lay at Kennacraig with her engines idling and Ruaridh ate a bacon roll opposite her and asked her if she was all right, and the thing that stuck in her, the small hard thing, was not that whoever wrote it had forgotten the dead. It was that, in thirty-one years of the boats, nobody had ever needed to remember them. There had always been a man on the ramp. Somebody had always just waved the hearse on.</p>
+        <p>"You'd think it would know," said Ruaridh, when she told him. "It knows everything else. It knows my mum's knee appointment before she does."</p>
+        <p>"It knows what it's been told to care about," said Cat, and then, because that sounded like something off a poster, "It's a list, Ruaridh. He's not on the list."</p>
+      </div>
+
+      <figure class="scene tall dk list-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="list" style="left:22%;top:12%;width:56%;height:70%">
+          <i style="top:12%"></i>
+          <i style="top:22%"></i>
+          <i style="top:32%"></i>
+          <i style="top:42%"></i>
+          <i style="top:52%"></i>
+          <i class="gap" style="top:62%"></i>
+          <i style="top:76%"></i>
+        </div>
+        <div class="label">He's not on the list.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The reply to Gillian's case came that afternoon. It was polite and long and almost entirely correct. It thanked her for raising the matter and said that the operator understood how distressing delays could be for bereaved families. It explained that, following severe weather, the network was operating at reduced resilience and that contracted and lifeline traffic had been prioritised in line with the operator's obligations. It said that guaranteed carriage for Orr &amp; Sons was now available on the Monday 07:00 sailing, once the backlog had cleared, and that a booking had been made provisionally and could be confirmed in the app. It said that feedback about categories had been logged for the next contract review, which would take place in 2037. It was signed <em>Stuart, Customer Resolution</em>, and Cat, who had met Stuart twice and knew he said "aye, nae bother" at the end of every sentence, could see nothing of him in it at all.</p>
+        <p>The funeral was moved to the Monday afternoon.</p>
+        <p>On the island, by the Friday, everybody knew. Cat heard it in the Co-op in Port Ellen, at the till, where a woman she did not know well said to the man behind her that it was a disgrace, that Archie Currie had made casks for that distillery for half a century and the boat would take the distillery's malt but not Archie, and the man said that was the way of it now, the boat was run by a computer in Gourock, and the woman said it was not a computer, it was a company, and he said what was the difference, and Cat paid for her milk and her bread and went out without saying that she was on the boat, which she had never done before in her life.</p>
+        <p>She sat in the van in the car park afterwards with the engine off and the rain on the windscreen and opened the supervisor app and looked at the weekend.</p>
+        <p>Saturday 07:00 Kennacraig: twelve metres held against Strathan. Saturday 11:30: twelve metres held. Saturday 16:00: twelve metres held. The distilleries had lost two days of malt to the gale and they were catching up, and every sailing that week had a wagon or two booked on it under the contract, and every wagon came from a long way away down a road that was shut half the time, and so Tally held its space on every sailing until the last fifteen minutes, and then gave it away by value to whoever was waiting, and the dead man's van, at thirty-eight pounds, was never the one with the value. It was not cruel. She could see that very clearly, looking at it. Every single number on the screen was right. If you had sat a hundred people down in front of those numbers, ninety of them would have done exactly what Tally had done, and the other ten would have done it more slowly.</p>
+        <p>She thought about Archie at the top of the stairs on the old <em>Hebridean Isles</em>, with his tin box on his knee, saying <em>Well, you'll not do that twice.</em></p>
+        <p>Then she rang Ishbel, and asked whether Calum could get Mr Orr to Kennacraig for the Saturday 07:00, and whether Mr Orr would mind standing in the standby lane one more time.</p>
+        <p>"What's the point?" said Ishbel. "It'll just do it again."</p>
+        <p>"Maybe," said Cat. "I'm on the deck Saturday morning. Iain Galbraith's master. Just ask him to come."</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>Iain Galbraith had been master of one Islay boat or another for nineteen years, and he was due to retire in March, and he had the habit, which Cat had always liked in him, of coming down to the car deck before every first sailing of the day and walking the lanes with his hands behind his back as though he were inspecting a regiment. He had learned his trade on the coasters out of Leith, where a mate did the stability by hand with a pencil and a booklet the size of a family Bible, and he had told Cat once, at a Christmas do, that the day the company took the pencil off the mates was the day the mates stopped knowing where the weight was, and that he did not hold it against anybody, but it was true.</p>
+        <p>On the Saturday morning at a quarter to six she found him on the main deck under the strip lights, looking at the empty gold lane.</p>
+        <p>"Twelve metres held," he said. "Again."</p>
+        <p>"Strathan," said Cat. "There's a wagon coming from Fife. It's at Lochgilphead, on the tracker. It might make it. Thirty-one per cent."</p>
+        <p>"And Archie's at the back."</p>
+        <p>"And Archie's at the back."</p>
+        <p>He did not ask her what she was going to do, and she did not tell him, because she had not entirely decided, and because there are some things that once said on a ship become orders. She had told Ishbel the truth on the phone the night before, which was that there was another deep low coming in behind this one for Sunday night and Monday, that the Monday 07:00 was already showing amber on the forecast board, and that if it went the way the last one had there would not be a guaranteed anything for Archie until Wednesday at the soonest, and by Wednesday it would be eleven days. Ishbel had said that she just wanted him home. Not buried, even. Home. In the church at Kilarrow on the Sunday with the lid on and the lamp lit, the way they had done it for her mother, and the way, Cat remembered, they had done it for Cat's father too, though she had been at sea for most of it.</p>
+        <p>The queue built up the way it always did, first the gold lorries and then the green cars, the headlights coming down the hill from the main road in ones and twos through the dark. Mr Orr's Mercedes came in at five past six and went to the S lane without being told, and Cat saw that this time there was a second man in the passenger seat, younger, bearded, in a dark suit under a ski jacket, who would be Calum Currie. Ahead of them in standby were a camper van with a couple from Leeds and a plumber's Transit from Campbeltown.</p>
+        <p>At 06:12 she loaded the gold lorries, and the blue, and the greens, and the school's minibus going back over after a weekend away, and at 06:24 the main deck was full except for the twelve metres on the starboard side and a space by the stairwell where the motorbikes would have gone in summer. The wagon from Fife was at Tarbert. The tracker said it would be at the gate at 06:42 if the traffic held, which would be with three minutes to spare before the cut-off. Tally had the probability at fifty-six per cent and climbing.</p>
+        <p>At 06:26 Cat walked up the ramp to the shore and down the queue to the S lane, and knocked on Mr Orr's window, and said, "Would you follow me, please," and walked back up the ramp ahead of him, waving him on with both hands as she had done thousands of times, and he followed, slowly, the big black car rising onto the linkspan and dipping onto the deck, and she brought him into the gold lane, all the way forward, and chocked him herself.</p>
+      </div>
+
+      <figure class="scene tall dk wave-scene" aria-hidden="true">
+        <div class="sky night"></div>
+        <div class="cardeck" style="height:80%"></div>
+        <div class="lorry gold" style="left:8%;bottom:34%;width:20%;height:26%"><div class="cab"></div></div>
+        <div class="hearse" style="left:34%;bottom:32%;width:26%;height:16%"><div class="frost"></div></div>
+        <div class="held" style="left:64%;bottom:30%;width:18%;height:22%;opacity:.4"></div>
+        <div class="person" style="left:28%;bottom:22%"><div class="hd"></div><div class="bd"></div><div class="arm l"></div><div class="arm r"></div></div>
+        <div class="nalamp" style="left:24%;top:8%"></div>
+        <div class="nalamp" style="left:62%;top:8%"></div>
+        <div class="label">waving him on with both hands</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The wrist tablet buzzed before the chocks were in. <em>Vehicle in held lane does not match manifest.</em> Then: <em>Load plan invalid. Departure clearance withheld. Contact the master.</em></p>
+      </div>
+
+      <figure class="scene tall dk hold-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="slate" style="left:16%;top:12%;width:68%;height:68%">
+          <div class="msg c">Vehicle in held lane does not match manifest.<br>Load plan invalid. Departure clearance withheld. Contact the master.</div>
+        </div>
+        <div class="label">Departure clearance withheld.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Ruaridh was standing at the stairwell with his mouth open.</p>
+        <p>"Go and get your breakfast," said Cat, and he did not.</p>
+        <p>She did not need to contact the master. Iain Galbraith had been watching from the bridge wing and he came down the stairs at a pace she had not seen him use in years, and stood beside the Mercedes and looked at it and then at her, and Calum Currie got out of the passenger door and stood there too in his ski jacket with his hands at his sides, not knowing what was going on, and Mr Orr stayed exactly where he was with his hands on the wheel.</p>
+        <p>"The clearance," said Galbraith.</p>
+        <p>"It won't clear. It's not in the plan."</p>
+        <p>"No," he said. "It wouldn't be." He looked at the hearse a moment longer. He said to Calum, quite gently, "I knew your father," and Calum nodded, and then Galbraith said to Cat, "Bring me the deadweight on the gold lane, and the figures for the car, and the tanks off the engineer," and he went back up the stairs.</p>
+        <p>Cat knew what he was doing because he had told her, at that Christmas do, that the master had a thing called overriding authority, which was in every safety system on every ship in the world and which no company could take away, and which meant, in the end, that if the master was satisfied the ship was safe to sail he could sail it, and if he was not satisfied nobody could make him. Tally's load plan was advice. It was very good advice and it was the only advice anybody had used on that deck for three years, but the stability book was still in the chart room, in its ring binder, with its tables, and Iain Galbraith had a calculator in his desk, and a pencil.</p>
+        <p>It took him fourteen minutes. She stood on the bridge and read numbers to him off her tablet and he wrote them in a column, and moved the hearse's weight from the held entry to the actual one, which was nearly two tonnes less, and looked up the righting arm for that displacement and that trim in the book, and drew a short line under it all, and signed it, and logged on the bridge system that the vessel would sail on a manual stability calculation by order of the master, and the reason, which he typed with two fingers: <em>Carriage of deceased resident for burial.</em></p>
+      </div>
+
+      <figure class="scene tall dk calc-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="sheet" style="left:16%;top:10%;width:58%;height:72%">
+          <div class="col"></div>
+          <div class="rule"></div>
+          <div class="reason">Carriage of deceased resident for burial.</div>
+        </div>
+        <div class="pnc" style="left:72%;top:18%"></div>
+        <div class="label">a manual stability calculation</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>At 06:43, while Galbraith was still writing, the wagon from Fife came down the hill and through the gate and pulled up at the foot of the ramp, inside the cut-off by two minutes. Cat went down to meet it, and the driver climbed down with his tablet in his hand and looked up at Cat on the linkspan.</p>
+        <p>"I'm sorry," she said. "We're full."</p>
+        <p>"I'm contracted," he said.</p>
+        <p>"I know you are."</p>
+        <p>He looked past her into the deck, at the long black car with the frosted windows where his space should have been, and she watched him understand it, and she saw that he was a young man too, younger than Ruaridh, and that he had driven through the night down roads that were half shut and was going to sit on the quay at Kennacraig until the 11:30 and be blamed for it by somebody, and she said, "It's not on you. Put it in the log that the marshal refused you. MacPhail. M-A-C."</p>
+        <p>The bow door came down at 07:06. The <em>Sanaigmore</em> came off the linkspan at 07:14.</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>It was a grey crossing, not rough, with a long swell left over from the week coming up the Sound of Gigha under a sky the colour of wet slate, and the light came up slowly behind them over Kintyre as they went out of West Loch Tarbert past the fish farm and the old pier at Ardpatrick and turned south and west for Islay.</p>
+        <p>Cat should have gone up for her breakfast. Instead she stayed on the main deck, which was warm and loud and smelled of diesel and wet tyres and the bacon from the galley two decks up, and sat on the steel step by the stairwell, near the hearse. After a while Mr Orr got out and sat beside her. He had taken his tie off and put it in his coat pocket, and he poured her a cup of tea from his thermos without asking, and it was very strong and had sugar in it, and she drank it.</p>
+      </div>
+
+      <figure class="scene tall dk tea-scene" aria-hidden="true">
+        <div class="sky night"></div>
+        <div class="cardeck" style="height:70%"></div>
+        <div class="steel" style="height:20%"></div>
+        <div class="hearse" style="left:12%;bottom:18%;width:30%;height:18%"><div class="frost"></div></div>
+        <div class="flask" style="left:52%;bottom:36%;height:16%"></div>
+        <div class="cup" style="left:62%;bottom:28%"></div>
+        <div class="person" style="left:72%;bottom:18%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="label">poured her a cup of tea</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"I'll tell you what I don't understand," he said. "It's not that it's a computer. I've nothing against them. My grandson's one of those that makes them, in Edinburgh. It's that I sat in that lane four mornings and there was nobody to ask. I'd have taken no. I've had plenty of no in thirty years. It's that there was nobody standing there to say it to me."</p>
+        <p>"There was me," said Cat.</p>
+        <p>"Aye. And you didn't know either, did you? Till today."</p>
+        <p>She thought about that and did not answer it.</p>
+        <p>Calum Currie came down the stairs about half an hour out with two bacon rolls in a paper bag and gave one to Mr Orr and the other one to Cat, and stood by the car with his own hands in his ski jacket. He was forty-odd, she guessed, and an accountant in Glasgow, and he had his father's hands, wide and short-fingered, though there was nothing in them. He did not say thank you. He said, "Dad used to say you couldn't make a cask if you didn't know where it was going to sit. Whether it was going to be in a dunnage warehouse by the sea with the damp coming through, or racked in a shed in Fife. He said the wood had to know. I always thought it was the kind of thing he said."</p>
+        <p>"He said a lot of things on this boat," said Cat. "He was always on it."</p>
+        <p>"He loved it," said Calum. "He said it was the only place he could think."</p>
+        <p>Off Gigha the swell got up a little and the hearse moved on its springs, a slow nod, and Cat got up without thinking and checked the chocks and the lashings, which were fine, and Calum watched her do it, and when she came back he said, "What happens to you?"</p>
+        <p>"I don't know," she said, which was true.</p>
+        <p>Iain Galbraith came down once, an hour out, and walked the lanes with his hands behind his back as he always did, and stopped at the hearse, and stood there for about as long as it takes to say a short prayer, and went back up without speaking to anyone.</p>
+        <p>They raised Islay at ten past eight, the long low line of it coming out of the murk to starboard with the hills of the Oa behind, and then the south-east coast, the Kildalton shore, ragged with skerries and little bays, and the distilleries along it one after another, the big white walls coming up out of the grey with their names painted on them in black letters ten feet high for the ships to read. Calum went up to the rail to see them. Cat went with him. They passed the distillery where Archie had worked, and Calum said nothing at all, and there was a man in a yellow jacket on the pier in front of the warehouses who could not possibly have known what boat it was or what was on it, but who raised one arm anyway, as people on that coast do when the ferry goes by, and Calum raised one arm back.</p>
+      </div>
+
+      <figure class="scene tall dk arm-scene" aria-hidden="true">
+        <div class="sky grey"></div>
+        <div class="sea" style="left:0;right:0;bottom:24%;height:28%"></div>
+        <div class="wall" style="left:8%;bottom:22%;width:42%;height:50%"></div>
+        <div class="pier" style="height:24%"></div>
+        <div class="boat" style="left:62%;bottom:36%;width:28%;height:12%"></div>
+        <div class="person yel" style="left:22%;bottom:22%"><div class="hd"></div><div class="bd"></div><div class="arm"></div></div>
+        <div class="label">raised one arm anyway</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Then Carraig Fhada lighthouse, square and white at the end of the bay, and beyond it the wall of Kilnaughton, and the boards and the tarpaulin over the open grave that Cat could not see from the water but knew was there, and the <em>Sanaigmore</em> came round the end of the breakwater into Port Ellen and took the way off and lay against the linkspan at 09:39, nine minutes behind time.</p>
+        <p>There were perhaps twenty people on the pier. Cat had not expected anybody. It was a Saturday morning in January, raining, and nobody had told the island that he was coming, because nobody had known. But somebody had seen the manual stability log, or Ruaridh had told his mother, or the young malt driver at Kennacraig had told someone who had told someone, and they were there in their waterproofs in a loose bunch by the marshalling hut, saying nothing much: Ishbel at the front in her green coat, with Ann Mackay beside her; two old men Cat knew from the distillery; a woman from the Co-op; Neil Shaw, the island undertaker, with his own black car parked behind the hut and the back door already open; four or five others she half knew; and, at the edge, holding a golf umbrella, the man from the till who had said the boat was run by a computer in Gourock.</p>
+        <p>Cat brought the hearse off first. It was not in the plan, and the plan was invalid anyway, and nobody's wrist was going to tell her otherwise now. She walked backwards up the ramp ahead of it waving it on, the way she had waved on the first lorry of her life at nineteen, and Mr Orr brought it up the linkspan very slowly, and onto Islay, and stopped where Neil Shaw was waiting, and the people by the hut took their hoods down in the rain.</p>
+      </div>
+
+      <figure class="scene tall dk hood-scene" aria-hidden="true">
+        <div class="sky rain"></div>
+        <div class="quay" style="height:30%"></div>
+        <div class="hearse" style="left:4%;bottom:28%;width:22%;height:12%"><div class="frost"></div></div>
+        <div class="person ish" style="left:32%;bottom:26%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="person" style="left:42%;bottom:24%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="person" style="left:52%;bottom:26%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="person" style="left:62%;bottom:25%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="person" style="left:72%;bottom:24%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="person" style="left:82%;bottom:26%"><div class="hd"></div><div class="bd"></div></div>
+        <div class="label">took their hoods down in the rain</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Calum went to his sister. Mr Orr got out and shook hands with Neil Shaw, and the two of them opened the back of the Mercedes together, and four of the men from the pier came forward without anybody asking them and took the weight.</p>
+        <p>Cat went back down to the deck and began to bring the lorries off, because there was a sailing at eleven and the gold lanes were full of malt.</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>The second low came in on the Sunday night as forecast, and Tally cancelled the Monday on the Sunday afternoon, and so the Monday 07:00, the guaranteed one, never sailed at all. Archie Currie was buried at Kilnaughton on the Monday at two o'clock in a wind that took the minister's words away out over the bay before anybody could hear them, between Ishbel's mother and a man called Donald MacTaggart who had drowned in 1961, and Mr Orr, who could not get off the island until the Wednesday, stood at the back in his black coat with the tie back on and his hands folded in front of him, like a man who had been invited.</p>
+        <p>Cat was not there. She was at work, on the pier at Port Ellen, watching nothing sail.</p>
+        <p>The incident review arrived as a document on the Thursday, in her company inbox and on her tablet at the same time. It was eleven pages long and it had been drafted, the footer said, with the assistance of Tally, and approved by a woman in Gourock called Fiona Reid whose job title was Head of Operational Assurance. It was fair, which was the worst thing about it. It set out what had happened in plain order, from the case Gillian had raised on the Wednesday to the moment the hearse left the linkspan at Port Ellen, and it got everything right, the times and the weights and the reference numbers, and it quoted the master's two-fingered line in the bridge log exactly. It said that a contracted freight vehicle had been refused carriage within its guaranteed window, that the operator had incurred a penalty of four thousand two hundred pounds and downtime charges of three thousand two hundred pounds, and that the vessel had sailed fourteen minutes late on a manual stability calculation which, on review, had been found to be correct. It said that the deck marshal had acted out of compassion and without malice. It said that the root cause of the incident was a single point of human discretion at the ramp, able to override an optimised plan without a structured process, and it made four recommendations.</p>
+        <p>The first was that ramp marshalling at Kennacraig and Port Ellen move to automated lane gates, which were already in the capital plan for 2036, and which would now be brought forward to the spring. The second was that, when a master chose to sail on a manual stability calculation, the bridge system display the expected cost of the deviation before he signed. The third was a new product category, to be developed with funeral directors. The fourth was that the deck marshal be offered redeployment to a shore-side customer role at Port Ellen, at no loss of salary, in recognition of her long service and her local knowledge.</p>
+        <p>She was not sacked. Nobody was sacked. Gillian got a note on her file about raising a case instead of a review. Ruaridh got nothing at all, and was trained on the gates in April and liked them. Iain Galbraith retired in March as planned, with a dinner at the hotel in Bowmore and a framed chart of the Sound of Islay, and in his speech he said nothing about January, and afterwards in the car park he told Cat that the new bridge software had come in the week before he left, and that he had sat in the master's chair and called up the manual stability screen just to see it, and there it was, in a box above the signature line, in the small grey font: <em>Estimated cost of this deviation: £6,840.</em> "Very helpful," he said. "Very helpful thing to know."</p>
+      </div>
+
+      <figure class="scene tall dk cost-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="cost" style="left:14%;top:22%;width:72%;height:46%">
+          <div class="msg">Estimated cost of this deviation: £6,840.</div>
+        </div>
+        <div class="label">Very helpful thing to know.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>In April, on the same day the gates went live, the operator launched Compassionate Carriage. It was in the app under Extras, between pet cabins and priority boarding. For six hundred and forty pounds a funeral director could book a guaranteed lane for a hearse on any sailing, gold priority, sixty minutes' cut-off, refundable if the funeral moved. The announcement said it had been developed in response to customer feedback following a difficult winter. Within a fortnight it was on the price lists of every funeral director between Glasgow and Stornoway, as a line between the flowers and the order of service, and Mr Orr rang Cat at home one evening to tell her, and said that most families paid it without asking what it was, and the ones who asked paid it too.</p>
+        <p>Ishbel got a letter. It refunded the thirty-eight pounds for the Wednesday that had never been used, and included a voucher for a free return crossing for a car and two passengers, valid for twelve months, as a gesture of goodwill. She brought it down to the pier and showed it to Cat through the window of the new customer booth, and they looked at it together for a while, and Ishbel said she thought she might frame it, and Cat said she should, and neither of them laughed, though it was the kind of thing that, a year before, they would both have laughed at.</p>
+        <p>The booth was at the head of the pier by the marshalling hut, glass on three sides, warm, with a screen and a kettle. From it Cat could see the whole of the Port Ellen queue, the five lanes painted on the tarmac, and the five new gates at the head of them, steel arms on yellow posts with a camera on each and a light that was green or red. The gates did what Cat had done. They read the plates and the tags and the categories, and they held the gold lanes for the gold, and at fifteen minutes before departure they let the standby lane through in order of value, and the drivers sat in their cars and watched the light, and nobody waved anybody on to anything, and the boats ran on time.</p>
+        <p>On a bright morning in May, with the bay flat and blue and the lighthouse very white at the end of it, a hearse came down the hill from Bowmore in the queue for the 09:45, a grey one, from Oban, with a small gold sticker in the corner of its windscreen, and the gate for lane two read the sticker and went green before the hearse had even stopped, and it drove on up the ramp without slowing down, and Ruaridh, on the deck, did not need to look up.</p>
+      </div>
+
+      <figure class="scene tall dk gate-scene" aria-hidden="true">
+        <div class="sky may"></div>
+        <div class="quay" style="height:36%"></div>
+        <div class="slane" style="left:4%;bottom:34%;width:10%;height:4%"></div>
+        <div class="gpost" style="left:12%;bottom:34%;height:32%"></div>
+        <div class="gpost" style="left:28%;bottom:34%;height:32%"></div>
+        <div class="gpost" style="left:44%;bottom:34%;height:32%"></div>
+        <div class="gpost" style="left:60%;bottom:34%;height:32%"></div>
+        <div class="gpost" style="left:76%;bottom:34%;height:32%"></div>
+        <div class="garm" style="left:13%;bottom:62%;width:12%"></div>
+        <div class="garm" style="left:29.5%;bottom:62%;width:4%;opacity:.35"></div>
+        <div class="garm" style="left:45%;bottom:62%;width:12%"></div>
+        <div class="garm" style="left:61%;bottom:62%;width:12%"></div>
+        <div class="garm" style="left:77%;bottom:62%;width:12%"></div>
+        <div class="glight grn" style="left:27%;bottom:68%"></div>
+        <div class="glight red" style="left:11%;bottom:68%"></div>
+        <div class="glight red" style="left:43%;bottom:68%"></div>
+        <div class="glight red" style="left:59%;bottom:68%"></div>
+        <div class="glight red" style="left:75%;bottom:68%"></div>
+        <div class="hearse" style="left:24%;bottom:34%;width:18%;height:14%"><div class="frost"></div></div>
+        <div class="label">nobody waved anybody on</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Behind it in the S lane there was a small red hatchback with a young woman in it, alone, with the sun visor down and a bag on the passenger seat. Cat looked her up on the screen. A resident, Port Charlotte. A hospital appointment in Paisley at two, not registered with the health board, because it had been made on Friday, by phone, for a scan. Standby. Value: green. Ahead of her in the held lane: nine metres for a tanker of new-make spirit, contracted, running eleven minutes late from Bunnahabhain.</p>
+        <p>The young woman was looking at the booth. Not at Cat, exactly. At the glass, and whatever was behind it.</p>
+        <p>Cat had nothing in her hands. She lifted one of them anyway, the way the man on the distillery pier had lifted his for a boat he did not know, and after a moment, uncertainly, the young woman lifted hers back, and the light on lane five stayed red.</p>
+      </div>
+
+      <figure class="scene tall dk hand-scene" aria-hidden="true">
+        <div class="sky may"></div>
+        <div class="quay" style="height:34%"></div>
+        <div class="booth" style="left:6%;top:16%;width:22%;height:48%"></div>
+        <div class="gpost" style="left:72%;bottom:32%;height:36%"></div>
+        <div class="garm" style="left:73%;bottom:64%;width:16%"></div>
+        <div class="glight red" style="left:70%;bottom:70%"></div>
+        <div class="vcar" style="left:52%;bottom:32%;width:16%;height:14%;background:#a82828"></div>
+        <div class="palm" style="left:22%;bottom:48%;transform:rotate(8deg)"></div>
+        <div class="palm" style="left:54%;bottom:44%;transform:rotate(-14deg)"></div>
+        <div class="label">the light on lane five stayed red</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+    </article>
+  </body>
+</html>
