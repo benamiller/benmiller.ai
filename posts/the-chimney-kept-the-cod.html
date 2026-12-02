@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The chimney kept the cod — Ben Miller</title>
+    <meta name="description" content="In 2035 a Grimsby fish smoker relights her late father&#x27;s biggest chimney, the week an AI that moves the North Sea&#x27;s closed grounds hour by hour opens the Dogger Bank to cod again.">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+
+
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500&family=Caveat:wght@500;600&display=swap");
+
+      :root {
+        --night: #16100c;
+        --ink: #f3ead8;
+        --mute: #a89880;
+        --cream: #f7eedc;
+        --gold: #e0a040;
+        --yolk: #f2c468;
+        --leaf: #2c5a38;
+        --cool: #1e4a52;
+        --ember: #c06030;
+        --alert: #b03828;
+        --bark: #3a2414;
+        --lamp: #ffe2b0;
+        --steel: #8a8c86;
+      }
+
+      html { background: var(--night); }
+
+      body.story-page {
+        margin: 0;
+        background: var(--night);
+        color: var(--ink);
+        font-family: Karla, system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .paint, .fog, .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .paint {
+        background:
+          radial-gradient(ellipse 52% 32% at 78% 8%, rgba(224, 160, 64, 0.18), transparent 60%),
+          radial-gradient(ellipse 44% 26% at 12% 18%, rgba(192, 96, 48, 0.11), transparent 58%),
+          radial-gradient(ellipse 42% 28% at 22% 88%, rgba(30, 74, 82, 0.16), transparent 62%),
+          radial-gradient(ellipse 36% 22% at 88% 72%, rgba(44, 90, 56, 0.10), transparent 60%),
+          linear-gradient(180deg, #20160e 0%, #1a120c 36%, #14100c 70%, #100c0a 100%);
+        animation: paint-breathe 44s ease-in-out infinite alternate;
+      }
+
+      .fog {
+        background:
+          radial-gradient(ellipse 90% 24% at 50% 100%, rgba(180, 210, 220, 0.06), transparent 70%),
+          linear-gradient(90deg, transparent, rgba(200, 220, 230, 0.03), transparent);
+        animation: fog-drift 60s linear infinite alternate;
+      }
+
+      .grain {
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+      }
+
+      .story {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.4rem 8rem;
+      }
+
+      .story-top { margin-bottom: 0; }
+
+      .story a.wordmark {
+        color: #e8dcc8;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .hero { margin: 2.6rem 0 3.4rem; }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        font-weight: 600;
+        font-style: italic;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--cream);
+        text-shadow: 0 0 40px rgba(224, 160, 64, 0.30), 0 0 2px rgba(255, 210, 150, 0.32);
+        margin: 1.8rem 0 0.6rem;
+      }
+
+      .hero time {
+        display: block;
+        color: var(--mute);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .prose {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.28rem;
+        font-weight: 500;
+        line-height: 1.72;
+        color: #f0e6d4;
+      }
+
+      .prose p { margin: 0; }
+      .prose p + p { margin-top: 1.35rem; }
+      .prose em { font-style: italic; color: #d4a060; }
+      .prose strong { font-weight: 700; color: #f0e4c8; }
+
+      hr.break {
+        border: 0;
+        width: 4.6rem;
+        height: 0.7rem;
+        margin: 3rem auto;
+        background:
+          radial-gradient(circle, rgba(224, 160, 64, 0.95) 0 1.5px, rgba(192, 96, 48, 0.32) 2.5px, transparent 4px) center / 1.55rem 100% repeat-x;
+        filter: drop-shadow(0 0 6px rgba(192, 96, 48, 0.35));
+        opacity: 0.85;
+      }
+      hr.break.lead { margin-bottom: 0; }
+
+      .scene {
+        position: relative;
+        margin: 3rem -0.4rem 3.4rem;
+        min-height: 16rem;
+        border-radius: 0.4rem;
+        overflow: hidden;
+        isolation: isolate;
+        background: #14100c;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(200, 140, 70, 0.16);
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .scene.tall { min-height: 20rem; height: 20rem; }
+
+      .scene::after, .chimney-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 84% 74% at 50% 46%, transparent 56%, rgba(12, 8, 4, 0.58) 100%),
+          repeating-linear-gradient(112deg, rgba(255, 240, 220, 0.018) 0 2px, transparent 2px 7px),
+          repeating-linear-gradient(24deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 5px);
+      }
+
+      .scene > *, .chimney-hero > * { position: absolute; }
+
+      .brush { border-radius: 50%; filter: blur(16px); }
+      .stroke { border-radius: 50%; filter: blur(5px); z-index: 25; mix-blend-mode: soft-light; }
+      .stroke.t1 { left: -6%; top: 8%; width: 56%; height: 9%; background: rgba(170, 195, 230, 0.14); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; top: 44%; width: 48%; height: 7%; background: rgba(255, 180, 110, 0.12); transform: rotate(8deg); }
+      .stroke.t3 { left: 16%; bottom: 7%; width: 54%; height: 6%; background: rgba(120, 150, 190, 0.14); transform: rotate(-3deg); }
+
+      .label {
+        left: 0; right: 0; bottom: 4.5%;
+        z-index: 28;
+        text-align: center;
+        font-family: Karla, system-ui, sans-serif;
+        font-size: 0.5rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(244, 234, 214, 0.88);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+
+
+
+      .hero .dek { font-size: 1.15em; line-height: 1.5; opacity: .82; margin: .4em 0 .8em; }
+
+      .chimney-hero { position: relative; height: 26rem; margin: 0 -.4rem; border-radius: .5rem; overflow: hidden; isolation: isolate; container-type: size;
+        background: #14100c; box-shadow: 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(200,140,70,.16); }
+      .scene.ch { background: #14100c; container-type: size; }
+
+      /* skies — unique modifiers, no short clashes */
+      .sky { inset: 0; z-index: 0; }
+      .sky.dawn { background:
+        radial-gradient(ellipse 70% 36% at 70% 100%, rgba(224,160,64,.22), transparent 58%),
+        radial-gradient(ellipse 50% 28% at 18% 88%, rgba(30,74,82,.28), transparent 60%),
+        linear-gradient(180deg, #1a2430 0%, #2a2830 42%, #5a3a28 78%, #c07040 100%); }
+      .sky.docknight { background:
+        radial-gradient(ellipse 40% 24% at 82% 18%, rgba(255,210,140,.1), transparent 50%),
+        linear-gradient(180deg, #0c1016 0%, #16141a 48%, #2a2018 100%); }
+      .sky.yard { background:
+        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(192,96,48,.1), transparent 55%),
+        linear-gradient(180deg, #1c1814 0%, #16120e 100%); }
+      .sky.cut { background:
+        linear-gradient(180deg, #2a2824 0%, #1e1c18 100%); }
+      .sky.office { background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,226,176,.08), transparent 60%),
+        linear-gradient(180deg, #2a241c 0%, #1a1612 100%); }
+      .sky.shaft { background:
+        radial-gradient(ellipse 40% 30% at 50% 0%, rgba(180,160,130,.08), transparent 50%),
+        linear-gradient(180deg, #1a1612 0%, #0c0a08 55%, #080604 100%); }
+      .sky.sea { background:
+        linear-gradient(180deg, #152028 0%, #1a3038 55%, #163038 100%); }
+      .sky.quay { background:
+        radial-gradient(ellipse 50% 28% at 50% 100%, rgba(224,160,64,.12), transparent 55%),
+        linear-gradient(180deg, #1a2830 0%, #243038 40%, #3a3830 100%); }
+      .sky.goldopen { background:
+        radial-gradient(ellipse 50% 40% at 50% 80%, rgba(224,160,64,.18), transparent 60%),
+        linear-gradient(180deg, #1a1410 0%, #0e0c0a 100%); }
+
+      .cobble { left: 0; right: 0; bottom: 0; height: 22%; z-index: 2;
+        background:
+          repeating-radial-gradient(ellipse 1.4cqw .8cqw at 20% 40%, #3a3228 0 40%, transparent 42% 100%),
+          repeating-radial-gradient(ellipse 1.6cqw .9cqw at 60% 70%, #2e2820 0 38%, transparent 40% 100%),
+          linear-gradient(180deg, #3a3228 0%, #2a241c 100%);
+        background-size: 4.2cqw 2.4cqw, 4.6cqw 2.6cqw, 100% 100%;
+        box-shadow: inset 0 8px 16px rgba(0,0,0,.35); }
+      .quay { left: 0; right: 0; z-index: 2;
+        background:
+          linear-gradient(180deg, rgba(200,190,170,.18) 0 2px, transparent 2px),
+          linear-gradient(180deg, #4a463c 0%, #3a362e 40%, #2e2a24 100%);
+        box-shadow: inset 0 6px 10px rgba(0,0,0,.2); }
+      .sea { z-index: 1;
+        background:
+          linear-gradient(180deg, #1a4a52 0%, #163840 40%, #102830 100%);
+        box-shadow: inset 0 8px 18px rgba(0,0,0,.25); }
+      .waterline { z-index: 2; height: 1.2%;
+        background: linear-gradient(180deg, rgba(200,220,220,.35), transparent); }
+
+      /* smokehouse + organ-pipe stacks */
+      .house { z-index: 4;
+        background:
+          repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 7%),
+          linear-gradient(180deg, #1a1612 0%, #12100c 50%, #0c0a08 100%);
+        box-shadow: 8px 0 24px rgba(0,0,0,.45); }
+      .roof { z-index: 5;
+        background: linear-gradient(180deg, #2a2218, #16120e);
+        clip-path: polygon(0 100%, 4% 0, 96% 0, 100% 100%); }
+      .win { z-index: 5;
+        background: linear-gradient(180deg, rgba(255,220,150,.45), rgba(255,180,80,.18));
+        box-shadow: 0 0 8px rgba(255,200,120,.25); }
+      .stack { z-index: 6;
+        background:
+          repeating-linear-gradient(180deg, rgba(0,0,0,.12) 0 2px, transparent 2px 6px),
+          linear-gradient(90deg, #6a3a28, #8a4a32 40%, #5a3020);
+        border-radius: 1cqw 1cqw 0 0;
+        box-shadow: 2px 0 0 rgba(0,0,0,.25), inset 0 0 0 .35cqw rgba(40,20,12,.35); }
+      .stack.lit { box-shadow: 2px 0 0 rgba(0,0,0,.25), 0 0 12px rgba(224,160,64,.25), inset 0 0 0 .35cqw rgba(40,20,12,.35); }
+      .plume { z-index: 7; border-radius: 50%; filter: blur(10px); opacity: .9;
+        background: radial-gradient(ellipse at 50% 85%, rgba(236,228,214,.88), rgba(200,190,176,.4) 42%, rgba(160,150,140,.12) 68%, transparent 80%);
+        animation: plume-lift 14s ease-in-out infinite alternate; }
+      .star { z-index: 1; width: .5cqw; height: .5cqw; border-radius: 50%; background: rgba(255,240,210,.7); }
+
+      /* hearth / fire */
+      .brickwall { inset: 0; z-index: 1;
+        background:
+          repeating-linear-gradient(180deg, #5a3424 0 1.6cqw, #3a2016 1.6cqw 1.8cqw),
+          repeating-linear-gradient(90deg, #6a3c28 0 3.4cqw, #4a281c 3.4cqw 3.6cqw);
+        background-blend-mode: multiply;
+        opacity: .95; }
+      .hearth { z-index: 4;
+        background:
+          linear-gradient(180deg, #2a1c14, #1a100c);
+        box-shadow: inset 0 0 0 .4cqw #3a2418, inset 0 8px 16px rgba(0,0,0,.5);
+        border-radius: 0 0 .4cqw .4cqw; }
+      .iron { z-index: 6;
+        background: linear-gradient(180deg, #3a3a38, #1a1a18);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 10px rgba(0,0,0,.4);
+        border-radius: .3cqw; }
+      .hatch { z-index: 6;
+        background: linear-gradient(180deg, #2a2a28, #121210);
+        box-shadow: inset 0 0 0 .25cqw #3a3a36, inset 0 0 12px rgba(0,0,0,.5); }
+      .sawbank { z-index: 7; border-radius: 50% 50% 40% 40%;
+        background: linear-gradient(180deg, #6a4a28, #3a2814);
+        box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+      .glow { z-index: 5; border-radius: 50%; filter: blur(6px);
+        background: radial-gradient(circle, rgba(255,140,40,.95), rgba(192,80,20,.4) 50%, transparent 70%); }
+      .smokethin { z-index: 8; border-radius: 50%; filter: blur(7px);
+        background: linear-gradient(180deg, rgba(180,175,170,.0), rgba(180,175,170,.45), transparent);
+        animation: plume-lift 16s ease-in-out infinite alternate; }
+      .flatpalm { z-index: 8;
+        background: linear-gradient(180deg, #c4a07a, #8a6a4a);
+        border-radius: 42% 42% 36% 36%;
+        box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+      .flatpalm .f { position: absolute; top: -32%; width: 18%; height: 48%;
+        background: linear-gradient(180deg, #c4a07a, #a08060); border-radius: 40% 40% 30% 30%; }
+      .flatpalm .f:nth-child(1) { left: 8%; }
+      .flatpalm .f:nth-child(2) { left: 30%; top: -38%; }
+      .flatpalm .f:nth-child(3) { left: 52%; top: -34%; }
+      .flatpalm .f:nth-child(4) { left: 74%; top: -22%; width: 16%; height: 36%; }
+      .steeltable { z-index: 3;
+        background: linear-gradient(180deg, #8a9094, #5a6064);
+        box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+      .icebox { position: absolute; z-index: 4;
+        background: linear-gradient(180deg, #d8dce0, #b0b4b8);
+        box-shadow: inset 0 0 0 .2cqw rgba(255,255,255,.4), 0 2px 4px rgba(0,0,0,.3);
+        border-radius: .2cqw; }
+      .icebox::after { content: ""; position: absolute; inset: 12% 10% 20%;
+        background: linear-gradient(180deg, rgba(230,240,255,.7), rgba(180,200,220,.3));
+        border-radius: .15cqw; }
+
+      /* ledger */
+      .ledger { position: absolute; z-index: 6;
+        background: linear-gradient(90deg, #1e3a28 0 8%, #2c5a38 8% 12%, #245030 12%);
+        box-shadow: 8px 12px 24px rgba(0,0,0,.45), inset 0 0 0 .3cqw rgba(14,30,20,.4);
+        border-radius: .3cqw .6cqw .6cqw .3cqw; }
+      .ledger .spine { position: absolute; left: 0; top: 0; bottom: 0; width: 10%;
+        background: linear-gradient(90deg, #14281c, #1e3a28);
+        box-shadow: 2px 0 0 rgba(0,0,0,.25);
+        border-radius: .3cqw 0 0 .3cqw; }
+      .ledger.split .spine { box-shadow: 2px 0 0 rgba(0,0,0,.25), inset -2px 30% 0 -2px rgba(200,180,140,.25); }
+      .ledger .page { position: absolute; left: 14%; top: 6%; right: 5%; bottom: 8%;
+        background:
+          repeating-linear-gradient(180deg, transparent 0 3.2cqw, rgba(40,50,40,.08) 3.2cqw 3.3cqw),
+          linear-gradient(180deg, #efe6d0, #e4d8bc);
+        box-shadow: inset 0 0 12px rgba(80,60,30,.12);
+        overflow: hidden; }
+      .ledger .line { position: absolute; left: 8%; right: 6%;
+        font-family: Caveat, "Cormorant Garamond", cursive;
+        font-weight: 600; color: #1a2018; text-shadow: none;
+        font-size: 2.6cqw; letter-spacing: .02em; line-height: 1.15; white-space: nowrap; }
+      .ledger .line.caps { font-family: Karla, system-ui, sans-serif; font-weight: 500;
+        font-variant-numeric: lining-nums; text-transform: uppercase;
+        letter-spacing: .04em; font-size: 2.2cqw; color: #142018; white-space: normal; }
+      .ledger .line.penc { color: #4a5450; font-size: 2.1cqw; }
+      .ledger .date { position: absolute; left: 8%; top: 6%;
+        font-family: Karla, system-ui, sans-serif; font-variant-numeric: lining-nums;
+        font-size: 1.7cqw; letter-spacing: .16em; text-transform: uppercase; color: #5a5040; text-shadow: none; }
+      .fold { z-index: 7;
+        background: linear-gradient(135deg, #efe6d0, #d4c8a8);
+        box-shadow: 2px 2px 6px rgba(0,0,0,.25);
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%); }
+
+      /* sounder / boat */
+      .boat { position: absolute; z-index: 5;
+        background: linear-gradient(180deg, #2a5070, #1a3040);
+        clip-path: polygon(4% 58%, 14% 46%, 26% 42%, 32% 22%, 58% 16%, 70% 26%, 74% 44%, 98% 52%, 96% 72%, 88% 84%, 8% 86%, 2% 70%);
+        box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+      .whouse { position: absolute; left: 28%; top: 8%; width: 28%; height: 42%;
+        background: linear-gradient(180deg, #3a6a88, #1e4058);
+        border-radius: .3cqw .3cqw 0 0;
+        box-shadow: inset 0 0 0 .2cqw rgba(255,255,255,.08); }
+      .sounder { position: absolute; z-index: 6;
+        background: radial-gradient(ellipse at 50% 0%, #0a2a28, #051416 70%);
+        border-radius: .6cqw;
+        box-shadow: inset 0 0 0 .5cqw #1a1c18, 0 8px 20px rgba(0,0,0,.5), 0 0 16px rgba(40,160,140,.12);
+        overflow: hidden; }
+      .sounder .scan { position: absolute; inset: 8% 8% 12%;
+        background:
+          repeating-linear-gradient(180deg, rgba(40,180,150,.08) 0 1px, transparent 1px 8%),
+          linear-gradient(180deg, transparent, rgba(20,80,70,.3)); }
+      .mark { position: absolute; border-radius: 50%;
+        background: radial-gradient(ellipse at 50% 50%, #e0c050, #c08030 60%, transparent 70%);
+        box-shadow: 0 0 6px rgba(224,180,60,.5);
+        transform: rotate(-18deg); }
+
+      /* Reckon grids */
+      .grid, .quilt { z-index: 5; display: grid; gap: .45cqw; }
+      .grid > i, .quilt > i { display: block; position: relative; border-radius: .15cqw; min-height: 0; }
+      .grid > i.gn, .quilt > i.gn { background: #2c6a48; box-shadow: inset 0 0 0 1px rgba(180,255,200,.15); }
+      .grid > i.am, .quilt > i.am { background: #c08028; box-shadow: inset 0 0 0 1px rgba(255,220,140,.15); }
+      .grid > i.rd, .quilt > i.rd { background: #8a2824; box-shadow: inset 0 0 0 1px rgba(255,160,140,.12); }
+      .quilt { overflow: hidden;
+        clip-path: polygon(18% 8%, 42% 4%, 68% 10%, 88% 22%, 96% 48%, 90% 72%, 72% 88%, 48% 94%, 28% 84%, 12% 62%, 8% 32%);
+        gap: .35cqw;
+        background: #123038;
+        box-shadow: 0 12px 28px rgba(0,0,0,.4); }
+
+      /* empty chimney / boxes */
+      .shaftwall { inset: 0; z-index: 1;
+        background:
+          radial-gradient(ellipse 50% 20% at 50% 0%, rgba(200,180,150,.1), transparent 50%),
+          linear-gradient(90deg, #1a1210 0%, #2a2018 12%, #1a1410 50%, #2a2018 88%, #1a1210 100%); }
+      .emptybox { z-index: 4;
+        background: linear-gradient(180deg, #4a4034, #2e2820);
+        box-shadow: inset 0 0 0 .2cqw rgba(0,0,0,.3), 0 2px 6px rgba(0,0,0,.3);
+        border-radius: .15cqw; }
+      .louvre { z-index: 4;
+        background: repeating-linear-gradient(180deg, #3a342c 0 18%, #1a1612 18% 22%, #3a342c 22% 40%, #1a1612 40% 44%);
+        box-shadow: 0 0 16px rgba(200,180,140,.12); }
+      .chain { z-index: 6; width: .45cqw;
+        background: repeating-linear-gradient(180deg, #c0a060 0 30%, #6a5a30 30% 38%);
+        box-shadow: 0 0 4px rgba(0,0,0,.4); }
+      .newhearth { z-index: 5;
+        background:
+          repeating-linear-gradient(90deg, #6a3a28 0 2.2cqw, #4a281c 2.2cqw 2.4cqw),
+          linear-gradient(180deg, #5a3224, #3a2018);
+        box-shadow: inset 0 0 0 .3cqw #2a1812, 0 -4px 12px rgba(0,0,0,.35); }
+
+      /* phone / messages */
+      .phone { z-index: 6;
+        background: #1a1c1e;
+        border-radius: 2.2cqw;
+        box-shadow: inset 0 0 0 .55cqw #2a2c2e, 0 16px 32px rgba(0,0,0,.5);
+        overflow: hidden; }
+      .phone .bezel { position: absolute; left: 38%; top: 2.2%; width: 24%; height: 3.2%;
+        background: #0c0c0e; border-radius: 1cqw; }
+      .phone .msg { position: absolute; left: 8%; right: 8%; top: 10%; bottom: 8%;
+        font-family: Karla, system-ui, sans-serif; font-weight: 400;
+        font-variant-numeric: lining-nums; font-size: 2.35cqw; line-height: 1.4;
+        color: #d8e0d4; text-shadow: none; letter-spacing: 0; text-transform: none;
+        overflow: hidden; }
+      .phone .msg .end { display: block; margin-top: .7em; color: #e0c070; font-weight: 500; }
+
+      /* net / deck photo */
+      .gunwale { z-index: 3; left: 0; right: 0;
+        background: linear-gradient(180deg, #3a342c, #221e18);
+        box-shadow: 0 -4px 10px rgba(0,0,0,.3); }
+      .net { position: absolute; z-index: 5;
+        background:
+          radial-gradient(ellipse at 50% 40%, #6a5a30 0 28%, #4a4030 55%, #2a2820 80%),
+          repeating-linear-gradient(28deg, rgba(20,20,16,.35) 0 1px, transparent 1px 4%),
+          repeating-linear-gradient(-28deg, rgba(20,20,16,.3) 0 1px, transparent 1px 4%);
+        background-blend-mode: multiply, normal, normal;
+        border-radius: 46% 46% 42% 42%;
+        box-shadow: 0 10px 20px rgba(0,0,0,.4), inset 0 0 0 .35cqw rgba(40,40,30,.4);
+        clip-path: ellipse(46% 48% at 50% 48%); }
+      .net .glint { position: absolute;
+        background: linear-gradient(180deg, rgba(180,200,210,.0), rgba(180,200,210,.35), transparent);
+        width: 8%; height: 28%; border-radius: 40%; filter: blur(1px); }
+      .bronze { position: absolute; border-radius: 50% 50% 40% 40%;
+        background: linear-gradient(180deg, #6a5a30, #8a7040 40%, #d8d0c0);
+        box-shadow: 0 0 4px rgba(0,0,0,.3); }
+      .caption { z-index: 8; text-align: left;
+        font-family: Karla, system-ui, sans-serif; font-style: italic;
+        font-size: 2.2cqw; letter-spacing: .02em; text-transform: none;
+        color: #e8dcc0; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+
+      /* people */
+      .person { position: absolute; z-index: 6; }
+      .person .hd { position: absolute; left: 30%; top: 0; width: 40%; height: 22%;
+        background: #c4a07a; border-radius: 50%; }
+      .person .bd { position: absolute; left: 22%; top: 20%; width: 56%; height: 48%;
+        background: #3a3a38; border-radius: 40% 40% 20% 20% / 30% 30% 20% 20%; }
+      .person .leg { position: absolute; bottom: 0; width: 22%; height: 36%;
+        background: #2a2a28; border-radius: 20%; }
+      .person .arm { position: absolute; width: 16%; height: 36%;
+        background: #c4a07a; border-radius: 40%; }
+      .person.oil .bd { background: linear-gradient(180deg, #e07020, #c05010);
+        box-shadow: 0 0 8px rgba(224,112,32,.25); }
+      .person.oil .arm { background: #e07020; }
+      .person.flat .hd { background: #b09070; }
+      .person.flat .bd { background: #3a4a50; }
+      .cap { position: absolute; left: 24%; top: -4%; width: 52%; height: 12%;
+        background: #2a2a28; border-radius: 50% 50% 10% 10%; }
+      .cap.inhand { width: 40%; height: 10%; background: #2a2a28; border-radius: 40%;
+        box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+      .codfish { position: absolute; z-index: 7;
+        background: linear-gradient(90deg, #5a4a28 0 18%, #8a7040 28%, #6a5a30 55%, #d8d4c4 78%, #efeae0 100%);
+        border-radius: 50% / 60%;
+        box-shadow: 0 4px 10px rgba(0,0,0,.35);
+        transform-origin: center; }
+      .codfish .barbel { position: absolute; right: 8%; bottom: 28%; width: 10%; height: 8%;
+        background: #c8c0b0; border-radius: 40%; transform: rotate(20deg); }
+      .rail { z-index: 4; height: 1.2%;
+        background: #6a6a64; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+      .gull { z-index: 5; width: 2.4cqw; height: .5cqw;
+        background: transparent; border-radius: 50%;
+        box-shadow: -1.1cqw 0 0 -.1cqw #e8e8e0, 1.1cqw 0 0 -.1cqw #e8e8e0;
+        border-bottom: .35cqw solid #e8e8e0; }
+
+      .bluebox { position: absolute; z-index: 5;
+        background: linear-gradient(180deg, #2a5a88, #1a3a60);
+        box-shadow: inset 0 0 0 .2cqw rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.35);
+        border-radius: .2cqw; overflow: hidden; }
+      .bluebox .fish { position: absolute; border-radius: 50% / 60%;
+        background: linear-gradient(90deg, #6a5a30, #d8d4c4); }
+
+      /* hanging fillets */
+      .fillet { z-index: 5; border-radius: 40% 40% 30% 30% / 20% 20% 50% 50%;
+        box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+      .fillet.pale { background: linear-gradient(180deg, #f0e8d8, #d8d0c0 70%, #c8c0b0); }
+      .fillet.gold { background: linear-gradient(180deg, #e8c070 0%, #d4a040 40%, #a87028 85%, #8a5a20);
+        box-shadow: 0 4px 8px rgba(0,0,0,.3), inset 0 0 8px rgba(255,230,160,.25); }
+      .speat { z-index: 6; height: .55cqw; background: #5a3a20; border-radius: .2cqw; }
+      .irondoor { z-index: 7;
+        background: linear-gradient(90deg, #2a2a28, #1a1a18);
+        box-shadow: -6px 0 16px rgba(0,0,0,.5), inset 0 0 0 .3cqw #3a3a36; }
+      .smokeroll { z-index: 8; border-radius: 50%; filter: blur(8px);
+        background: radial-gradient(ellipse at 50% 80%, rgba(200,190,180,.5), transparent 70%); }
+
+      /* close: pen, broom */
+      .biro { position: absolute; z-index: 8;
+        background: linear-gradient(180deg, #1a3a58, #0c2030);
+        border-radius: .3cqw;
+        box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+      .biro::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -12%; height: 16%;
+        background: #c0a060; clip-path: polygon(20% 0, 80% 0, 50% 100%); }
+      .broom { z-index: 5;
+        background: linear-gradient(180deg, #5a3a20, #3a2414);
+        border-radius: .2cqw; }
+      .brushhead { z-index: 5;
+        background: #4a4030; border-radius: 20%;
+        box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+
+      @keyframes paint-breathe { from { filter: hue-rotate(0deg) brightness(1); } to { filter: hue-rotate(6deg) brightness(1.04); } }
+      @keyframes fog-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+      @keyframes plume-lift { from { transform: translateY(4%) scaleY(0.92); opacity: .4; } to { transform: translateY(-8%) scaleY(1.1); opacity: .7; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .paint, .fog { animation: none !important; }
+        .chimney-hero *, .scene.ch *, .chimney-hero *::before, .chimney-hero *::after, .scene.ch *::before, .scene.ch *::after,
+        .paint, .fog { animation: none !important; transition: none !important; }
+        .scene { animation: none !important; opacity: 1; transform: none; }
+        .plume, .smokethin, .smokeroll { opacity: .62; transform: translateY(-6%) scaleY(1.08); }
+      }
+
+      @media (max-width: 600px) {
+        .chimney-hero { height: 22rem; }
+        .scene.ch .label, .chimney-hero .label { letter-spacing: .12em; font-size: .46rem; }
+        .ledger .line { font-size: 3.1cqw; }
+        .ledger .line.caps { font-size: 2.5cqw; }
+        .ledger .date { font-size: 2.1cqw; }
+        .phone .msg { font-size: 2.9cqw; }
+        .caption { font-size: 2.6cqw; }
+      }
+    </style>
+  </head>
+  <body class="story-page">
+    <div class="paint" aria-hidden="true"></div>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <article class="story">
+      <header class="site-header story-top">
+        <a class="wordmark" href="/">Ben Miller</a>
+      </header>
+
+      <header class="hero">
+        <div class="chimney-hero" aria-hidden="true">
+          <div class="sky dawn"></div>
+          <div class="sea" style="left:0;right:0;bottom:28%;height:18%"></div>
+          <div class="cobble" style="height:28%"></div>
+          <div class="house" style="left:22%;bottom:22%;width:56%;height:48%"></div>
+          <div class="roof" style="left:20%;bottom:68%;width:60%;height:10%"></div>
+          <div class="win" style="left:30%;bottom:42%;width:6%;height:8%"></div>
+          <div class="win" style="left:46%;bottom:42%;width:6%;height:8%"></div>
+          <div class="win" style="left:62%;bottom:42%;width:6%;height:8%"></div>
+          <div class="stack lit" style="left:32%;bottom:72%;width:8%;height:22%"></div>
+          <div class="stack" style="left:46%;bottom:74%;width:8%;height:24%"></div>
+          <div class="stack" style="left:60%;bottom:71%;width:8%;height:21%"></div>
+          <div class="plume" style="left:26%;bottom:88%;width:22%;height:26%"></div>
+          <div class="label">like the pipes of a cold church organ</div>
+        </div>
+        <h1>The chimney kept the cod</h1>
+        <p class="dek">In 2035 a Grimsby fish smoker relights her late father's biggest chimney, the week an AI that moves the North Sea's closed grounds hour by hour opens the Dogger Bank to cod again.</p>
+        <time datetime="2026-12-02">2 December 2026</time>
+      </header>
+
+      <div class="prose">
+        <p>Marie Dobson lit the first chimney at ten past four on a Tuesday in March, the way her father had, with a twist of newspaper under a heap of oak shavings and a scoop of sawdust banked over the top so that the flame had something to sulk under. Then she shut the iron door, put her hand flat on the bricks for a moment out of habit, and went back across the yard to the cutting room, where the radio was on low and the strip lights hummed and forty-two boxes of Norwegian cod were waiting on the steel tables in their ice like a row of patient guests.</p>
+      </div>
+
+      <figure class="scene tall ch fire-scene" aria-hidden="true">
+        <div class="brickwall"></div>
+        <div class="hearth" style="left:8%;bottom:18%;width:42%;height:38%"></div>
+        <div class="glow" style="left:18%;bottom:28%;width:18%;height:16%"></div>
+        <div class="sawbank" style="left:16%;bottom:32%;width:24%;height:10%"></div>
+        <div class="hatch" style="left:14%;bottom:14%;width:28%;height:12%"></div>
+        <div class="iron" style="left:8%;bottom:14%;width:6%;height:42%"></div>
+        <div class="flatpalm" style="left:48%;bottom:44%;width:11%;height:12%;transform:rotate(-8deg)"><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div></div>
+        <div class="steeltable" style="left:54%;bottom:22%;width:40%;height:8%"></div>
+        <div class="icebox" style="left:58%;bottom:28%;width:8%;height:10%"></div>
+        <div class="icebox" style="left:66%;bottom:28%;width:8%;height:10%"></div>
+        <div class="icebox" style="left:74%;bottom:28%;width:8%;height:10%"></div>
+        <div class="icebox" style="left:82%;bottom:28%;width:8%;height:10%"></div>
+        <div class="icebox" style="left:62%;bottom:36%;width:8%;height:10%"></div>
+        <div class="icebox" style="left:70%;bottom:36%;width:8%;height:10%"></div>
+        <div class="icebox" style="left:78%;bottom:36%;width:8%;height:10%"></div>
+        <div class="label">lit the first chimney</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The smokehouse had been in her family since 1931. It stood at the end of a cobbled lane off Fish Dock Road, a tall black building with three brick chimneys inside it that went up through the roof like the pipes of a cold church organ, and for most of the century it had smoked the fish that Grimsby boats brought in from Iceland and the Faroes and the Dogger Bank. Her grandfather had smoked them, and then her father Ron, and now her, and the thing that the three of them would all have told you, if you had stood in the yard long enough, was that the fish came from somewhere else now. It had come from somewhere else for most of Marie's life. The big trawlers went after the Cod Wars, and the cod in the North Sea went after the trawlers, and by the time she was old enough to fillet properly the fish arrived in Grimsby on lorries from Norway and Iceland, already landed, already graded, already somebody else's, and the town smoked it and sold it on and called itself what it had always called itself, which was the home of the fish.</p>
+        <p>She did not mind it the way some people minded it. Norwegian cod was good cod. It came in firm and white, with the cold still in it, and it took the smoke well. But she had a ledger on the shelf above the brining tank, a fat green one with a split spine and her father's handwriting in it, and in the front of that ledger, in 1968, when Ron was nineteen, there were entries that said things like <em>Ross Kestrel, 40 kit, Dogger</em>, and <em>Northern Jewel, 62 kit, Fladen</em>, with the boat's name and the weight and the ground the fish had come off. Every so often, on a slow afternoon, she took it down and looked at those pages the way you look at photographs of a house you used to live in.</p>
+      </div>
+
+      <figure class="scene tall ch led-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="ledger split" style="left:14%;top:10%;width:72%;height:72%">
+          <div class="spine"></div>
+          <div class="page">
+            <div class="date" style="top:8%">1968</div>
+            <div class="line" style="top:28%">Ross Kestrel, 40 kit, Dogger</div>
+            <div class="line" style="top:46%">Northern Jewel, 62 kit, Fladen</div>
+          </div>
+        </div>
+        <div class="label">a fat green one with a split spine</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Jayden came in at half four with his hood up and his eyes still mostly shut. He was nineteen and her daughter's lad, and he had been working at Dobson's for eight months, since the college course in sports science had turned out to be mostly sitting down. He was good with a knife, which surprised everyone, including him. He took his apron off the hook and washed his hands without being told and stood beside her at the table.</p>
+        <p>"Norwegian again," he said.</p>
+        <p>"It's always Norwegian on a Tuesday."</p>
+        <p>"Lee says he'll have cod by summer."</p>
+        <p>"Lee says a lot of things." She slid the first fillet towards him. "Skin side down. Watch the pin bones near the shoulder, they've been a bit lively this week."</p>
+        <p>Lee Fenwick had a fifteen-metre boat called the Ellen Rose and a voice you could hear across the whole of the Royal Dock, and he was one of seven skippers who had come back to fishing out of Grimsby in the last three years, which was seven more than anybody had expected. He had grown up in Cleethorpes and spent twenty years on wind farm crew transfer vessels, running engineers out to the turbines off the Humber and bringing them back seasick, and he had bought the Ellen Rose in 2032 with his redundancy money and what his wife called his midlife crisis and he called his inheritance, because his grandad had fished. He landed plaice and lemon sole and dabs and some whiting, and he sold some of it to Marie, who smoked the whiting for a restaurant in Lincoln that liked it on toast with a poached egg, and he came into her yard twice a week to drink her tea and tell her that the cod were coming back.</p>
+        <p>"They're out there," he would say, holding his mug in both hands. "I've seen them on the sounder. Big marks. The machine's seen them too. It just won't let anyone touch them yet."</p>
+      </div>
+
+      <figure class="scene tall ch sound-scene" aria-hidden="true">
+        <div class="sky sea"></div>
+        <div class="sea" style="left:0;right:0;bottom:18%;height:36%"></div>
+        <div class="boat" style="left:8%;bottom:22%;width:36%;height:28%"><div class="whouse"></div></div>
+        <div class="sounder" style="left:50%;top:14%;width:42%;height:64%">
+          <div class="scan"></div>
+          <div class="mark" style="left:22%;top:28%;width:18%;height:8%"></div>
+          <div class="mark" style="left:40%;top:42%;width:26%;height:10%"></div>
+          <div class="mark" style="left:28%;top:56%;width:22%;height:9%"></div>
+          <div class="mark" style="left:52%;top:22%;width:16%;height:7%"></div>
+        </div>
+        <div class="label">Big marks.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The machine was Reckon. Everybody on the dock called it that, though it had a longer official name that nobody used, something with <em>adaptive</em> and <em>management</em> in it. It had been running the North Sea demersal fishery since 2031, when the UK and Norway and the European Union finally agreed, after a decade of arguing about annual quotas that were always too high or too late or both, to hand the daily detail to a model and keep the big numbers for themselves. The governments still set the total catch for each stock, once a year, in a room in Bergen or Brussels or London. What Reckon did was decide, every day and every hour, where in the sea that catch could come from.</p>
+        <p>It worked from the water. Every licensed boat carried a sampler the size of a coffee machine bolted to its hull that sipped seawater and read the scraps of genetic material that fish left behind them, skin cells and slime and spawn, and there were hundreds more on buoys and wind turbine foundations and oil platforms all across the North Sea, and there were the cameras on every boat's sorting table, and the sounders, and the satellites, and the landing records. Reckon took all of it and built a picture of where the fish were and how old they were and what they were doing, and then it drew the map. The map was a grid of squares a few miles across, and each square was green or amber or red, and the colours moved. A square that was green at breakfast could go red by lunch if a shoal of juvenile cod drifted into it, and the boats in it had an hour to haul and move. A square that had been closed for a month could open overnight because the young fish had moved on.</p>
+      </div>
+
+      <figure class="scene tall ch map-scene" aria-hidden="true">
+        <div class="sky sea"></div>
+        <div class="grid" style="left:10%;top:12%;width:80%;height:70%;grid-template-columns:repeat(12,1fr)"><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="am"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="am"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="am"></i><i class="am"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="am"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="am"></i><i class="am"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="am"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="am"></i><i class="am"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="am"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="am"></i><i class="am"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="am"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="am"></i><i class="am"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="am"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="am"></i><i class="am"></i><i class="am"></i><i class="rd"></i><i class="rd"></i></div>
+        <div class="label">each square was green or amber or red</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Nobody had liked it at first. Marie remembered the meetings in the Grimsby Institute hall in 2031, the shouting, a man from Peterhead who had driven down specially to call it a computer that hated fishermen. The older skippers who were left said a fish was where you found it, and the map moved too fast for a boat to follow, and nobody had asked them. Lee had been at those meetings too. He had not shouted. He had gone home and read the documents, which he said nobody else had done, and come back the next week and asked whether the map would open grounds as well as close them, and the woman from the science agency in Lowestoft had said yes, that was the point, and he had bought the boat three months later.</p>
+        <p>At half past six the van from the Lincoln restaurant came for its whiting, and at seven Marie hung the first speats in chimney one. The speats were the long wooden rods the fillets hung from by their collar bones, twenty to a rod, and they went up into the chimney on iron racks, row above row, until the whole tall dark space above the fire was full of pale fish turning slowly in the warm draught. She shut the door and checked the fire through the little hatch at the bottom. It was smouldering the way it should, no flame, a thick sweet grey smoke rising up past the fish towards the louvres in the roof. By morning the fillets would be the colour of a good pale ale, and dry to the touch, and they would smell of the sea and of a wood fire at once, which was the whole art of it, and which was protected by a European certificate that she had framed in the office next to a photo of her dad in his white coat.</p>
+        <p>Chimney three, at the back, had not been lit since 2019.</p>
+        <p>It was the oldest of the three and the tallest, and her father had loved it best. He said it drew differently. It was where he had smoked the big Dogger cod in the good years, the fish that came in at twenty and thirty pounds, because the racks in it were set wider apart and the fire sat deeper. When the fish got smaller and came from further away, chimney one and chimney two were enough, and chimney three became a store room for empty boxes and a broken pressure washer. After Ron died, Marie had thought about having it knocked through to make a bigger packing room. She had got a quote. She had put the quote in the ledger, between two pages from 1971, and left it there.</p>
+      </div>
+
+      <figure class="scene tall ch dark-scene" aria-hidden="true">
+        <div class="shaftwall"></div>
+        <div class="emptybox" style="left:12%;bottom:16%;width:18%;height:14%"></div>
+        <div class="emptybox" style="left:16%;bottom:28%;width:16%;height:12%"></div>
+        <div class="emptybox" style="left:28%;bottom:16%;width:20%;height:16%"></div>
+        <div class="emptybox" style="left:36%;bottom:30%;width:14%;height:10%"></div>
+        <div class="emptybox" style="left:52%;bottom:16%;width:18%;height:13%"></div>
+        <div class="emptybox" style="left:58%;bottom:27%;width:16%;height:11%"></div>
+        <div class="emptybox" style="left:72%;bottom:16%;width:14%;height:15%"></div>
+        <div class="label">had not been lit since 2019</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The cod in the North Sea had been in trouble for as long as Marie could remember, in the way that a relative is in trouble, discussed in low voices, nobody quite sure what would help. There had been a recovery plan in the 2000s and another one in the 2010s, and each time the stock had crept up a little and then the quotas had crept up faster and the stock had gone back down. By 2030 the scientists said the spawning fish were at a third of what they had been when Ron was a boy, and the fish that were left were small and young and matured early, as if the whole population had learned that there was no point waiting to grow up.</p>
+        <p>What Reckon did, Lee explained to her one afternoon in April, with a biro on the back of a delivery note, was keep the boats off the young ones. That was all. It didn't make the quota bigger. It didn't stop anyone fishing. It just moved them, constantly, away from the fish that weren't ready yet and onto the ones that were, and it did it fast enough and finely enough that a three-year-old cod in the North Sea now had a decent chance of becoming a four-year-old cod, and a four-year-old a chance of becoming a five, and a five-year-old cod laid something like four times the eggs of a three-year-old, and the big old females, if any of them ever got that old again, laid more than all of them.</p>
+        <p>"It's like a bank," he said, drawing a curve going up. "Except the interest is fish."</p>
+        <p>"I know what compound interest is, Lee."</p>
+        <p>"I'm just saying. Four years it's been running. The ones that were born the first year are four now. Next year they're five." He tapped the top of his curve. "This is where it gets silly."</p>
+        <p>She did not quite believe him, because she had heard the cod were coming back before, in 2011 and 2017 and 2024, and each time it had been a good year class that the papers got excited about and then a few years later it was gone. But she noticed, over that spring, that Lee was coming in later and later in the afternoons, and that his boat came in light more often than it came in full, and that when it did he sat in her office with his tea going cold and looked at his phone with an expression she knew from her own face when she looked at the electricity bill.</p>
+        <p>The map on his phone had a lot of red on it.</p>
+        <p>"Look at that," he said one day in May, turning it towards her. The North Sea was laid out like a quilt, and most of the squares off the Yorkshire and Lincolnshire coast were red, a great swathe of it, from the Dogger Bank down to the Silver Pit and across to the Dutch side. "That's all closed. Has been for nine days. Do you know why?"</p>
+      </div>
+
+      <figure class="scene tall ch quilt-scene" aria-hidden="true">
+        <div class="sky sea"></div>
+        <div class="quilt" style="left:10%;top:12%;width:80%;height:70%;grid-template-columns:repeat(10,1fr)"><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i></div>
+        <div class="label">The North Sea was laid out like a quilt</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Fish," Marie said.</p>
+        <p>"Babies. Cod and haddock, last year's. Billions of them. Reckon says it's the biggest year class it's ever measured. It reckons it's the biggest since the seventies." He scrolled. "So I'm fishing a strip off Flamborough the width of a car park, with four other boats, for dabs."</p>
+        <p>"Is that bad?"</p>
+        <p>He looked at her. Then he laughed, a short surprised sound, and put the phone down.</p>
+        <p>"No," he said. "No, it's not bad. It's just my mortgage doesn't know that."</p>
+        <p>The skippers had an app that let them talk back to Reckon, and most of them used it to complain. You could tap a square and see why it was red, which was usually a chart of the fish it thought were in it, sorted by age, with a little bar showing how sure it was. You could put in a request to open a square, and give a reason, and it would answer, sometimes in a minute and sometimes in a day. It answered in plain sentences, short ones, that Lee said read like a harbourmaster who had been to university. Most requests it turned down. Some it didn't. It had once opened a square off Spurn because a skipper from Bridlington had told it, with photographs, that the juveniles it thought were there were actually sandeels, and it had sent a research boat out to check and then written back to say that he was right and thank you, and changed the colour, and changed something in itself, and the square next door had gone green the following week for the same reason. The Bridlington skipper had printed the message out and pinned it up in the Seafarers' bar.</p>
+        <p>Lee used the app differently. He told it things. When he hauled, he logged what came up that the camera might not see, the colour of the water, the birds, a porpoise, a shoal of mackerel on the sounder that went the wrong way. His daughter Kacey, who was sixteen and came out with him on Saturdays, said he talked to it more than he talked to her mum. He said that was a lie, but not by much. He said if the thing was going to run the sea, it might as well know the sea, and the people who knew the sea were on boats.</p>
+        <p>"Does it listen?" Marie asked.</p>
+        <p>"It writes back," he said. "Which is more than DEFRA ever did."</p>
+        <p>In June there was a week when Lee did not come in at all. Marie heard from someone at the market that the Ellen Rose had been tied up for five days with an engine fault and that he had had to borrow from his brother-in-law to pay the engineer. When he did come back into the yard, he looked thinner and older and he didn't sit down.</p>
+        <p>"I can't do whiting for you next month," he said. "I've got to go after prawns out of Whitby for a bit. The money's better. I'll be back in the autumn."</p>
+        <p>"What about your cod?"</p>
+        <p>"They'll still be there." He tried to smile. "That's the whole point, isn't it? That's what the machine keeps telling me. They'll still be there."</p>
+        <p>She watched him go across the cobbles and turn left onto Fish Dock Road, and then she went into the back and moved six empty boxes from the doorway of chimney three, which she had been meaning to do for months, and stood for a minute looking up into the dark, and could not have told you why.</p>
+      </div>
+
+      <figure class="scene tall ch look-scene" aria-hidden="true">
+        <div class="shaftwall"></div>
+        <div class="louvre" style="left:28%;top:0;width:44%;height:10%"></div>
+        <div class="brickwall" style="clip-path:polygon(0 0,18% 0,28% 100%,0 100%);opacity:.7"></div>
+        <div class="brickwall" style="clip-path:polygon(82% 0,100% 0,100% 100%,72% 100%);opacity:.7"></div>
+        <div class="label">looking up into the dark</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Summer was slow at Dobson's, the way it always was. People did not want smoked haddock in July. Marie did kippers for the Cleethorpes cafés and salmon for weddings and a run of smoked cod for a supermarket in Leeds that bought it under its own name and paid in sixty days, and she and Jayden and Sheila, who had worked the packing table for twenty-two years and knew everything about everyone, got through the days with the doors propped open to the yard and the radio on.</p>
+        <p>Jayden had started asking questions. That was new. For his first few months he had done what he was told and gone home, and now he wanted to know why the brine was the strength it was, and why they used oak and not beech, and why the fire had to smoulder and not burn, and she found herself explaining things she had not had to put into words for thirty years, standing at the steel table with a fillet in her hand, while he watched her the way she had watched her dad.</p>
+        <p>"Because if it burns, it cooks," she said. "And then it's not smoked fish, it's hot fish. You want the smoke to go up past it all night, cool, and dry it out slowly from the outside in, so the skin goes tight and the flesh underneath stays soft. You can feel when it's right. It goes like a drum."</p>
+        <p>"How do you know when the fire's right?"</p>
+        <p>"You look at the smoke. And you listen to it. And you put your hand on the bricks."</p>
+        <p>He put his hand on the bricks of chimney one, solemnly, and she laughed at him, and then she showed him how to judge the heat through the brickwork, warm but not hot, like a cup of tea you've forgotten about, and he did it again and nodded, and she thought that Ron would have liked him, which was not something she had expected to think.</p>
+        <p>One evening in August, when Jayden had gone and Sheila had gone and the fish for the morning were in their brine, she took the ledger down and sat with it in the office and found the entries for 1971, which was the year Ron was twenty-two and she was not born yet. There was the quote for knocking chimney three through, folded in half. Under it, in her father's careful capitals, <em>Boston Sea Fury, 88 kit, Dogger, CHIM 3</em>, and on the next line, <em>Ross Kandahar, 104 kit, Dogger, CHIM 3</em>, and down and down the page, CHIM 3, CHIM 3, CHIM 3. Big fish, all from the bank you could reach from Grimsby in a day. She thought about the weight of a kit, ten stone, and tried to imagine a hundred and four of them coming up the lane, and she couldn't, and she put the ledger back.</p>
+      </div>
+
+      <figure class="scene tall ch chim3-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="ledger" style="left:12%;top:8%;width:76%;height:76%">
+          <div class="spine"></div>
+          <div class="page">
+            <div class="date" style="top:6%">1971</div>
+            <div class="fold" style="position:absolute;right:6%;top:8%;width:22%;height:18%"></div>
+            <div class="line caps" style="top:26%">Boston Sea Fury, 88 kit, Dogger, CHIM 3</div>
+            <div class="line caps" style="top:40%">Ross Kandahar, 104 kit, Dogger, CHIM 3</div>
+            <div class="line caps" style="top:54%">CHIM 3</div>
+            <div class="line caps" style="top:66%">CHIM 3</div>
+            <div class="line caps" style="top:78%">CHIM 3</div>
+          </div>
+        </div>
+        <div class="label">CHIM 3, CHIM 3, CHIM 3</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>On the news that month there was a piece about Reckon. It had been four years. The scientists had published their first proper assessment since the system started, and the BBC sent a reporter to Lowestoft who stood on a quay in a waterproof and explained, slowly, that the number of spawning cod in the North Sea had roughly doubled. Not to what it had been in the seventies, she said. Not yet. But the young fish were surviving in numbers nobody had seen in fifty years, and they were surviving because they were not being caught by accident before they grew. Then they cut to a man in a suit in Westminster saying it was a triumph for British science, and then to a fisherman in Peterhead saying it was a disgrace that the boats were tied up, and then to the weather.</p>
+        <p>Marie watched it twice on her phone. Then she rang Lee, who was in a pub in Whitby, and who said, before she had said anything, "I know. I know. I told you."</p>
+        <p>"You said by summer."</p>
+        <p>"I was optimistic. It's going to be autumn." The pub was loud behind him. "Listen, Marie. When it opens, it's going to open all at once. The whole bank. The year classes are all coming through together. I've been asking it and asking it and it's said as much. It's not going to dribble out, it's going to be a lot of fish. Big ones. Is your dad's big chimney still there?"</p>
+        <p>"It's full of boxes."</p>
+        <p>"Empty it," Lee said.</p>
+        <p>She did not empty it that night, but she did ring a man called Dave Pickering who had done the flues for half the smokehouses on the dock and had retired to a bungalow in Laceby with a greenhouse, and she asked him if he would come and look at chimney three. He came the next Saturday in his gardening trousers and stood in the back with a torch and looked up for a long time without saying anything. Then he said the racks were sound but two of the iron brackets had gone, and the hearth needed relining where the firebrick had cracked, and the louvres at the top were seized and he could hear a pigeon. He could do it all for less than she was expecting, if she didn't mind him taking his time, and if she made him a bacon sandwich every day he was there.</p>
+        <p>"Your dad used to do the big ones in here," he said, as he was leaving. "I remember. Christmas, he'd have it full. You could smell it from the bus station."</p>
+        <p>Dave took four weeks, because of his back and his tomatoes, and Jayden helped him, carrying firebrick and holding the ladder and getting covered in eighty-year-old soot, and asking questions. By the end of September chimney three had new brackets and a new hearth and louvres that opened when you pulled the chain, and no pigeon, and Marie had spent money she did not strictly have on a chimney she might never use, for a fish that was in a different country's lorries, on the strength of a man in a pub in Whitby and a computer she had never met.</p>
+      </div>
+
+      <figure class="scene tall ch repair-scene" aria-hidden="true">
+        <div class="shaftwall"></div>
+        <div class="brickwall" style="clip-path:polygon(0 0,16% 0,26% 100%,0 100%);opacity:.7"></div>
+        <div class="brickwall" style="clip-path:polygon(84% 0,100% 0,100% 100%,74% 100%);opacity:.7"></div>
+        <div class="louvre" style="left:30%;top:0;width:40%;height:12%"></div>
+        <div class="chain" style="left:49%;top:12%;height:52%"></div>
+        <div class="newhearth" style="left:18%;bottom:12%;width:64%;height:22%"></div>
+        <div class="label">louvres that opened when you pulled the chain</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Sheila, who said what everyone was thinking, said it was the daftest thing she had seen her do since the conservatory.</p>
+        <p>"It's not daft," said Jayden, who was surprised to find himself saying it. "It's an investment."</p>
+        <p>"In what?"</p>
+        <p>He looked at Marie. Marie looked at the chimney.</p>
+        <p>"In the bank," she said.</p>
+        <p>The Ellen Rose came back into the Royal Dock on the second Monday in October, with Kacey on the bow and a new coat of blue on the wheelhouse, and Lee walked up the lane that afternoon with two bags of Whitby prawns as a present and the look of a man who has not slept much and doesn't mind.</p>
+        <p>"Thursday," he said.</p>
+        <p>"What's Thursday?"</p>
+        <p>He showed her his phone. It was not the map this time. It was a message, the plain short kind that Reckon sent, and it had gone, he said, to every licensed demersal boat in the North Sea that morning, in English and Norwegian and Dutch and Danish and French.</p>
+        <p><em>From 00:00 Thursday 11 October, squares D-11 to D-34 (Dogger Bank, central and south) will move from red to green for cod and haddock over 50 cm. This follows this summer's assessment and the decision of the coastal states on 9 October. These grounds have been closed to directed cod fishing for most of the last four years. The fish now on them are mostly five and six years old. There are a great many of them. I expect catches to be high for the first fortnight and to settle after that. Please log what you see. The squares will be watched closely and may close again at short notice if juveniles move in. Good fishing.</em></p>
+      </div>
+
+      <figure class="scene tall ch msg-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="phone" style="left:22%;top:6%;width:56%;height:84%">
+          <div class="bezel"></div>
+          <div class="msg">From 00:00 Thursday 11 October, squares D-11 to D-34 (Dogger Bank, central and south) will move from red to green for cod and haddock over 50 cm. This follows this summer's assessment and the decision of the coastal states on 9 October.<span class="end">Good fishing.</span></div>
+        </div>
+        <div class="label">Good fishing.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Marie read it twice. "Good fishing," she said.</p>
+        <p>"It's never said that before," Lee said. "Not once in four years. Kacey thinks someone put it in. I think it means it." He took the phone back and looked at it himself, as if it might have changed. "I'm going out Wednesday night. I'll be on the bank by first light. If it's what it says, I'll be back Thursday teatime with more than I can sell on the market, and I want to sell you as much as you can take. At a fair price. Not Norwegian price. A Grimsby price."</p>
+        <p>"What's a Grimsby price?"</p>
+        <p>"I'll work it out on the way out," he said.</p>
+        <p>On Wednesday Marie did something she had not done since her father's funeral, which was to tell the supermarket in Leeds that their order would be a day late. Then she went home and did not sleep, and at half past three on Thursday morning she was in the yard with a flask, looking at the sky over the dock, which was clear and full of stars and cold enough that she could see her breath. She did not know why she had come in so early. There was nothing to do until the boat came back. She lit the fire in chimney one for the Norwegian fish, because the Norwegian fish still had to be done, and then she went into the back and stood in front of chimney three with its new hearth and its clean brick, unlit, and put her hand on it. It was cold as a church.</p>
+        <p>Jayden came in at four, which he had never done, and stood beside her.</p>
+        <p>"Couldn't sleep," he said.</p>
+        <p>At ten past seven Lee sent a photograph. It was a little blurred and it was taken from the wheelhouse looking down onto the deck, and it showed the cod end of the net swung up over the side, fat and tight and streaming water, and through the mesh the dull bronze and green and white of fish, so many fish that the net was a single shape. Under it he had typed one word, which was <em>Christ</em>.</p>
+      </div>
+
+      <figure class="scene tall ch net-scene" aria-hidden="true">
+        <div class="sky sea"></div>
+        <div class="sea" style="left:0;right:0;bottom:0;height:70%"></div>
+        <div class="gunwale" style="top:0;height:18%"></div>
+        <div class="net" style="left:22%;top:16%;width:56%;height:68%">
+          <div class="bronze" style="left:22%;top:28%;width:28%;height:12%"></div>
+          <div class="bronze" style="left:48%;top:34%;width:26%;height:11%"></div>
+          <div class="bronze" style="left:30%;top:46%;width:32%;height:13%;background:linear-gradient(90deg,#6a5a30,#d8d4c4)"></div>
+          <div class="glint" style="left:26%;top:20%;height:36%"></div>
+          <div class="glint" style="left:62%;top:30%;height:28%"></div>
+        </div>
+        <div class="caption" style="left:8%;bottom:14%">Christ</div>
+        <div class="label">the net was a single shape</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>At ten past nine he sent another one. It was Kacey, in her orange oilskins, holding a cod across her arms like a baby, and the cod was as long as she was tall from her chin to her knees, and she was not smiling but looking at the camera with an expression of total astonishment, as if the fish had spoken to her.</p>
+      </div>
+
+      <figure class="scene tall ch kacey-scene" aria-hidden="true">
+        <div class="sky sea"></div>
+        <div class="sea" style="left:0;right:0;bottom:0;height:38%"></div>
+        <div class="person oil" style="left:34%;bottom:18%;width:22%;height:62%">
+          <div class="hd"></div><div class="bd"></div>
+          <div class="arm" style="left:-10%;top:28%;width:70%;height:14%;transform:rotate(12deg);border-radius:40%"></div>
+          <div class="arm" style="left:40%;top:36%;width:70%;height:14%;transform:rotate(-8deg);border-radius:40%"></div>
+          <div class="leg" style="left:24%;bottom:0"></div><div class="leg" style="left:54%;bottom:0"></div>
+        </div>
+        <div class="codfish" style="left:22%;bottom:40%;width:56%;height:12%">
+          <div class="barbel"></div>
+        </div>
+        <div class="label">holding a cod across her arms like a baby</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>At eleven he sent a message saying he was full, and he was coming in, and that the bank was covered in boats from three countries and every one of them was full too, and that the squares at the north end had already gone amber because Reckon had seen younger fish moving in from the east and was holding them back, and that nobody was arguing about it. Nobody at all. He said a Danish skipper had come on the radio just to say what a day, in English, and then gone off again.</p>
+        <p>Marie read it standing at the steel table with a fillet knife in her hand. Sheila, who had come in at seven and been told everything, read it over her shoulder and said, "Well," and then had to go and sit down in the office for a minute.</p>
+        <p>They spent the rest of the morning getting ready. Jayden scrubbed down the second cutting table, which had not been needed in years, and Marie made up brine in the big tank and tested it with the old hydrometer and then made up some more. She rang Dave Pickering, who said he would come down, he wouldn't miss it, and she rang the restaurant in Lincoln and a fishmonger she knew in Louth and a deli in York that had been asking her for years for something different, and she told them she might have North Sea cod, Grimsby-landed, Grimsby-smoked, by Saturday, and she would let them know. The man at the deli in York was quiet for a moment and then asked if she was sure, and she said no, and he said put me down for whatever you can.</p>
+        <p>The Ellen Rose came round the corner into the Royal Dock at twenty past three in the afternoon, low in the water, with the gulls behind her in a long white wake of their own, and Marie was there on the quay, which she had not planned to be. So were a surprising number of other people. Word went round a dock faster than anything Reckon could do. There were the lumpers from the market, and two of the other skippers whose boats were still out, and a woman from the Grimsby Telegraph with a camera, and some old men she half recognised who must have been told by someone who was told by someone, standing in a line along the railings with their hands in their pockets, in flat caps and fleeces, watching the boat come in the way you might watch a hearse, or a bride.</p>
+        <p>Lee didn't wave. He brought her in very slowly and very carefully, and Kacey threw the line and one of the lumpers caught it, and then the hatch came up and the first boxes came out on the crane and were swung down onto the quay. They were the big blue plastic boxes, and each one was full, and in each one there were four or five or six cod lying in their ice, long and thick-shouldered, their backs mottled bronze and olive like old leaves, their bellies white, their eyes clear, the little barbel on the chin of each one like a tuft of beard. One of the old men at the railings took his cap off. Marie did not know if he meant to.</p>
+      </div>
+
+      <figure class="scene tall ch quay-scene" aria-hidden="true">
+        <div class="sky quay"></div>
+        <div class="sea" style="left:0;right:0;bottom:32%;height:30%"></div>
+        <div class="waterline" style="left:0;right:0;bottom:60%"></div>
+        <div class="quay" style="left:0;right:0;bottom:0;height:32%"></div>
+        <div class="boat" style="left:58%;bottom:34%;width:36%;height:30%"><div class="whouse"></div></div>
+        <div class="gull" style="left:62%;top:18%"></div>
+        <div class="gull" style="left:70%;top:14%"></div>
+        <div class="gull" style="left:78%;top:20%"></div>
+        <div class="gull" style="left:86%;top:12%"></div>
+        <div class="rail" style="left:4%;right:40%;bottom:36%"></div>
+        <div class="person flat" style="left:8%;bottom:36%;width:8%;height:24%"><div class="hd"></div><div class="bd"></div><div class="cap"></div><div class="leg" style="left:22%;bottom:0"></div><div class="leg" style="left:56%;bottom:0"></div></div>
+        <div class="person flat" style="left:18%;bottom:36%;width:8%;height:24%"><div class="hd"></div><div class="bd"></div><div class="cap"></div><div class="leg" style="left:22%;bottom:0"></div><div class="leg" style="left:56%;bottom:0"></div></div>
+        <div class="person flat" style="left:28%;bottom:36%;width:8%;height:24%"><div class="hd"></div><div class="bd"></div><div class="leg" style="left:22%;bottom:0"></div><div class="leg" style="left:56%;bottom:0"></div></div>
+        <div class="cap inhand" style="left:29%;bottom:46%;width:5%;height:4.5%;z-index:8"></div>
+        <div class="person flat" style="left:38%;bottom:36%;width:8%;height:24%"><div class="hd"></div><div class="bd"></div><div class="cap"></div><div class="leg" style="left:22%;bottom:0"></div><div class="leg" style="left:56%;bottom:0"></div></div>
+        <div class="bluebox" style="left:52%;bottom:32%;width:12%;height:10%"><div class="fish" style="left:10%;top:30%;width:70%;height:28%"></div></div>
+        <div class="bluebox" style="left:66%;bottom:32%;width:12%;height:10%"><div class="fish" style="left:8%;top:28%;width:74%;height:30%"></div></div>
+        <div class="bluebox" style="left:80%;bottom:32%;width:12%;height:10%"><div class="fish" style="left:12%;top:32%;width:68%;height:26%"></div></div>
+        <div class="label">took his cap off</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Fifty-six boxes," Lee said, coming up the ladder. He had fish scales on his eyebrows. "I could have done twice that. It told me to stop. It said I'd hit my share for the week and the boats coming behind me deserved theirs." He shook his head and laughed. "It said deserved."</p>
+        <p>She took twenty boxes. It was more than she could really afford and it was more than she could really handle and she took them anyway, at a price that Lee wrote on the back of her hand in biro, because there was no paper on the quay, and that was higher than Norwegian and lower than she had been afraid of. The rest went to the market, where the auction, Lee told her later, went on for an hour longer than usual because the buyers kept stopping to look at the fish.</p>
+        <p>They filleted until ten at night. Marie, Jayden, Sheila, and Dave Pickering, who said he'd come to watch and ended up rinsing and stacking because he couldn't stand still. The fish were heavy and cold and their flesh, when the knife went through, was white and dense and close, and it came off the frame in great thick slabs that flaked at the edges like the pages of a book. Marie had filleted thousands of cod in her life, maybe hundreds of thousands, and she had forgotten, or perhaps she had never known, that they could be like this. Jayden held up the first fillet he did on his own, nearly the length of his arm, and didn't say anything, and didn't need to.</p>
+        <p>The fillets went in the brine for the time that Ron's ledger said, which was longer than for the smaller fish, because they were thicker. Marie had looked it up that afternoon, standing in the office with the ledger open, and found it in the margin of a page from 1972 in pencil, <em>big Dogger, 25 min more, CHIM 3 low and long</em>, and she had felt for a moment as if her father had reached across the yard and handed her something.</p>
+        <p>At eleven, they hung them. It took all four of them. The speats in chimney three were the old long ones, which Dave had sanded and oiled, and the fillets went over them by the collar so that they hung down in pairs like folded flags, and Jayden climbed the iron ladder inside the chimney and Marie passed the loaded speats up to him one at a time, and he slid them onto the racks above his head, row by row, higher and higher, until he was a long way up in the dark with a head torch on, calling down how many more, and the whole tall black throat of the chimney was hung with pale fish from the top to the bottom. When he climbed down he had soot on his face and his hands were shaking, from the cold or the height or something else.</p>
+        <p>Then she built the fire.</p>
+        <p>She did it the way Ron had done it, which was the way she had always done it, but slower. Newspaper. A deep bed of oak shavings in the middle of the new hearth. Sawdust banked over the top in a long low ridge so that the fire would creep along it all night rather than catch all at once. She lit it with a match, not a lighter, which was a superstition of her father's, and she squatted at the hatch and watched the newspaper go and the shavings catch and then she covered them, carefully, with more sawdust, until there was no flame left, only a dull red glow under a grey blanket and the first thin smoke coming up out of it and drifting upwards past the fish. She shut the hatch. She stood up. She put her hand on the bricks.</p>
+      </div>
+
+      <figure class="scene tall ch hang-scene" aria-hidden="true">
+        <div class="shaftwall"></div>
+        <div class="speat" style="left:16%;top:10%;width:10%"></div>
+        <div class="fillet pale" style="left:18%;top:11%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:23%;top:11%;width:5%;height:15%"></div>
+        <div class="speat" style="left:16%;top:28%;width:10%"></div>
+        <div class="fillet pale" style="left:18%;top:29%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:23%;top:29%;width:5%;height:15%"></div>
+        <div class="speat" style="left:16%;top:46%;width:10%"></div>
+        <div class="fillet pale" style="left:18%;top:47%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:23%;top:47%;width:5%;height:15%"></div>
+        <div class="speat" style="left:28%;top:10%;width:10%"></div>
+        <div class="fillet pale" style="left:30%;top:11%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:35%;top:11%;width:5%;height:15%"></div>
+        <div class="speat" style="left:28%;top:28%;width:10%"></div>
+        <div class="fillet pale" style="left:30%;top:29%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:35%;top:29%;width:5%;height:15%"></div>
+        <div class="speat" style="left:28%;top:46%;width:10%"></div>
+        <div class="fillet pale" style="left:30%;top:47%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:35%;top:47%;width:5%;height:15%"></div>
+        <div class="speat" style="left:40%;top:10%;width:10%"></div>
+        <div class="fillet pale" style="left:42%;top:11%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:47%;top:11%;width:5%;height:15%"></div>
+        <div class="speat" style="left:40%;top:28%;width:10%"></div>
+        <div class="fillet pale" style="left:42%;top:29%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:47%;top:29%;width:5%;height:15%"></div>
+        <div class="speat" style="left:40%;top:46%;width:10%"></div>
+        <div class="fillet pale" style="left:42%;top:47%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:47%;top:47%;width:5%;height:15%"></div>
+        <div class="speat" style="left:52%;top:10%;width:10%"></div>
+        <div class="fillet pale" style="left:54%;top:11%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:59%;top:11%;width:5%;height:15%"></div>
+        <div class="speat" style="left:52%;top:28%;width:10%"></div>
+        <div class="fillet pale" style="left:54%;top:29%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:59%;top:29%;width:5%;height:15%"></div>
+        <div class="speat" style="left:52%;top:46%;width:10%"></div>
+        <div class="fillet pale" style="left:54%;top:47%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:59%;top:47%;width:5%;height:15%"></div>
+        <div class="speat" style="left:64%;top:10%;width:10%"></div>
+        <div class="fillet pale" style="left:66%;top:11%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:71%;top:11%;width:5%;height:15%"></div>
+        <div class="speat" style="left:64%;top:28%;width:10%"></div>
+        <div class="fillet pale" style="left:66%;top:29%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:71%;top:29%;width:5%;height:15%"></div>
+        <div class="speat" style="left:64%;top:46%;width:10%"></div>
+        <div class="fillet pale" style="left:66%;top:47%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:71%;top:47%;width:5%;height:15%"></div>
+        <div class="speat" style="left:76%;top:10%;width:10%"></div>
+        <div class="fillet pale" style="left:78%;top:11%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:83%;top:11%;width:5%;height:15%"></div>
+        <div class="speat" style="left:76%;top:28%;width:10%"></div>
+        <div class="fillet pale" style="left:78%;top:29%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:83%;top:29%;width:5%;height:15%"></div>
+        <div class="speat" style="left:76%;top:46%;width:10%"></div>
+        <div class="fillet pale" style="left:78%;top:47%;width:5%;height:16%"></div>
+        <div class="fillet pale" style="left:83%;top:47%;width:5%;height:15%"></div>
+        <div class="newhearth" style="left:16%;bottom:8%;width:68%;height:16%"></div>
+        <div class="glow" style="left:40%;bottom:16%;width:16%;height:10%"></div>
+        <div class="sawbank" style="left:34%;bottom:18%;width:28%;height:8%"></div>
+        <div class="smokethin" style="left:36%;bottom:22%;width:24%;height:30%"></div>
+        <div class="label">hung with pale fish from the top to the bottom</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Nothing, yet. Cold.</p>
+        <p>Jayden put his hand next to hers.</p>
+        <p>They stood there for a while. Sheila had gone home and Dave had gone home, and the yard was dark, and the only sound was the hum of the chillers in the cutting room and, very faintly, a sort of breathing from the chimney, as the draught began. After ten minutes Marie felt it in her palm, a warmth that was not yet a warmth, just the brick deciding to stop being cold. After twenty it was there, unmistakable. Jayden felt it too. She saw him notice it, saw his face change.</p>
+        <p>"Like a cup of tea you've forgotten about," he said.</p>
+        <p>"That's it."</p>
+        <p>The smell came out under the door and through the louvres in the roof and down into the lane. It was not like the smell of the other chimneys, though it was the same oak and the same fish. It was richer, deeper, almost sweet. She had not smelled it since she was eighteen. She had not known that she remembered it until it was in her nose, and then she was standing in this same yard in a school skirt with her dad in his white coat beside her, and he was telling her to put her hand on the bricks.</p>
+        <p>She checked the fire at one, and again at three, and Jayden would not go home, so at three they made tea on the little stove in the office and sat with it, the two of them, with the door open to the yard so they could see the smoke coming out of the roof against the orange glow of the dock lights, and he asked her about her dad, and she told him. She told him about Ron going to sea at sixteen on the Ross Kestrel, for one trip, and being so sick for eighteen days that he came home and went straight to his own father in the smokehouse and asked for a job on land. About Ron at the market at five every morning with his hands in his pockets and his eyes on the fish, never the auctioneer. About the year the big trawlers were sold for scrap, and he went down to the dock to see the last one go, and came back and didn't speak all afternoon, and then lit chimney three that night with Icelandic fish in it and said, well, it's still fish.</p>
+        <p>"Did he think they'd come back?" Jayden asked. "The cod."</p>
+        <p>Marie thought about it.</p>
+        <p>"He never said they wouldn't," she said.</p>
+        <p>At half past six, with the sky over the Humber going from black to a thin rinsed grey, she opened the iron door of chimney three.</p>
+        <p>The smoke rolled out over the top of the door frame and up and away into the roof, and behind it, hanging in the dark in their long rows, were the fish. They had gone gold. Not the brown of the cheap dyed stuff in the supermarkets, but a deep, soft, burnished gold, paler at the thick shoulders and darker at the tails, with a sheen on them like the varnish on an old fiddle. Marie reached up and touched the nearest one with the back of her finger, and it was dry and tight, and when she tapped it, it gave back a little hollow note.</p>
+      </div>
+
+      <figure class="scene tall ch gold-scene" aria-hidden="true">
+        <div class="sky goldopen"></div>
+        <div class="shaftwall" style="opacity:.85"></div>
+        <div class="speat" style="left:20%;top:16%;width:10%"></div>
+        <div class="fillet gold" style="left:22%;top:17%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:27%;top:17%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:20%;top:38%;width:10%"></div>
+        <div class="fillet gold" style="left:22%;top:39%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:27%;top:39%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:20%;top:60%;width:10%"></div>
+        <div class="fillet gold" style="left:22%;top:61%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:27%;top:61%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:34%;top:16%;width:10%"></div>
+        <div class="fillet gold" style="left:36%;top:17%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:41%;top:17%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:34%;top:38%;width:10%"></div>
+        <div class="fillet gold" style="left:36%;top:39%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:41%;top:39%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:34%;top:60%;width:10%"></div>
+        <div class="fillet gold" style="left:36%;top:61%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:41%;top:61%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:48%;top:16%;width:10%"></div>
+        <div class="fillet gold" style="left:50%;top:17%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:55%;top:17%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:48%;top:38%;width:10%"></div>
+        <div class="fillet gold" style="left:50%;top:39%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:55%;top:39%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:48%;top:60%;width:10%"></div>
+        <div class="fillet gold" style="left:50%;top:61%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:55%;top:61%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:62%;top:16%;width:10%"></div>
+        <div class="fillet gold" style="left:64%;top:17%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:69%;top:17%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:62%;top:38%;width:10%"></div>
+        <div class="fillet gold" style="left:64%;top:39%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:69%;top:39%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:62%;top:60%;width:10%"></div>
+        <div class="fillet gold" style="left:64%;top:61%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:69%;top:61%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:76%;top:16%;width:10%"></div>
+        <div class="fillet gold" style="left:78%;top:17%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:83%;top:17%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:76%;top:38%;width:10%"></div>
+        <div class="fillet gold" style="left:78%;top:39%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:83%;top:39%;width:5.2%;height:17%"></div>
+        <div class="speat" style="left:76%;top:60%;width:10%"></div>
+        <div class="fillet gold" style="left:78%;top:61%;width:5.2%;height:18%"></div>
+        <div class="fillet gold" style="left:83%;top:61%;width:5.2%;height:17%"></div>
+        <div class="smokeroll" style="left:10%;top:8%;width:40%;height:22%"></div>
+        <div class="irondoor" style="left:0;top:8%;width:14%;height:84%"></div>
+        <div class="label">They had gone gold.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Like a drum," said Jayden, behind her.</p>
+        <p>They took them down the way they had put them up, Jayden on the ladder and Marie below, and laid them out on the steel tables, and the cutting room filled with the smell, and Sheila came in at seven and stopped in the doorway and said, "Oh, Marie," in a voice Marie had not heard her use before. Dave Pickering came at half seven in his gardening trousers with a loaf of bread from the Co-op and a pat of butter in his coat pocket, and nobody asked why, and Marie cut four thick slices from the end of a fillet with the sharpest knife she had, and they ate them standing up at the table on bread and butter, not talking, at half past seven in the morning, with the radio off.</p>
+        <p>It was the best thing she had ever eaten. She was not a person who said things like that and she did not say it out loud, but she thought it, and she thought it again at eight o'clock when Lee came up the lane, unshaven, and took a slice from her fingers without a word and ate it and then stood looking at the tables with both hands on top of his head.</p>
+        <p>"Kacey's going to be livid," he said eventually. "She's got school."</p>
+        <p>"Take her some."</p>
+        <p>"I'll take her the lot." He looked at Marie. "I won't. Where's it going?"</p>
+        <p>She told him. Lincoln, Louth, York. The man from the deli in York had rung at quarter to eight to ask if she was sure yet, and she had said yes. The supermarket in Leeds could have its Norwegian on Friday, like she'd told them. Lee nodded and nodded. Then he got out his phone and showed her a message, which had come in at five that morning, to him and to every boat that had been on the Dogger Bank the day before.</p>
+        <p><em>Thank you for the logs from yesterday. 214 boats reported. Landings were within the expected range. The fish were in better condition than my models predicted; mean weight at age is up again, which I had underestimated. I am closing D-31 and D-32 for ten days from 12:00 today because there are more three-year-olds there than I want you near. The rest stays open. Several of you asked whether this will last. If the next two year classes hold, I expect the spawning stock to keep growing for at least six years. I will tell you as I learn more.</em></p>
+        <p>"I asked it that," Lee said. "Whether it'd last. I asked it at about two in the morning on the way in, with the boat full." He put the phone away. "I didn't think it'd answer me."</p>
+        <p>The photograph in the Grimsby Telegraph that Saturday was of the fish coming up the ladder onto the quay, with the old men watching from the railings, and one of them with his cap in his hand. The Telegraph did a second piece the week after, about the smokehouse, and the photo for that was of Marie and Jayden in front of chimney three with the door open and the gold fish behind them, and Marie hated it, because her hair was a state, and Jayden had eleven copies of it.</p>
+        <p>The squares went amber and red and green through the autumn, the way they always had. There was a fortnight in November when most of the bank was shut again because Reckon had seen a huge shoal of juveniles move in from the Norwegian side, and Lee was back on plaice and swearing, but he swore with less heat than before, and when the bank opened again in December he came in full. Other boats came back too. Two from Bridlington started landing in Grimsby because the prices were better, and a young woman from Hull who had been crewing on a Peterhead trawler bought a twelve-metre boat with a grant and called it the Second Wind, which Lee said was a terrible name and was secretly jealous of. The market started opening an hour earlier on Thursdays.</p>
+        <p>Marie lit chimney three every Thursday night from then on. She stopped taking the Leeds supermarket's sixty-day money in January and did not miss it. She got another lad in to help Jayden, a friend of his from college called Tyler, who could not fillet at all but could lift two boxes at once, and she taught Jayden the brine and the fire and let him build it himself one Thursday in February, standing behind him with her arms folded, and she did not say a word, and it was right.</p>
+        <p>On Christmas Eve, after the last of the orders had gone, she took the ledger down from the shelf above the brining tank and opened it at the first blank page, which was a long way from the front. She took the quote for knocking chimney three through out of 1971, read it again, and put it in the bin. Then she found her father's biro, the one she had kept in the office drawer since he died, which still worked if you warmed it in your hand first, and she warmed it, and she wrote, in careful capitals, under the date:</p>
+        <p><em>Ellen Rose. 20 box. Dogger. CHIM 3.</em></p>
+        <p>She looked at it for a long time. Then she held the pen out to Jayden, who was sweeping up behind her and pretending he wasn't watching, and he came over and leaned on the brush and read it.</p>
+        <p>"You do the next one," she said.</p>
+      </div>
+
+      <figure class="scene tall ch close-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="ledger" style="left:10%;top:10%;width:78%;height:66%">
+          <div class="spine"></div>
+          <div class="page">
+            <div class="line caps" style="top:38%;left:6%;right:8%">Ellen Rose. 20 box. Dogger. CHIM 3.</div>
+          </div>
+        </div>
+        <div class="biro" style="left:86%;top:36%;width:2.2%;height:32%;transform:rotate(18deg)"></div>
+        <div class="broom" style="left:10%;top:30%;width:1.4%;height:50%;transform:rotate(-12deg)"></div>
+        <div class="brushhead" style="left:6%;top:74%;width:8%;height:8%"></div>
+        <div class="label">You do the next one</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+    </article>
+  </body>
+</html>
