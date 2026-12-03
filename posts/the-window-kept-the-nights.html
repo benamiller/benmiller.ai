@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The window kept the nights — Ben Miller</title>
+    <meta name="description" content="In 2035 a Skegness district nurse keeps visiting a dying donkey man every night after the county&#x27;s end-of-life AI moves his window out to months, until she works out what her visits look like to it.">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+
+
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500&family=Caveat:wght@500;600&display=swap");
+
+      :root {
+        --night: #0a0d12;
+        --ink: #c4ccd4;
+        --mute: #6e7c88;
+        --cream: #dce2e8;
+        --gold: #b89850;
+        --yolk: #d4b868;
+        --leaf: #1e4a40;
+        --cool: #4a6270;
+        --ember: #8a3838;
+        --alert: #a02828;
+        --bark: #161c22;
+        --lamp: #e0c070;
+        --steel: #6a7680;
+        --flag: #4a5a62;
+        --amber: #a87830;
+        --lozenge: #4a9a5c;
+      }
+
+      html { background: var(--night); }
+
+      body.story-page {
+        margin: 0;
+        background: var(--night);
+        color: var(--ink);
+        font-family: Karla, system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .paint, .fog, .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .paint {
+        background:
+          radial-gradient(ellipse 44% 26% at 80% 8%, rgba(224, 192, 112, 0.06), transparent 60%),
+          radial-gradient(ellipse 48% 28% at 10% 16%, rgba(20, 50, 48, 0.12), transparent 60%),
+          radial-gradient(ellipse 42% 24% at 36% 92%, rgba(16, 28, 40, 0.16), transparent 62%),
+          radial-gradient(ellipse 34% 22% at 90% 78%, rgba(50, 70, 88, 0.08), transparent 60%),
+          linear-gradient(180deg, #0c1016 0%, #0a0e14 36%, #090c12 70%, #07090e 100%);
+        animation: paint-breathe 44s ease-in-out infinite alternate;
+      }
+
+      .fog {
+        background:
+          radial-gradient(ellipse 90% 24% at 50% 100%, rgba(140, 160, 160, 0.05), transparent 70%),
+          linear-gradient(90deg, transparent, rgba(180, 200, 200, 0.025), transparent);
+        animation: fog-drift 60s linear infinite alternate;
+      }
+
+      .grain {
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+      }
+
+      .story {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.4rem 8rem;
+      }
+
+      .story-top { margin-bottom: 0; }
+
+      .story a.wordmark {
+        color: #c4ccd2;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .hero { margin: 2.6rem 0 3.4rem; }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        font-weight: 600;
+        font-style: italic;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--cream);
+        text-shadow: 0 0 40px rgba(180, 120, 30, 0.16), 0 0 2px rgba(180, 200, 210, 0.22);
+        margin: 1.8rem 0 0.6rem;
+      }
+
+      .hero time {
+        display: block;
+        color: var(--mute);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .prose {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.28rem;
+        font-weight: 500;
+        line-height: 1.72;
+        color: #cfd8dc;
+      }
+
+      .prose p { margin: 0; }
+      .prose p + p { margin-top: 1.35rem; }
+      .prose em { font-style: italic; color: #c4b080; }
+      .prose strong { font-weight: 700; color: #e8d0a0; }
+
+      hr.break {
+        border: 0;
+        width: 4.6rem;
+        height: 0.7rem;
+        margin: 3rem auto;
+        background:
+          radial-gradient(circle, rgba(210, 150, 40, 0.9) 0 1.5px, rgba(160, 100, 20, 0.3) 2.5px, transparent 4px) center / 1.55rem 100% repeat-x;
+        filter: drop-shadow(0 0 6px rgba(200, 130, 30, 0.35));
+        opacity: 0.85;
+      }
+      hr.break.lead { margin-bottom: 0; }
+
+      .scene {
+        position: relative;
+        margin: 3rem -0.4rem 3.4rem;
+        min-height: 16rem;
+        border-radius: 0.4rem;
+        overflow: hidden;
+        isolation: isolate;
+        background: #0b0f14;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(180, 140, 50, 0.12);
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .scene.tall { min-height: 20rem; height: 20rem; }
+
+      .scene::after, .nights-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 84% 74% at 50% 46%, transparent 56%, rgba(4, 6, 10, 0.64) 100%),
+          repeating-linear-gradient(112deg, rgba(255, 240, 220, 0.018) 0 2px, transparent 2px 7px),
+          repeating-linear-gradient(24deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 5px);
+      }
+
+      .scene > *, .nights-hero > * { position: absolute; }
+
+      .brush { border-radius: 50%; filter: blur(16px); }
+      .stroke { border-radius: 50%; filter: blur(5px); z-index: 25; mix-blend-mode: soft-light; }
+      .stroke.t1 { left: -6%; top: 8%; width: 56%; height: 9%; background: rgba(170, 195, 230, 0.14); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; top: 44%; width: 48%; height: 7%; background: rgba(255, 180, 110, 0.12); transform: rotate(8deg); }
+      .stroke.t3 { left: 16%; bottom: 7%; width: 54%; height: 6%; background: rgba(120, 150, 190, 0.14); transform: rotate(-3deg); }
+
+      .label {
+        left: 0; right: 0; bottom: 4.5%;
+        z-index: 28;
+        text-align: center;
+        font-family: Karla, system-ui, sans-serif;
+        font-size: 0.5rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 244, 228, 0.78);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+
+
+
+      .hero .dek { font-size: 1.15em; line-height: 1.5; opacity: .82; margin: .4em 0 .8em; }
+
+      .nights-hero { position: relative; height: 26rem; margin: 0 -.4rem; border-radius: .5rem; overflow: hidden; isolation: isolate; container-type: size;
+        background: #0b0f14; box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(160,180,200,.1); }
+      .scene.nt { background: #0b0f14; container-type: size; }
+
+      .sky { inset: 0; z-index: 0; }
+      .sky.carpark { background:
+        radial-gradient(ellipse 40% 24% at 80% 0%, rgba(224,192,112,.06), transparent 50%),
+        linear-gradient(180deg, #14181e 0%, #1a1e24 55%, #22262c 100%); }
+      .sky.ward { background: linear-gradient(180deg, #1a1e24 0%, #12161c 100%); }
+      .sky.night { background:
+        radial-gradient(ellipse 30% 20% at 82% 10%, rgba(200,210,230,.06), transparent 50%),
+        linear-gradient(180deg, #080a10 0%, #10141c 60%, #161820 100%); }
+      .sky.coast { background:
+        linear-gradient(180deg, #0c1018 0%, #151a22 50%, #1c2228 100%); }
+      .sky.office { background:
+        radial-gradient(ellipse 50% 30% at 50% 0%, rgba(180,200,210,.05), transparent 60%),
+        linear-gradient(180deg, #161a20 0%, #101418 100%); }
+      .sky.crem { background: linear-gradient(180deg, #1a1c20 0%, #121416 70%, #0e1012 100%); }
+      .sky.field { background:
+        linear-gradient(180deg, #121820 0%, #1a2228 70%, #243038 100%); }
+
+      .tarmac { left: 0; right: 0; bottom: 0; z-index: 2;
+        background: linear-gradient(180deg, #2a2e34 0%, #1c2026 100%);
+        box-shadow: inset 0 8px 16px rgba(0,0,0,.35); }
+      .dash { z-index: 5;
+        background: linear-gradient(180deg, #2a2c30, #1a1c20);
+        box-shadow: 0 -6px 16px rgba(0,0,0,.4); }
+      .roll { z-index: 6; border-radius: 40% 40% 36% 36%;
+        background: linear-gradient(180deg, #c8a070, #8a6a40 70%, #6a4e30);
+        box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+      .windscreen { z-index: 3;
+        background: linear-gradient(180deg, rgba(180,200,220,.06), rgba(20,24,28,.2)); }
+
+      .tablet { z-index: 6; border-radius: .8cqw;
+        background: #14181c;
+        box-shadow: inset 0 0 0 .4cqw #2a2e32, 0 10px 24px rgba(0,0,0,.45);
+        overflow: hidden; }
+      .tablet .screen { position: absolute; inset: 6% 5% 8%;
+        background: #0e1216; overflow: hidden; }
+      .row { position: absolute; left: 6%; right: 6%; height: 14%;
+        background: rgba(255,255,255,.03);
+        border-radius: .2cqw; }
+      .gband { position: absolute; height: 42%; top: 28%;
+        background: #6a7278;
+        border-radius: .15cqw;
+        box-shadow: 0 0 8px rgba(140,150,160,.25); }
+      .pstrip { position: absolute; height: 42%; top: 28%;
+        background: #c8cdd2;
+        border-radius: .15cqw;
+        box-shadow: 0 0 8px rgba(200,210,220,.15); }
+      .cal { z-index: 6;
+        background: #14181e;
+        border-radius: .6cqw;
+        box-shadow: 0 12px 28px rgba(0,0,0,.45), inset 0 0 0 .3cqw #2a3038;
+        overflow: hidden; }
+      .cal .grid { position: absolute; left: 8%; right: 8%; top: 22%; bottom: 18%;
+        display: grid; grid-template-columns: repeat(7, 1fr); gap: .5cqw; }
+      .cal .grid > i { display: block; position: relative; background: rgba(255,255,255,.04); border-radius: .1cqw; }
+      .cal .phrase { position: absolute; left: 8%; right: 8%; bottom: 5%;
+        font-family: Karla, system-ui, sans-serif; font-style: italic;
+        font-size: 2.2cqw; letter-spacing: .02em; text-transform: none;
+        color: #c8d0d4; text-shadow: none; text-align: left; }
+
+      .lodge { z-index: 4;
+        background: linear-gradient(180deg, #2a2e32, #1a1e22);
+        box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+      .roof { z-index: 5;
+        background: #1a1c20;
+        clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%); }
+      .glowwin { position: absolute; z-index: 6;
+        background: radial-gradient(ellipse at 50% 50%, #e0c070, #b89840 70%);
+        box-shadow: 0 0 16px rgba(224,192,112,.45), 0 0 40px rgba(224,192,112,.15); }
+      .nets { position: absolute; inset: 0;
+        background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, transparent 1px 8%),
+                    repeating-linear-gradient(180deg, rgba(255,255,255,.1) 0 1px, transparent 1px 8%);
+        opacity: .45; }
+      .curtain { position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(80,70,50,.35), transparent 20%, transparent 80%, rgba(80,70,50,.35)); }
+      .porch { z-index: 5;
+        background: linear-gradient(180deg, rgba(180,200,220,.08), rgba(20,24,28,.3));
+        box-shadow: inset 0 0 0 .25cqw rgba(180,200,210,.12); }
+      .bridle { z-index: 6;
+        background: linear-gradient(180deg, #3a2a1c, #2a1c12);
+        border-radius: 40%;
+        box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+      .plate { position: absolute; left: 20%; right: 20%; top: 36%; height: 22%;
+        background: linear-gradient(180deg, #c0a050, #8a7030);
+        font-family: Karla, system-ui, sans-serif; font-weight: 500;
+        font-size: 1.5cqw; letter-spacing: .08em; text-transform: uppercase;
+        color: #2a2010; text-shadow: none; text-align: center; line-height: 1.6;
+        overflow: hidden; border-radius: .1cqw; }
+
+      .paddock { left: 0; right: 0; z-index: 2;
+        background: linear-gradient(180deg, #1a241c, #121810); }
+      .fence { z-index: 4; height: 1.4%;
+        background: #6a6258;
+        box-shadow: 0 2px 0 #3a3830; }
+      .post { z-index: 4;
+        background: #5a5248; }
+      .donkey { z-index: 5;
+        background: linear-gradient(180deg, #8a8a86, #6a6a66);
+        clip-path: polygon(4% 58%, 14% 48%, 22% 36%, 18% 8%, 28% 22%, 36% 6%, 42% 24%, 52% 32%, 60% 48%, 90% 54%, 94% 72%, 80% 80%, 24% 80%, 8% 70%);
+        box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+      .donkey .muzzle { position: absolute; left: 0; top: 40%; width: 20%; height: 24%;
+        background: #e8e4dc; border-radius: 50%; }
+      .donkey .ear { position: absolute; width: 10%; height: 36%;
+        background: #7a7a76; border-radius: 50% 50% 30% 30%; }
+      .donkey .ear.l { left: 26%; top: -2%; transform: rotate(-18deg); }
+      .donkey .ear.r { left: 38%; top: -8%; transform: rotate(8deg); }
+      .haynet { z-index: 5;
+        background:
+          repeating-linear-gradient(28deg, rgba(0,0,0,.35) 0 1px, transparent 1px 8%),
+          repeating-linear-gradient(-28deg, rgba(0,0,0,.3) 0 1px, transparent 1px 8%),
+          #6a7a40;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+
+      .bed { z-index: 5;
+        background: linear-gradient(180deg, #d8dce0, #b0b4b8);
+        border-radius: .4cqw .4cqw 0 0;
+        box-shadow: 0 8px 16px rgba(0,0,0,.35); }
+      .pillow { position: absolute; background: #e8ecee; border-radius: 40%;
+        box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+      .plaster { position: absolute; background: #c8c0b0; border-radius: 20%;
+        box-shadow: 0 0 6px rgba(180,80,80,.25); }
+      .driver { position: absolute;
+        background: #2a2e32; border-radius: .3cqw;
+        box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+
+      .cup { z-index: 6;
+        background: linear-gradient(180deg, #f0ece4, #d8d0c4);
+        border-radius: 8% 8% 18% 18% / 6% 6% 14% 14%;
+        box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+      .cup .egg { position: absolute; left: 28%; top: 8%; width: 44%; height: 38%;
+        background: radial-gradient(circle at 40% 40%, #f4f0e0, #d8c890);
+        border-radius: 50%; }
+      .handle { position: absolute; right: -18%; top: 28%; width: 28%; height: 36%;
+        border: .8cqw solid #d0c8bc; border-left: 0; border-radius: 0 50% 50% 0; }
+      .chick { position: absolute; left: 12%; bottom: 14%; width: 22%; height: 22%;
+        background: #e0c040; border-radius: 50% 50% 40% 40%;
+        box-shadow: 6px 2px 0 -2px #e0c040; }
+      .soldier { z-index: 6;
+        background: linear-gradient(90deg, #e8d090, #c8a050 40%, #e8d090);
+        box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+
+      .dashgrid { z-index: 5; display: grid; gap: .45cqw; }
+      .dashgrid > i { display: block; position: relative; border-radius: .15cqw; min-height: 0; }
+      .dashgrid > i.gn { background: #2a6a48; }
+      .dashgrid > i.am { background: #a87830; }
+      .dashgrid > i.rd { background: #8a2828; }
+      .conc { z-index: 7;
+        background: #12161a;
+        border-radius: .4cqw;
+        box-shadow: inset 0 0 0 .3cqw #2a3036, 0 8px 20px rgba(0,0,0,.4);
+        overflow: hidden; }
+      .conc .msg { position: absolute; left: 8%; right: 8%; top: 16%;
+        font-family: Karla, system-ui, sans-serif; font-weight: 500;
+        font-variant-numeric: lining-nums; font-size: 2.4cqw; line-height: 1.45;
+        color: #d8dee4; text-shadow: none; letter-spacing: 0; text-transform: none; }
+      .conc .pct { color: #e0c070; }
+
+      .phone { z-index: 6; border-radius: 2cqw;
+        background: #1a1c20;
+        box-shadow: inset 0 0 0 .5cqw #2a2c30, 0 16px 32px rgba(0,0,0,.5);
+        overflow: hidden; }
+      .phone .bezel { position: absolute; left: 38%; top: 2.4%; width: 24%; height: 3%;
+        background: #0c0c0e; border-radius: 1cqw; }
+      .phone .msg, .sheet .msg { position: absolute; left: 8%; right: 8%; top: 10%; bottom: 8%;
+        font-family: Karla, system-ui, sans-serif; font-weight: 400;
+        font-variant-numeric: lining-nums; font-size: 2.15cqw; line-height: 1.4;
+        color: #d0d6d4; text-shadow: none; letter-spacing: 0; text-transform: none;
+        overflow: hidden; }
+      .sheet { z-index: 6;
+        background: #e8e6de;
+        box-shadow: 0 12px 28px rgba(0,0,0,.4);
+        overflow: hidden; }
+      .sheet .msg { color: #1a1e22; top: 10%; }
+      .sheet .circ { outline: 2px solid #a02828; outline-offset: 2px; }
+
+      .lane { left: 0; right: 0; bottom: 0; z-index: 2;
+        background: linear-gradient(180deg, #2a2c30, #1a1c20); }
+      .hedge { z-index: 3;
+        background: #1a241c; }
+      .dunes { z-index: 2;
+        background: linear-gradient(180deg, #3a3830, #2a2820); }
+      .sea { z-index: 1;
+        background: linear-gradient(180deg, #1a2830, #121c24); }
+      .carbody { z-index: 6;
+        background: #2a3038;
+        clip-path: polygon(8% 58%, 18% 42%, 36% 34%, 72% 36%, 88% 50%, 96% 68%, 90% 84%, 10% 86%);
+        box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+      .wheel { z-index: 7; border-radius: 50%; background: #121416;
+        box-shadow: inset 0 0 0 .4cqw #2a2c30; }
+
+      .facedown { z-index: 6;
+        background: #1a1c20; border-radius: 1.4cqw;
+        box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 0 0 .35cqw #2a2c30; }
+      .floor { left: 0; right: 0; bottom: 0; z-index: 2;
+        background: linear-gradient(180deg, #1a1c22, #121418); }
+      .blanket { z-index: 5;
+        background: linear-gradient(180deg, #3a3a44, #2a2a34);
+        border-radius: 46% 50% 42% 40%;
+        box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+      .headoval { z-index: 6; border-radius: 50%;
+        background: #c4a07a;
+        box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+      .lampfall { z-index: 6;
+        background: #3a3228;
+        border-radius: .4cqw;
+        transform: rotate(58deg);
+        box-shadow: 0 4px 8px rgba(0,0,0,.4); }
+      .lampfall .shade { position: absolute; left: -20%; top: -10%; width: 70%; height: 80%;
+        background: #4a4030; clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%); }
+      .lampfall .bulb { position: absolute; right: -8%; top: 30%; width: 28%; height: 28%;
+        background: #3a3a30; border-radius: 50%; }
+
+      .greentick { z-index: 6;
+        width: 16cqw; height: 16cqw;
+        border-radius: 50%;
+        background: #1e4a40;
+        box-shadow: 0 0 24px rgba(40,120,90,.35), inset 0 0 0 .5cqw #2a6a58; }
+      .greentick::after { content: ""; position: absolute; left: 28%; top: 36%; width: 44%; height: 22%;
+        border: solid #b8e0c8; border-width: 0 0 .9cqw .9cqw; transform: rotate(-45deg); }
+
+      .coffin { z-index: 5;
+        background: linear-gradient(180deg, #3a342c, #2a241c);
+        clip-path: polygon(8% 20%, 92% 20%, 86% 80%, 14% 80%);
+        box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+      .tick { z-index: 7;
+        font-family: Karla, system-ui, sans-serif; font-variant-numeric: lining-nums;
+        color: #c8d0d4; text-shadow: none; }
+
+      .road { left: 0; right: 0; bottom: 0; z-index: 2;
+        background: linear-gradient(180deg, #2a2e34, #1a1e24); }
+      .mirror { z-index: 7;
+        background: #1a1e24;
+        border-radius: 8%;
+        box-shadow: inset 0 0 0 .4cqw #2a2e32, 0 8px 18px rgba(0,0,0,.45);
+        overflow: hidden; }
+
+      @keyframes paint-breathe { from { filter: hue-rotate(0deg) brightness(1); } to { filter: hue-rotate(-5deg) brightness(1.03); } }
+      @keyframes fog-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .paint, .fog { animation: none !important; }
+        .nights-hero *, .scene.nt *, .nights-hero *::before, .nights-hero *::after, .scene.nt *::before, .scene.nt *::after,
+        .paint, .fog { animation: none !important; transition: none !important; }
+        .scene { animation: none !important; opacity: 1; transform: none; }
+      }
+
+      @media (max-width: 600px) {
+        .nights-hero { height: 22rem; }
+        .scene.nt .label, .nights-hero .label { letter-spacing: .12em; font-size: .46rem; }
+        .phone .msg, .sheet .msg, .conc .msg { font-size: 2.7cqw; }
+        .cal .phrase { font-size: 2.6cqw; }
+        .plate { font-size: 2cqw; }
+      }
+    </style>
+  </head>
+  <body class="story-page">
+    <div class="paint" aria-hidden="true"></div>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <article class="story">
+      <header class="site-header story-top">
+        <a class="wordmark" href="/">Ben Miller</a>
+      </header>
+
+      <header class="hero">
+        <div class="nights-hero" aria-hidden="true">
+          <div class="sky carpark"></div>
+          <div class="tarmac" style="height:28%"></div>
+          <div class="dash" style="left:0;right:0;bottom:0;height:32%"></div>
+          <div class="roll" style="left:14%;bottom:28%;width:16%;height:7%"></div>
+          <div class="tablet" style="left:42%;bottom:18%;width:44%;height:54%">
+            <div class="screen">
+              <div class="row" style="top:10%"><div class="gband" style="left:56%;width:28%"></div></div>
+              <div class="row" style="top:28%"><div class="gband" style="left:56%;width:22%"></div></div>
+              <div class="row" style="top:46%"><div class="gband" style="left:56%;width:18%"></div></div>
+              <div class="row" style="top:64%"><div class="gband" style="left:56%;width:12%"></div></div>
+              <div class="row" style="top:82%"><div class="gband" style="left:56%;width:8%"></div></div>
+            </div>
+          </div>
+          <div class="label">the tablet could tell her who did</div>
+        </div>
+        <h1>The window kept the nights</h1>
+        <p class="dek">In 2035 a Skegness district nurse keeps visiting a dying donkey man every night after the county's end-of-life AI moves his window out to months, until she works out what her visits look like to it.</p>
+        <time datetime="2026-12-03">3 December 2026</time>
+      </header>
+
+      <div class="prose">
+        <p>Lorraine Gaskin did her list in the Co-op car park on Roman Bank at twenty to eight every morning, with the engine off and the heater on and a sausage roll going cold on the dashboard, because it was the only ten minutes of the day when nobody needed her for anything and the tablet could tell her who did. The list came down from Pace overnight. It was sorted the way Pace sorted everything, by how near each of her people was to the end, and in the eleven years Lorraine had been a district nurse in Skegness she had never seen anything put her patients in order so calmly, or so well.</p>
+        <p>That was the thing about Pace that people outside the job never quite believed. It was good. It had been rolled out across Lincolnshire for palliative care in the spring of 2033, a contract the Integrated Care Board had signed with a firm in Cambridge after a pilot in Grantham, and it read everything there was to read about a dying person: the plaster on their chest that counted their breaths and heartbeats, the bed sensor, the blood results, the notes the nurses wrote and the notes the GP dictated, how much they ate and how long they slept and how their voice sounded on the phone when the practice rang to check in. Out of all that it made a window. Families saw it on the app as a soft grey band across a calendar, with a sentence underneath in plain words, <em>likely days to a few weeks</em>, and for most of them that sentence was the first honest thing anybody had told them since the diagnosis.</p>
+      </div>
+
+      <figure class="scene tall nt cal-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="cal" style="left:12%;top:8%;width:76%;height:78%">
+          <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="gband" style="left:12%;top:48%;width:52%;height:10%"></div>
+          <div class="phrase">likely days to a few weeks</div>
+        </div>
+        <div class="label">a soft grey band across a calendar</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Lorraine had seen what the window did. Before Pace, people had died in the back of ambulances on the A52 because nobody had been brave enough to say it was time to stop sending them to Boston. Daughters had driven up from Kent for a weekend and gone home on the Sunday night and got the phone call on the Monday. The hospice beds at Seacroft House had sat empty in one week and been fought over in the next. Now the window opened and the beds were there, and the night sitters were there, and the Fast Track funding came through on its own without anybody filling in a form, and the daughters came up from Kent and stayed, because their employers had all signed up to accept the Pace letter as evidence for compassionate leave. People got to say what they wanted to say. The hospice ran at ninety-six per cent and nobody waited. Lorraine had stood at enough bedsides by now to know that a good death was mostly a matter of the right people being in the right room at the right time, and Pace, more often than not, put them there.</p>
+        <p>At the top of her list that Tuesday in October was Stanley Pickering, eighty-three, of Bramble Lodge, a bungalow off Roman Bank with a paddock behind it, and beside his name was the small grey band that meant days to weeks.</p>
+        <p>Stan had run the donkeys on Skegness beach from 1968 until the summer he turned seventy-seven, when his knees finally told him what his wife had been telling him for a decade. There had been fourteen of them at the height of it, in the eighties, when the town was still full every August and the queue for rides stretched back past the clock tower, and their bridles hung now in the glass porch of the bungalow in two rows, each with a little brass plate on the noseband stamped with a name. Primrose. Jasper. Treacle. Captain. Lady. Bonny. Hector, who had bitten a Leicester City footballer in 1991 and been famous for a week. The last of them, a grey jenny called Bramble with a white muzzle and opinions about carrots, lived in the paddock behind the house and stood at the fence most of the day looking at the back window, because that was where Stan was.</p>
+      </div>
+
+      <figure class="scene tall nt porch-scene" aria-hidden="true">
+        <div class="sky ward"></div>
+        <div class="lodge" style="left:8%;top:6%;width:84%;height:86%"></div>
+        <div class="porch" style="left:14%;top:14%;width:72%;height:68%"></div>
+        <div class="bridle" style="left:18%;bottom:52%;width:14%;height:16%"><div class="plate">Primrose</div></div>
+        <div class="bridle" style="left:34%;bottom:52%;width:14%;height:16%"><div class="plate">Jasper</div></div>
+        <div class="bridle" style="left:50%;bottom:52%;width:14%;height:16%"><div class="plate">Treacle</div></div>
+        <div class="bridle" style="left:66%;bottom:52%;width:14%;height:16%"><div class="plate">Captain</div></div>
+        <div class="bridle" style="left:26%;bottom:28%;width:14%;height:16%"><div class="plate">Lady</div></div>
+        <div class="bridle" style="left:42%;bottom:28%;width:14%;height:16%"><div class="plate">Bonny</div></div>
+        <div class="bridle" style="left:58%;bottom:28%;width:14%;height:16%"><div class="plate">Hector</div></div>
+        <div class="label">each with a little brass plate</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>They had put the hospital bed in the front room in September and then moved it, at Stan's insistence, to the back bedroom, so that he could see her.</p>
+      </div>
+
+      <figure class="scene tall nt see-scene" aria-hidden="true">
+        <div class="sky field"></div>
+        <div class="paddock" style="bottom:0;height:38%"></div>
+        <div class="fence" style="left:0;right:0;bottom:36%"></div>
+        <div class="post" style="left:18%;bottom:36%;width:1.4%;height:16%"></div>
+        <div class="post" style="left:48%;bottom:36%;width:1.4%;height:16%"></div>
+        <div class="post" style="left:78%;bottom:36%;width:1.4%;height:16%"></div>
+        <div class="donkey" style="left:36%;bottom:34%;width:28%;height:30%"><div class="ear l"></div><div class="ear r"></div><div class="muzzle"></div></div>
+        <div class="lodge" style="left:0;top:0;width:28%;height:100%"></div>
+        <div class="glowwin" style="left:8%;top:22%;width:14%;height:28%"><div class="curtain"></div></div>
+        <div class="bed" style="left:0;bottom:8%;width:26%;height:22%">
+          <div class="pillow" style="left:8%;top:8%;width:28%;height:36%"></div>
+          <div class="pillow" style="left:22%;top:6%;width:28%;height:36%"></div>
+          <div class="pillow" style="left:36%;top:10%;width:26%;height:32%"></div>
+        </div>
+        <div class="label">so that he could see her</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"She knows," Maureen said, letting Lorraine in through the porch. Maureen was eighty and small and wore a cardigan the colour of a robin, and she had the look that wives get in the last weeks, of somebody who has been holding a heavy box for a very long time and has stopped noticing her arms. "She's not touched her feed since Saturday. She just stands there."</p>
+        <p>"Donkeys are like that," Lorraine said. She didn't know if they were. She had learned that you said things like that.</p>
+        <p>Stan was propped up on three pillows with the plaster on his chest and the little box of the syringe driver tucked under the sheet beside his hip, ticking its slow dose of morphine and midazolam into him through a fine line in his belly. His lungs were full of the cancer and his heart was tired of carrying them, and he had the colour that Lorraine knew better than any colour on earth, that waxy, faraway yellow-grey, as if the person was already standing slightly behind themselves. He opened his eyes when she came in and looked at her for a while before he decided who she was.</p>
+        <p>"Nurse," he said. "Have you come to put me down?"</p>
+        <p>"Not today, Stan."</p>
+        <p>"Pity," he said, and shut his eyes again, and smiled.</p>
+        <p>His daughter Karen had come up from Leicester the week before, when the window opened. She worked in payroll at a logistics firm out by the M1, and her manager had forwarded the Pace letter to HR, and HR had set her leave to run for the length of the window, with a note that it would be reviewed automatically if the window changed. She slept in her old bedroom with the swimming certificates still on the wall. Denise, the night sitter, came at ten and left at seven and sat in the chair by Stan's bed with her knitting and a flask, and when he woke frightened in the small hours, which he did most nights now, she held his hand and talked to him about donkeys until he went back under. Lorraine came every morning to check the driver and the pressure areas and his mouth and to change the line if it needed it. The hospice had him on its list for when the time came, if he wanted to go. He had said he didn't. He wanted to see Bramble.</p>
+        <p>It was, Lorraine thought, driving away that morning with Maureen waving from the porch among the bridles, about as good as it got.</p>
+        <p>In the third week, Stan sat up and asked for an egg.</p>
+        <p>It was a Thursday. Lorraine came in at half nine and found him upright in the bed without any pillows behind him at all, with a towel round his neck and a boiled egg in a china cup with a chick on it, and Maureen standing over him with toast cut into soldiers like he was five, crying into a tea towel.</p>
+      </div>
+
+      <figure class="scene tall nt egg-scene" aria-hidden="true">
+        <div class="sky ward"></div>
+        <div class="cup" style="left:34%;top:16%;width:28%;height:54%">
+          <div class="handle"></div>
+          <div class="egg"></div>
+          <div class="chick"></div>
+        </div>
+        <div class="soldier" style="left:22%;bottom:18%;width:16%;height:4%;transform:rotate(-18deg)"></div>
+        <div class="soldier" style="left:28%;bottom:16%;width:15%;height:4%;transform:rotate(-8deg)"></div>
+        <div class="soldier" style="left:58%;bottom:16%;width:16%;height:4%;transform:rotate(12deg)"></div>
+        <div class="label">a boiled egg in a china cup with a chick on it</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"He asked," Maureen said. "Six o'clock this morning. He said, Mo, I could murder an egg."</p>
+        <p>"It's a good egg," Stan said. His voice was thin and dry but it was his. "Tell her about the egg, Mo."</p>
+        <p>Lorraine had seen it before. Everybody in palliative care had seen it. People rallied. Sometimes it was a day, sometimes it was the last good afternoon before the end, a little window of brightness the body opened for no reason anybody understood, and families grabbed at it and afterwards said thank God we had that Thursday. Pace had seen it too. Pace had read forty thousand deaths in Lincolnshire alone and several hundred thousand from the trusts that shared their data before that, and it knew all about Thursdays. It would watch, and it would wait, and it would not be fooled by an egg.</p>
+        <p>But the egg turned into a week. Stan ate, a bit. He slept through two nights without waking. Denise said he'd told her the whole story of the footballer and the bite, twice, with different endings. On the Sunday Karen wheeled him in the chair to the back door and he sat there for twenty minutes in a coat and a blanket with Bramble's head over the half-door, and the donkey breathed on him and ate a whole carrot out of his hand, and Maureen took a photograph of it that she would keep on the fridge for the rest of her life. His breathing on the plaster settled. His oxygen came up. The midazolam, which had been there to take the edge off his fear, was dropped back to almost nothing, because he wasn't frightened.</p>
+        <p>On the ninth day of it, a Saturday, the overnight update came down at two in the morning, and when Maureen picked up her phone at six to look at it, the way she did every morning now, the grey band on the calendar had gone. In its place was a long pale strip that ran off the edge of the screen into the new year, and underneath it, in the same plain words, it said <em>likely months. Condition currently stable.</em></p>
+      </div>
+
+      <figure class="scene tall nt months-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="cal" style="left:10%;top:10%;width:80%;height:74%">
+          <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pstrip" style="left:10%;top:46%;width:90%;height:10%"></div>
+          <div class="phrase">likely months. Condition currently stable.</div>
+        </div>
+        <div class="label">a long pale strip that ran off the edge of the screen</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>She rang Lorraine at quarter past six, on her day off, and said, "Is that good?" and Lorraine, sitting up in bed in Ingoldmells with the phone against her ear, said yes, it was good, it was very good, and then lay awake until eight watching the notifications arrive.</p>
+        <p>They came in the order the system did things, which was the order of the money.</p>
+        <p>The first was the Fast Track. A letter on the app, politely worded, from the continuing healthcare team at the ICB, which meant from nobody: following an automated review of Mr Pickering's condition, he no longer met the criteria for fast track funding, which required a rapidly deteriorating condition that may be entering a terminal phase; funding would end in fourteen days; a full assessment for ongoing care could be requested through the usual route, current waiting time eleven weeks. The night sitting service, which was paid for out of the Fast Track, sent its own message twenty minutes later, stepping Denise down from seven nights to none, effective the same day the funding ended. The equipment service asked whether the hospital bed was still required or could be collected, and if it was still required, whether the family would like to discuss the rental options available for patients outside the end of life pathway. Seacroft House sent a kind note saying that Stan had been taken off the list for a bed, which he could rejoin at any time if his circumstances changed, and that they were so glad to hear he was doing well.</p>
+        <p>On Lorraine's tablet his name had slid from the top of her list to the bottom, and the little calendar beside it had changed her visits from daily to weekly.</p>
+        <p>Karen's came on the Monday, by email, from HR. Her compassionate leave had been linked to her father's end of life window, the email said, and as the window had now been revised, her leave would end on Friday. She was welcome to request unpaid leave or use her annual entitlement, of which she had four days remaining, and the company wished her and her family well at this difficult time. She read it out in the kitchen with her coat on, because she had been on her way to the chemist, and then she read it again, and then she sat down at the table and said, "I've got the mortgage, Mum," and Maureen said, "I know, love, I know you have," and Lorraine, who was standing at the sink washing the egg cup with the chick on it because nobody else had, kept washing it.</p>
+        <p>"He's all right, though," Karen said to her. "Isn't he? That's what it means. It's good, isn't it, that it's moved."</p>
+        <p>"It's good he's eating," Lorraine said.</p>
+        <p>"But it might come back. The window."</p>
+        <p>"It might."</p>
+        <p>"So what do we do in the meantime?"</p>
+        <p>Lorraine put the egg cup on the drainer. Through the kitchen window she could see Bramble standing at the fence in the grey morning, looking at the back bedroom, with a full net of hay beside her that she hadn't touched.</p>
+      </div>
+
+      <figure class="scene tall nt hay-scene" aria-hidden="true">
+        <div class="sky field"></div>
+        <div class="paddock" style="bottom:0;height:42%"></div>
+        <div class="fence" style="left:0;right:0;bottom:40%"></div>
+        <div class="post" style="left:22%;bottom:40%;width:1.6%;height:18%"></div>
+        <div class="post" style="left:70%;bottom:40%;width:1.6%;height:18%"></div>
+        <div class="haynet" style="left:16%;bottom:38%;width:14%;height:22%"></div>
+        <div class="donkey" style="left:42%;bottom:38%;width:32%;height:34%"><div class="ear l"></div><div class="ear r"></div><div class="muzzle"></div></div>
+        <div class="lodge" style="right:0;left:auto;top:8%;width:22%;height:70%;background:linear-gradient(180deg,#2a2e32,#1a1e22)"></div>
+        <div class="glowwin" style="right:6%;left:auto;top:24%;width:10%;height:18%"></div>
+        <div class="label">a full net of hay beside her that she hadn't touched</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"I'll have a word," she said.</p>
+        <p>The community nursing team worked out of the old outpatients wing of Skegness hospital, a low brick building at the back of the car park with a ramp that froze in winter, and Gill Mablethorpe, who ran the team and had trained with Lorraine at Pilgrim in 1999, had an office in what used to be the plaster room. It still smelled faintly of it. Gill listened to the whole thing with her glasses pushed up on her head and her hands round a mug that said WORLD'S OKAYEST NAN, and when Lorraine had finished she said, "You want to put in a clinical concern."</p>
+        <p>"I want to put in a clinical concern."</p>
+        <p>"You know what he's like, Lorraine. You know what Pace does."</p>
+        <p>"I know he's eighty-three with a lung full of tumour and a heart that's going, and I know he's had a good week, and I know nobody gets better from what he's got."</p>
+        <p>"Nobody's saying he's getting better. It's saying he's not dying this month." Gill put the mug down and turned her screen round. "Before you file it. You should see this. It's not me, it's what the panel will see."</p>
+        <p>It was Lorraine's own dashboard. She had known it existed in the way you know your blood pressure exists. Down one side was every override she had filed since Pace came in, every clinical concern and every request to move someone up the list, and down the other side was what had happened to the person afterwards. Green where they had died inside the window she had asked for. Amber where it had been close. Red where they had lived on for longer than her concern had said they would, sometimes much longer, sometimes into the spring. There was a lot of red. At the bottom, in a box, it said <em>Override concordance: 31%. Locality median: 74%.</em> Next to that it said <em>97th percentile.</em></p>
+        <p>"I'm not telling you not to," Gill said. "I'll sign it. But the ICB's concordance figure goes in the quality report, and the quality report goes to the board, and the board decides whether we keep the two posts we've got vacant or lose them. And every time one of these goes to panel, the panel runs it back through Pace and Pace looks at the same numbers it looked at the first time. It's not a person, Lorraine. It doesn't get embarrassed and change its mind."</p>
+      </div>
+
+      <figure class="scene tall nt dash-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="dashgrid" style="left:8%;top:10%;width:84%;height:52%;grid-template-columns:repeat(12,1fr)"><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="gn"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="gn"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="gn"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="gn"></i><i class="rd"></i><i class="rd"></i><i class="am"></i><i class="rd"></i><i class="am"></i><i class="rd"></i></div>
+        <div class="conc" style="left:14%;bottom:10%;width:72%;height:24%">
+          <div class="msg">Override concordance: <span class="pct">31%</span><br>Locality median: 74%.<br>97th percentile.</div>
+        </div>
+        <div class="label">Override concordance: 31%</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Then what's the panel for?"</p>
+        <p>Gill thought about it.</p>
+        <p>"So it's on the record that somebody asked," she said.</p>
+        <p>Lorraine filed it that afternoon, in the car, in the Co-op car park. The panel sat on the second Tuesday of every month. It was the twenty-second of October, and the funding ended on the fifth of November, and the panel would sit on the thirteenth.</p>
+        <p>Karen drove back to Leicester on the Friday night with the boot full of washing and her face set like a plate, and Denise did her last shift on the Tuesday after, and on the Wednesday Lorraine went round at the end of her day, not because her list said so but because it was on her way home, more or less, if you didn't mind going the long way.</p>
+        <p>She found Maureen asleep in the chair by the bed with her mouth open and her glasses on, and Stan awake in the half-dark, breathing in short sips, with his hands opening and closing on the sheet.</p>
+        <p>"I can't get comfy," he said. "That's all it is. Don't wake her."</p>
+        <p>She didn't wake her. She checked the driver and turned him and put a pillow under his left side where the pressure was and gave him one of the breakthrough doses from the just-in-case box in the kitchen cupboard, the little sealed box of morphine and midazolam and the rest that every dying person in Lincolnshire had in a kitchen cupboard, and which the system, to its credit, had not thought to take back. She sat with him for forty minutes until his breathing slowed, and he told her about the year the sea came up over the Grand Parade in the storm and they'd had to walk all fourteen donkeys up Lumley Road in the dark to the Methodist church hall, and how Hector had eaten a hymn book, and then he slept, and she went home.</p>
+        <p>She logged it, the way she logged everything. Time in, time out, what she'd found, what she'd given, why. She had been taught at Pilgrim that if it wasn't written down it hadn't happened, and she had never in thirty-five years of nursing let a dose go unrecorded, and she wasn't going to start for a computer.</p>
+        <p>The next night she went again. And the night after that. Maureen started leaving the porch door on the latch. By the second week it was most nights, at some point between eleven and two, because those were the hours when Stan's lungs filled up and his fear came back and the house was darkest and Maureen, who could no longer turn him on her own, was most alone. Lorraine's husband Phil stopped asking where she'd been. She did her ten-hour days on her list and then she did Stan, and on the nights when she didn't go, Maureen rang her, and she went anyway. Each time she logged it. Unscheduled contact. Nocturnal breathlessness and agitation. Breakthrough dose given. Settled within the hour. No escalation required.</p>
+        <p>On the thirteenth of November, at the panel, Pace looked at it all again.</p>
+        <p>The panel's decision came back the same afternoon, as a page on her tablet, with a reasoning summary underneath it in the plain style Pace used for everything, which Lorraine had always rather liked until that day.</p>
+        <p><em>Clinical concern reviewed. Window maintained: likely months. Mr Pickering's symptom burden over the review period has been effectively managed in the community. Nocturnal breathlessness and agitation recorded on 14 of the last 19 nights, resolved by unscheduled nursing contact within a median of 41 minutes in every instance. No calls to 111 or 999. No unplanned admissions. Oral intake maintained. Physiological markers stable. Current pattern is consistent with a plateau phase in which a substantial proportion of comparable patients survive beyond 12 weeks. Recommend continued weekly review.</em></p>
+      </div>
+
+      <figure class="scene tall nt panel-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="phone" style="left:20%;top:6%;width:60%;height:86%">
+          <div class="bezel"></div>
+          <div class="msg">Clinical concern reviewed. Window maintained: likely months. Mr Pickering's symptom burden over the review period has been effectively managed in the community. Nocturnal breathlessness and agitation recorded on 14 of the last 19 nights, resolved by unscheduled nursing contact within a median of 41 minutes in every instance.</div>
+        </div>
+        <div class="label">Window maintained: likely months.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>She read it in the car outside a house in Chapel St Leonards where a man with motor neurone disease was waiting for her to change his feed, and then she read it again, slowly, the way you read a letter from a solicitor, and then she put the tablet face down on the passenger seat and went in and changed the feed.</p>
+        <p>That night she rang Dr Hannah Stirk, the palliative care consultant, who covered the whole of the east of the county from an office in Lincoln and mostly saw people by video, and who answered on the second ring because she was still at her desk at half past eight. Lorraine had worked with her for six years. She trusted her the way you trust a good mechanic.</p>
+        <p>"It's reading my visits," Lorraine said. "Isn't it? That's what it's saying. It's reading me going round there and it's counting it as him being fine."</p>
+        <p>On the screen Hannah took her glasses off and rubbed her eyes and put them back on.</p>
+        <p>"It's not counting it as him being fine," she said. "It's counting it as him being managed. Which he is. You're managing him. You're very good at it."</p>
+        <p>"He's dying."</p>
+        <p>"He is. Slowly, by the look of his numbers. More slowly than it first thought. And while somebody's turning up every night with a breakthrough dose and turning him and sitting with him, the people in its data who look like him, with that pattern, mostly live into the spring. That's not wrong, Lorraine. That's what the data says. If nobody turned up, it would see something else."</p>
+        <p>"So if I stop going."</p>
+        <p>Hannah didn't say anything for a while. Behind her on the office wall there was a framed print of a Lincolnshire sky, enormous and pale, with a strip of flat field underneath it and a church spire the size of a pin.</p>
+        <p>"I can't tell you to do that," she said.</p>
+        <p>"I know you can't."</p>
+        <p>"I can tell you that he'd still have the just-in-case box. And that 111 would come. And that if there was an escalation it would be in the record, and the record is what it reads." She looked at Lorraine through the screen for a long moment. "And I can tell you I'm not telling you to do anything, and I'd like you to remember that I said so."</p>
+        <p>Lorraine said she would remember. Then she drove to Bramble Lodge, because it was ten to eleven, and parked across the lane from the bungalow with the engine off and the lights off, and sat there.</p>
+        <p>The light in the back bedroom was on. It was a low, yellowish light from the lamp on the chest of drawers that Maureen kept on all night now so that Stan could see where he was when he woke. Through the thin curtains Lorraine could see the shape of the hospital bed and the shape of the chair beside it, and in the paddock, a pale blur against the dark, the donkey at the fence. At twenty past eleven her phone went on the dashboard and it was Maureen. She watched it ring out. At twenty-five past it went again and she answered it, and Maureen said, "He's a bit restless, duck, I'm sorry, I know it's late," and Lorraine said she'd be there in ten minutes, and sat in the car for nine of them before she got out and crossed the lane.</p>
+      </div>
+
+      <figure class="scene tall nt lane-scene" aria-hidden="true">
+        <div class="sky night"></div>
+        <div class="lane" style="height:26%"></div>
+        <div class="hedge" style="left:0;right:0;bottom:24%;height:10%"></div>
+        <div class="lodge" style="left:48%;bottom:28%;width:40%;height:42%"></div>
+        <div class="roof" style="left:46%;bottom:68%;width:44%;height:10%"></div>
+        <div class="glowwin" style="left:62%;bottom:46%;width:12%;height:16%"><div class="curtain"></div></div>
+        <div class="donkey" style="left:78%;bottom:26%;width:18%;height:20%"><div class="ear l"></div><div class="ear r"></div><div class="muzzle"></div></div>
+        <div class="carbody" style="left:4%;bottom:10%;width:36%;height:28%"></div>
+        <div class="wheel" style="left:10%;bottom:8%;width:5%;height:8%"></div>
+        <div class="wheel" style="left:28%;bottom:8%;width:5%;height:8%"></div>
+        <div class="label">parked across the lane from the bungalow</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>She went in, and turned him, and gave him the dose, and logged it.</p>
+        <p>The next morning she told Maureen in the kitchen, with the kettle on so there would be a noise.</p>
+        <p>"If it gets bad tonight, I want you to ring 111. Not me. 111."</p>
+        <p>Maureen looked at her. She had very pale blue eyes, the kind that look as if they've been washed too many times, and they went still.</p>
+        <p>"Have we done something?"</p>
+        <p>"No, duck. No. You've not done anything."</p>
+        <p>"Is it the money? Because Karen said she'd—"</p>
+        <p>"It's not the money." Lorraine got two mugs down from the cupboard, the way she had done a hundred times now in this kitchen, and put a teabag in each. "It's how they work it out. Whether he gets the help back. The nights and the funding and all of it. It looks at what's happening and it looks at what's written down. And if I come round every night and sort him out, then what's written down is that he's sorted out."</p>
+        <p>"But he is sorted out. When you come."</p>
+        <p>"I know."</p>
+        <p>Maureen stood there in her robin cardigan and thought about it, and Lorraine watched her work it out, the whole thing, all the way to the end, and she would remember that afterwards more than anything else: that she hadn't had to explain it. That an eighty-year-old woman who had spent fifty years on a beach with a string of donkeys and a tin of change understood exactly what was being asked of her and why, in the time it took the kettle to boil.</p>
+        <p>"He won't want an ambulance," Maureen said.</p>
+        <p>"They won't take him in. It's on his plan. They'll come and they'll see him and they'll write it down."</p>
+        <p>"And then it comes back. The window."</p>
+        <p>"I think so."</p>
+        <p>"You think so."</p>
+        <p>"I think so, Mo."</p>
+        <p>Maureen poured the water. Her hand didn't shake. She put the milk in Lorraine's first, the way Lorraine liked it, and then her own, and then she put the bottle back in the fridge under the photograph of Stan and Bramble at the back door with the carrot, and she said, without turning round, "What time do you go to bed, Lorraine?"</p>
+        <p>"Half ten. Eleven."</p>
+        <p>"Go at half ten tonight," Maureen said.</p>
+        <p>She went at half ten. She lay on her back in the dark in the bungalow in Ingoldmells with Phil asleep beside her and the sea going somewhere behind the caravans, and her phone on the bedside table face down, and the do-not-disturb on, which she had never once used since she qualified, and she did not sleep. At some point after one she heard a siren out on the main road, going south, and she lay there and listened to it get smaller, and she told herself it was a crash, it was a drunk, it was a lad who'd come off his bike outside the Fantasy Island arcades, it was anybody, and she knew it wasn't. She turned the phone over at six.</p>
+      </div>
+
+      <figure class="scene tall nt dnd-scene" aria-hidden="true">
+        <div class="sky night"></div>
+        <div class="bed" style="left:8%;bottom:12%;width:84%;height:28%">
+          <div class="pillow" style="left:8%;top:10%;width:22%;height:48%"></div>
+        </div>
+        <div class="facedown" style="left:64%;bottom:38%;width:12%;height:16%;transform:rotate(-22deg)"></div>
+        <div class="label">the do-not-disturb on</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Maureen had rung 111 at fourteen minutes past two. Lorraine got that from the record, later. Stan had woken at half one breathing in gulps and tried to get out of the bed on his own to go to the toilet, because he had been a man who would not wee in a bottle in front of his wife for fifty-six years and was not going to start now, and he had got one leg over the rail and then the other and slid down between the bed and the chest of drawers and knocked the lamp off and the bulb had gone, and Maureen had woken in the dark to the sound of him on the floor. She couldn't lift him. She had tried. She'd hurt her wrist trying. So she had sat down on the carpet beside him, in her nightie, and pulled the blanket off the bed over both of them, and held his head in her lap, and rung 111 with the other hand. The call handler had kept her on the line for twenty minutes and then told her an ambulance was on its way and it might be some time. It came at ten to six. By then they had been on the floor for four hours, in the dark, in November, and Stan had wet himself, which he would have hated, and had stopped being frightened at about half three and gone very quiet, which Maureen thought was worse.</p>
+      </div>
+
+      <figure class="scene tall nt floor-scene" aria-hidden="true">
+        <div class="sky night"></div>
+        <div class="floor" style="height:36%"></div>
+        <div class="bed" style="left:6%;top:8%;width:46%;height:22%"></div>
+        <div class="lampfall" style="left:66%;top:22%;width:8%;height:22%"><div class="shade"></div><div class="bulb"></div></div>
+        <div class="blanket" style="left:14%;bottom:14%;width:50%;height:28%"></div>
+        <div class="headoval" style="left:22%;bottom:36%;width:7%;height:10%"></div>
+        <div class="headoval" style="left:36%;bottom:34%;width:6.5%;height:9%"></div>
+        <div class="label">they had been on the floor for four hours</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The paramedics had got him back into the bed and checked him over and read his plan and not taken him in. They had written it all down. Fall. Nocturnal distress. Prolonged lie. Carer unable to manage. Escalation to 111. Ambulance attendance.</p>
+        <p>At ten past eight, the morning update came down.</p>
+        <p>Lorraine was in the Co-op car park on Roman Bank when she saw it, with the engine off and the sausage roll on the dashboard. Stan's name went from the bottom of her list to the top. The grey band came back, short and close, <em>likely days</em>. And then, as she sat there, one after another, as if the whole thing had only been waiting for permission, the rest arrived. The Fast Track funding, reinstated with immediate effect, apologies for any inconvenience. A night sitter for tonight, Denise if available, confirmed. The hospital bed, retained, no charge. Seacroft House, with a bed free from Thursday, if Mr Pickering and his family would like it. On Karen's phone in Leicester, though Lorraine didn't see it, an email from HR reinstating her compassionate leave from today for the duration of the window, and wishing her and her family well at this difficult time.</p>
+      </div>
+
+      <figure class="scene tall nt back-scene" aria-hidden="true">
+        <div class="sky carpark"></div>
+        <div class="dash" style="left:0;right:0;bottom:0;height:24%"></div>
+        <div class="roll" style="left:10%;bottom:20%;width:14%;height:6%"></div>
+        <div class="tablet" style="left:32%;top:8%;width:52%;height:66%">
+          <div class="screen">
+            <div class="row" style="top:18%;height:22%"><div class="gband" style="left:8%;width:36%;height:50%;top:24%"></div></div>
+            <div class="phrase" style="left:8%;right:8%;top:58%;bottom:auto;position:absolute;font-family:Karla,system-ui,sans-serif;font-style:italic;font-size:2.4cqw;color:#c8d0d4;text-shadow:none;letter-spacing:.02em;text-transform:none">likely days</div>
+          </div>
+        </div>
+        <div class="label">The grey band came back, short and close</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>When Lorraine got to the bungalow at nine, Karen's car was already somewhere on the A158, and Maureen was in the porch among the bridles with her wrist strapped up in a tea towel, holding her phone out at arm's length so Lorraine could see the screen.</p>
+        <p>"It all came back," she said. "Look. All of it. Like it never went."</p>
+        <p>He didn't go to Seacroft House. He had said all along that he didn't want to, and with Denise back in the chair at night and the bed staying where it was, nobody had to make him. He was quieter after the floor. Something had gone out of him down there in the dark that the morning didn't bring back, and he never asked for another egg, and when Lorraine came in the mornings he looked at her for a long time before he decided who she was, and sometimes didn't decide. The midazolam went back up. Karen slept in the room with the swimming certificates and sat with him in the afternoons and read him the racing results out of the paper, which he had never cared about, but he liked her voice. Bramble stood at the fence.</p>
+        <p>He died on the Tuesday, six days after the fall, at about twenty to five in the afternoon, with the light going over the paddock and Maureen holding one hand and Karen holding the other and the donkey's head over the half-door of the back porch, where Karen had led her up from the fence after dinner because Maureen asked her to. Lorraine wasn't there. She was in Chapel St Leonards changing a feed. Maureen rang her at five and said, "He's gone, duck," in a voice that sounded almost relieved, and then, "She brayed. Bramble. Right when he went. She's not made a sound in years," and Lorraine said that donkeys were like that, and this time she thought it might be true.</p>
+        <p>She went round that evening and did what you do. She stopped the driver and took out the line and washed him with Karen and put him in a clean pyjama top, the blue one Maureen picked, and rang the GP to verify, and sat in the kitchen while the undertaker's men came in quietly with their trolley and went out again. Before she left she logged it. Time of death 16:41. Place of death: usual place of residence, as preferred. Family present. Symptoms controlled.</p>
+        <p>On her tablet the next morning Stan's name was gone from her list, and in the place where it had been, Pace had added a small green tick, which meant that he had died inside his window.</p>
+      </div>
+
+      <figure class="scene tall nt tick-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="tablet" style="left:22%;top:10%;width:56%;height:72%">
+          <div class="screen">
+            <div class="row" style="top:16%;opacity:.35"></div>
+            <div class="row" style="top:34%;opacity:.2"></div>
+          </div>
+        </div>
+        <div class="greentick" style="left:42%;top:36%"></div>
+        <div class="label">a small green tick</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The funeral was at the crematorium on a grey Friday at the start of December, and there were more people than anybody expected, because half of Skegness over the age of fifty had sat on one of Stan's donkeys at some point and the other half had put a child on one. A man in his sixties stood up at the back and said he'd been the Leicester City reserve that Hector bit, and that he'd shown his grandchildren the scar, and everybody laughed, and Maureen laughed hardest. Karen had taken the bridles down from the porch and hung them along the front of the coffin, all fourteen, with the little brass plates catching the light, and when the curtains closed she went up and took them off again one by one and handed them to people in the front row to hold.</p>
+      </div>
+
+      <figure class="scene tall nt coffin-scene" aria-hidden="true">
+        <div class="sky crem"></div>
+        <div class="coffin" style="left:10%;top:22%;width:80%;height:52%"></div>
+        <div class="bridle" style="left:16.0%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:20.9%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:25.8%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:30.700000000000003%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:35.6%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:40.5%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:45.400000000000006%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:50.300000000000004%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:55.2%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:60.1%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:65.0%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:69.9%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:74.80000000000001%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="bridle" style="left:79.7%;bottom:42%;width:5.2%;height:12%"><div class="plate"></div></div>
+        <div class="label">hung them along the front of the coffin</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>At the wake, in the function room upstairs at the Lifeboat, Maureen found Lorraine by the urn and took her by the arm with her good hand. Her other wrist was still strapped. She had been to the minor injuries unit in the end, at Karen's insistence, and it was a sprain, and it would take a while.</p>
+        <p>"I wanted to say thank you," Maureen said. "For all them nights."</p>
+        <p>"You don't have to."</p>
+        <p>"I do. Karen doesn't know about them. I've not told her. She thinks the window came back because he was poorly." Maureen looked across the room to where her daughter was standing with a plate of sandwiches she wasn't eating, talking to the man Hector had bitten. "He was poorly. That's true enough."</p>
+        <p>Lorraine didn't know what to say, so she said nothing, and Maureen squeezed her arm.</p>
+        <p>"He'd have said fair enough," Maureen said. "Stan. If you'd asked him. He'd have said, you do what gets the vet out." She let go. "He wouldn't have liked the floor, though."</p>
+        <p>"No."</p>
+        <p>"No," Maureen agreed, and went to see about the ham.</p>
+        <p>The quarterly figures came out in the second week of January. Gill brought the printout into the plaster room and put it down in front of Lorraine without saying anything and went to make a tea.</p>
+        <p>The Skegness locality had the best calibration in the county. Ninety-three per cent of deaths inside the window, against eighty-nine for Lincolnshire as a whole. Hospice occupancy ninety-seven per cent with no waits. Unplanned end-of-life admissions down again. Override concordance for the team was up from seventy-four to seventy-nine per cent, which Gill had circled in biro, and which, the covering note from the ICB said, had been a significant factor in the board's decision to fund both of the vacant posts. Lorraine's own override concordance for the quarter was a hundred per cent. She had filed one clinical concern since November, for a woman in Wainfleet whose son had rung her in a state, and the woman had died four days later, inside the window she'd asked for.</p>
+        <p>At the back of the printout there was a page of case notes the ICB used for training, anonymised, chosen to show the system working well. The third one down was a man in his eighties with lung cancer and heart failure in the Skegness locality, who had entered a plateau phase in October with stable markers and effectively managed symptoms, and whose window had been appropriately revised; who had been reviewed on clinical concern and maintained; and who, following a nocturnal fall and escalation to 111 in November, had been promptly re-entered into the end of life pathway with full restoration of support, and had died at home six days later, in his preferred place, with his family present and his symptoms controlled. <em>A good illustration</em>, the note said, <em>of the model responding to real-world deterioration without over-reliance on clinician concern.</em></p>
+      </div>
+
+      <figure class="scene tall nt note-scene" aria-hidden="true">
+        <div class="sky office"></div>
+        <div class="sheet" style="left:12%;top:10%;width:76%;height:74%">
+          <div class="msg">A good illustration of the model responding to real-world deterioration without over-reliance on clinician concern.</div>
+        </div>
+        <div class="label">A good illustration</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Lorraine read it twice, and then put the printout in the recycling under Gill's desk, and went out to do her list.</p>
+        <p>Her list that month had a woman called Iris Thwaite on it, eighty-seven, of Seathorne, who had a cancer in her bowel and a cat called Duchess and a son in Canada who had flown home in December when the window opened and gone back again a fortnight ago when it moved. Iris was rallying. She had been rallying for three weeks. She had asked for a kipper on the Sunday, and eaten half of it, and Pace had moved her window out into the spring, and on Lorraine's tablet her visits had gone to weekly.</p>
+        <p>On the Thursday night Lorraine finished late in Chapel St Leonards and drove home the long way, down the coast road past the dark caravan parks with their shutters down for winter, past the Butlin's sign and the mini golf and the shut-up rock shops, and the road took her along the end of Iris's street in Seathorne, where the bungalows faced the dunes. Iris's front room light was on. It was a low yellow light, a lamp on a side table, the kind you leave on so you can see where you are when you wake, and through the nets Lorraine could see the edge of a chair and something moving in it that might have been Iris and might have been the cat.</p>
+        <p>Her phone was on the passenger seat. It was ten to eleven. She slowed at the junction, the way she always did there, because the sand blew across the road from the dunes and you couldn't see what was coming, and the light sat there in the corner of her eye, low and yellow and patient.</p>
+        <p>Then she indicated, and pulled out, and kept her eyes on the road, and watched the light in the mirror until the coast road bent and took it away.</p>
+      </div>
+
+      <figure class="scene tall nt mirror-scene" aria-hidden="true">
+        <div class="sky coast"></div>
+        <div class="sea" style="left:0;right:0;bottom:28%;height:22%"></div>
+        <div class="dunes" style="left:0;right:0;bottom:20%;height:16%"></div>
+        <div class="road" style="height:22%"></div>
+        <div class="lodge" style="left:58%;bottom:34%;width:22%;height:22%"></div>
+        <div class="roof" style="left:56%;bottom:54%;width:26%;height:8%"></div>
+        <div class="glowwin" style="left:66%;bottom:42%;width:7%;height:8%"></div>
+        <div class="mirror" style="left:8%;top:16%;width:34%;height:46%">
+          <div class="glowwin" style="left:36%;top:38%;width:18%;height:16%"></div>
+        </div>
+        <div class="label">watched the light in the mirror</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+    </article>
+  </body>
+</html>
