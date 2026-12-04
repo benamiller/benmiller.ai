@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The granite kept the heat — Ben Miller</title>
+    <meta name="description" content="In 2036 a Camborne drilling boss takes Britain&#x27;s deepest well nine kilometres into the granite under her father&#x27;s old mine, and when it hits a fault full of hot water, the drilling model and her dad&#x27;s pencil notebook read it the same way.">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+
+
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500&family=Caveat:wght@500;600&display=swap");
+
+      :root {
+        --night: #1a1412;
+        --ink: #f2e6d6;
+        --mute: #a89080;
+        --cream: #f6e8d8;
+        --gold: #e09448;
+        --yolk: #f0b868;
+        --leaf: #4a6a4c;
+        --cool: #3a5a78;
+        --ember: #c44028;
+        --alert: #a03028;
+        --bark: #4a4038;
+        --lamp: #ffe4c0;
+        --steel: #8a8680;
+      }
+
+      html { background: var(--night); }
+
+      body.story-page {
+        margin: 0;
+        background: var(--night);
+        color: var(--ink);
+        font-family: Karla, system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .paint, .fog, .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .paint {
+        background:
+          radial-gradient(ellipse 54% 34% at 50% 100%, rgba(196, 64, 40, 0.16), transparent 62%),
+          radial-gradient(ellipse 44% 26% at 14% 12%, rgba(200, 150, 130, 0.10), transparent 58%),
+          radial-gradient(ellipse 40% 24% at 86% 18%, rgba(224, 148, 72, 0.12), transparent 58%),
+          radial-gradient(ellipse 36% 22% at 80% 78%, rgba(58, 90, 120, 0.10), transparent 60%),
+          linear-gradient(180deg, #241814 0%, #1c1412 40%, #161210 72%, #120e0c 100%);
+        animation: paint-breathe 44s ease-in-out infinite alternate;
+      }
+
+      .fog {
+        background:
+          radial-gradient(ellipse 90% 24% at 50% 100%, rgba(180, 210, 220, 0.06), transparent 70%),
+          linear-gradient(90deg, transparent, rgba(200, 220, 230, 0.03), transparent);
+        animation: fog-drift 60s linear infinite alternate;
+      }
+
+      .grain {
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+      }
+
+      .story {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.4rem 8rem;
+      }
+
+      .story-top { margin-bottom: 0; }
+
+      .story a.wordmark {
+        color: #e8dcc8;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .hero { margin: 2.6rem 0 3.4rem; }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        font-weight: 600;
+        font-style: italic;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--cream);
+        text-shadow: 0 0 40px rgba(224, 120, 64, 0.28), 0 0 2px rgba(255, 200, 160, 0.28);
+        margin: 1.8rem 0 0.6rem;
+      }
+
+      .hero time {
+        display: block;
+        color: var(--mute);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .prose {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.28rem;
+        font-weight: 500;
+        line-height: 1.72;
+        color: #f0e6d4;
+      }
+
+      .prose p { margin: 0; }
+      .prose p + p { margin-top: 1.35rem; }
+      .prose em { font-style: italic; color: #d49868; }
+      .prose strong { font-weight: 700; color: #f0e4c8; }
+
+      hr.break {
+        border: 0;
+        width: 4.6rem;
+        height: 0.7rem;
+        margin: 3rem auto;
+        background:
+          radial-gradient(circle, rgba(224, 160, 64, 0.95) 0 1.5px, rgba(192, 96, 48, 0.32) 2.5px, transparent 4px) center / 1.55rem 100% repeat-x;
+        filter: drop-shadow(0 0 6px rgba(192, 96, 48, 0.35));
+        opacity: 0.85;
+      }
+      hr.break.lead { margin-bottom: 0; }
+
+      .scene {
+        position: relative;
+        margin: 3rem -0.4rem 3.4rem;
+        min-height: 16rem;
+        border-radius: 0.4rem;
+        overflow: hidden;
+        isolation: isolate;
+        background: #161210;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(200, 130, 90, 0.16);
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .scene.tall { min-height: 20rem; height: 20rem; }
+
+      .scene::after, .granite-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 84% 74% at 50% 46%, transparent 56%, rgba(12, 8, 4, 0.58) 100%),
+          repeating-linear-gradient(112deg, rgba(255, 240, 220, 0.018) 0 2px, transparent 2px 7px),
+          repeating-linear-gradient(24deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 5px);
+      }
+
+      .scene > *, .granite-hero > * { position: absolute; }
+
+      .brush { border-radius: 50%; filter: blur(16px); }
+      .stroke { border-radius: 50%; filter: blur(5px); z-index: 25; mix-blend-mode: soft-light; }
+      .stroke.t1 { left: -6%; top: 8%; width: 56%; height: 9%; background: rgba(170, 195, 230, 0.14); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; top: 44%; width: 48%; height: 7%; background: rgba(255, 180, 110, 0.12); transform: rotate(8deg); }
+      .stroke.t3 { left: 16%; bottom: 7%; width: 54%; height: 6%; background: rgba(120, 150, 190, 0.14); transform: rotate(-3deg); }
+
+      .label {
+        left: 0; right: 0; bottom: 4.5%;
+        z-index: 28;
+        text-align: center;
+        font-family: Karla, system-ui, sans-serif;
+        font-size: 0.5rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(244, 234, 214, 0.88);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+
+
+
+      .hero .dek { font-size: 1.15em; line-height: 1.5; opacity: .82; margin: .4em 0 .8em; }
+
+      .granite-hero { position: relative; height: 26rem; margin: 0 -.4rem; border-radius: .5rem; overflow: hidden; isolation: isolate; container-type: size;
+        background: #161210; box-shadow: 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(200,130,90,.16); }
+      .scene.gr { background: #161210; container-type: size; }
+
+      .sky { inset: 0; z-index: 0; }
+      .sky.moor { background:
+        radial-gradient(ellipse 50% 30% at 70% 100%, rgba(224,120,64,.18), transparent 55%),
+        linear-gradient(180deg, #3a4a5a 0%, #6a5a50 48%, #c48a60 100%); }
+      .sky.dog { background: linear-gradient(180deg, #1c1a18 0%, #141210 100%); }
+      .sky.kitchen { background:
+        radial-gradient(ellipse 50% 30% at 50% 0%, rgba(255,220,160,.08), transparent 60%),
+        linear-gradient(180deg, #2a2420 0%, #1a1614 100%); }
+      .sky.night { background:
+        radial-gradient(ellipse 40% 24% at 80% 10%, rgba(255,200,140,.08), transparent 50%),
+        linear-gradient(180deg, #141820 0%, #1c1820 60%, #241c18 100%); }
+      .sky.plant { background:
+        linear-gradient(180deg, #1a222c 0%, #2a2830 50%, #3a342c 100%); }
+      .sky.paper { background: linear-gradient(180deg, #2a2622 0%, #1c1816 100%); }
+
+      .ground { left: 0; right: 0; bottom: 0; z-index: 2;
+        background: linear-gradient(180deg, #5a4a40 0%, #3a322c 100%); }
+      .granite { z-index: 1;
+        background:
+          radial-gradient(circle at 20% 30%, rgba(200,170,160,.2) 0 8%, transparent 9%),
+          radial-gradient(circle at 70% 60%, rgba(160,140,130,.18) 0 6%, transparent 7%),
+          linear-gradient(180deg, #5a4a44, #3a322e);
+        box-shadow: inset 0 8px 20px rgba(0,0,0,.25); }
+      .heatglow { position: absolute; z-index: 2; border-radius: 40%; filter: blur(8px);
+        background: radial-gradient(ellipse at 50% 80%, rgba(224,80,40,.7), rgba(224,140,60,.2) 55%, transparent 70%); }
+      .fault { z-index: 3;
+        background: linear-gradient(90deg, transparent, rgba(224,100,40,.85), #e8c070 48%, rgba(224,100,40,.85), transparent);
+        box-shadow: 0 0 16px rgba(224,80,40,.4); }
+      .hill { z-index: 3;
+        background: linear-gradient(180deg, #4a5a48, #2a3228);
+        clip-path: polygon(0 100%, 0 40%, 30% 20%, 60% 35%, 100% 15%, 100% 100%); }
+
+      .engine { z-index: 5;
+        background: #4a443c;
+        box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+      .engine .bob { position: absolute; left: 22%; top: 10%; width: 56%; height: 42%;
+        background: #2a3238;
+        clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); } /* empty bob wall */
+      .engine .stack { position: absolute; right: -28%; bottom: 0; width: 28%; height: 210%;
+        background: linear-gradient(90deg, #3a342e, #524840 50%, #2e2a26);
+        clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+        box-shadow: 2px 0 8px rgba(0,0,0,.3); }
+      .mast { z-index: 6;
+        background: linear-gradient(90deg, #8a2018, #c44028 40%, #7a1c14);
+        box-shadow: 2px 0 8px rgba(0,0,0,.35), 0 0 16px rgba(196,64,40,.15);
+        clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%); }
+      .plant { z-index: 4;
+        background: linear-gradient(180deg, #6a6a68, #4a4a48);
+        box-shadow: 0 8px 16px rgba(0,0,0,.35); }
+      .fan { z-index: 5; border-radius: 50%;
+        background: conic-gradient(from 20deg, #4a4a48, #8a8a86, #4a4a48, #8a8a86, #4a4a48);
+        box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+
+      .pickup { z-index: 5;
+        background: #3a3e42;
+        clip-path: polygon(6% 58%, 16% 40%, 38% 32%, 55% 34%, 62% 50%, 96% 52%, 96% 78%, 8% 80%);
+        box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+      .wheel { z-index: 6; border-radius: 50%; background: #1a1c1e;
+        box-shadow: inset 0 0 0 .45cqw #3a3c3e; }
+
+      .notebook { position: absolute; z-index: 6;
+        background: #1a1a1c;
+        border-radius: .3cqw .5cqw .5cqw .3cqw;
+        box-shadow: 8px 12px 24px rgba(0,0,0,.45); }
+      .notebook .spine { position: absolute; left: 0; top: 0; bottom: 0; width: 10%;
+        background: linear-gradient(90deg, #7a1018, #c02830);
+        border-radius: .3cqw 0 0 .3cqw; }
+      .notebook .page { position: absolute; left: 14%; top: 6%; right: 5%; bottom: 8%;
+        background:
+          repeating-linear-gradient(180deg, transparent 0 3.1cqw, rgba(40,40,40,.07) 3.1cqw 3.2cqw),
+          linear-gradient(180deg, #efe6d0, #e4d8bc);
+        overflow: hidden; }
+      .notebook .line { position: absolute; left: 6%; right: 6%;
+        font-family: Caveat, "Cormorant Garamond", cursive; font-weight: 600;
+        color: #2a2820; text-shadow: none; font-size: 2.3cqw; letter-spacing: .01em;
+        line-height: 1.2; }
+      .notebook .line.caps { font-family: Karla, system-ui, sans-serif; font-weight: 500;
+        font-variant-numeric: lining-nums; font-size: 2.1cqw; color: #1a1814; }
+      .lode-line { position: absolute; background: #2a2018; height: .7cqw;
+        transform-origin: left center; }
+      .cross { position: absolute; background: #3a4a6a; height: .55cqw; }
+
+      .lorry { z-index: 5;
+        background: #d8d0c4;
+        box-shadow: 0 10px 24px rgba(0,0,0,.4);
+        overflow: hidden; }
+      .well { position: absolute; width: .9cqw;
+        background: linear-gradient(180deg, #4a6a88, #c44828);
+        border-radius: .3cqw; }
+      .pipe { position: absolute; height: .55cqw;
+        background: #a89a88;
+        box-shadow: 0 0 10px rgba(224,140,80,.35); }
+
+      .map { z-index: 5;
+        background: #e8e0d0;
+        box-shadow: 0 12px 28px rgba(0,0,0,.4);
+        overflow: hidden; }
+      .blueline { position: absolute; height: .55cqw; background: #3a5a88;
+        border-radius: .2cqw; }
+      .stub { position: absolute; width: .55cqw; background: #3a5a88;
+        border-radius: .2cqw; }
+      .magnet { position: absolute; z-index: 7;
+        background: #c44028; border-radius: 20%;
+        box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+
+      .plan { z-index: 5;
+        background: #e8dcc0;
+        box-shadow: 0 10px 24px rgba(0,0,0,.4);
+        overflow: hidden; }
+      .plan .redlode { position: absolute; height: .7cqw; background: #a03028;
+        transform-origin: left center; }
+      .plan .bluecourse { position: absolute; height: .55cqw; background: #2a4a78;
+        transform-origin: left center; }
+
+      .screen { position: absolute; z-index: 6;
+        background: #101418;
+        border-radius: .5cqw;
+        box-shadow: inset 0 0 0 .4cqw #2a3034, 0 10px 24px rgba(0,0,0,.45);
+        overflow: hidden; }
+      .screen .msg { position: absolute; left: 7%; right: 7%; top: 10%;
+        font-family: Karla, system-ui, sans-serif; font-weight: 400;
+        font-variant-numeric: lining-nums; font-size: 2.2cqw; line-height: 1.4;
+        color: #d8e0d4; text-shadow: none; letter-spacing: 0; text-transform: none; }
+      .redline { position: absolute; width: .7cqw;
+        background: #c44028;
+        box-shadow: 0 0 8px rgba(196,64,40,.5);
+        border-radius: .3cqw; }
+      .greenline { position: absolute; width: .7cqw;
+        background: #3a8a58;
+        box-shadow: 0 0 8px rgba(58,138,88,.45);
+        border-radius: .3cqw; }
+      .faultface { position: absolute;
+        background: linear-gradient(90deg, #2a4a78, #3a6a98 50%, #2a4a78);
+        opacity: .85; }
+
+      .locker { z-index: 5;
+        background: linear-gradient(90deg, #4a4e52, #3a3e42);
+        box-shadow: 0 8px 18px rgba(0,0,0,.4);
+        overflow: hidden; }
+      .tally { position: absolute; left: 18%; right: 18%; top: 10%; bottom: 14%;
+        background: repeating-linear-gradient(180deg, #c44028 0 .35cqw, transparent .35cqw 1.55cqw); }
+      .minifig { position: absolute; }
+      .minifig .hd { position: absolute; left: 28%; top: 14%; width: 44%; height: 30%;
+        background: #c4a07a; border-radius: 50%; z-index: 2; }
+      .minifig .hat { position: absolute; left: 18%; top: 4%; width: 64%; height: 22%;
+        background: #2e2e2c; border-radius: 50% 50% 10% 10%; z-index: 3; }
+      .minifig .candle { position: absolute; left: 42%; top: -18%; width: 16%; height: 24%;
+        background: #e8dcc0; border-radius: 20%; z-index: 4; }
+      .minifig .flame { position: absolute; left: 43%; top: -30%; width: 14%; height: 16%;
+        background: #e09448; border-radius: 50%; z-index: 5; }
+      .minifig .bd { position: absolute; left: 24%; top: 40%; width: 52%; height: 48%;
+        background: #4a4a48; border-radius: 30%; z-index: 1; }
+      .capn { position: absolute; left: 8%; right: 8%; bottom: 6%;
+        font-family: Karla, system-ui, sans-serif; font-weight: 500;
+        font-size: 2.2cqw; letter-spacing: .12em; text-transform: uppercase;
+        color: #e8dcc8; text-shadow: none; text-align: center; }
+
+      .shaker { z-index: 5;
+        background: #2a2e32;
+        box-shadow: 0 8px 16px rgba(0,0,0,.35); }
+      .cut { position: absolute; z-index: 7; border-radius: 40% 30% 50% 35%; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+      .cut.grn { background: #7a9a58; }
+      .cut.qtz { background: #f2eee6; box-shadow: 0 0 6px rgba(255,255,255,.35); }
+      .cut.grt { background: #8a8480; }
+
+      .teapot { position: absolute; z-index: 7;
+        background: #2a2824;
+        border-radius: 40% 40% 30% 30%;
+        box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+      .teapot .spout { position: absolute; left: -48%; top: 18%; width: 58%; height: 28%;
+        background: #2a2824;
+        clip-path: polygon(100% 18%, 0 8%, 8% 92%, 100% 62%); transform: rotate(-12deg); transform-origin: right center; }
+      .teapot .handle { position: absolute; right: -22%; top: 18%; width: 28%; height: 50%;
+        border: .55cqw solid #2a2824; border-left: 0; border-radius: 0 50% 50% 0; }
+      .teapot .lid { position: absolute; left: 22%; top: -14%; width: 56%; height: 18%;
+        background: #2a2824; border-radius: 40%; }
+
+      .alarm { z-index: 7; border-radius: 50%;
+        background: #c44028;
+        box-shadow: 0 0 16px rgba(196,64,40,.5); }
+      .gauge { z-index: 6;
+        background: radial-gradient(circle at 50% 50%, #2a2c28 0 62%, #c8c0b0 63% 70%, #3a3c3a 71%);
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+      .gauge .needle { position: absolute; left: 48%; bottom: 48%; width: 8%; height: 38%;
+        background: #c44028; transform-origin: bottom center; transform: rotate(40deg); border-radius: .2cqw; }
+      .steam { z-index: 7; border-radius: 50%; filter: blur(7px);
+        background: radial-gradient(ellipse at 50% 80%, rgba(230,220,210,.7), transparent 70%); }
+
+      .house { z-index: 4;
+        background: linear-gradient(180deg, #7a6a60, #5a4a42);
+        box-shadow: 0 8px 16px rgba(0,0,0,.35); }
+      .house .roof { position: absolute; left: -6%; top: -18%; width: 112%; height: 28%;
+        background: #3a342e;
+        clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+      .whitebox { z-index: 6;
+        background: linear-gradient(180deg, #f0ece8, #d8d4d0);
+        border-radius: .3cqw;
+        box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+      .whitebox .dial { position: absolute; left: 30%; top: 20%; width: 40%; height: 28%;
+        background: #2a2a28; border-radius: 50%; }
+      .damp { position: absolute;
+        background: rgba(80,90,80,.0); } /* dry now — no stain */
+
+      @keyframes paint-breathe { from { filter: hue-rotate(0deg) brightness(1); } to { filter: hue-rotate(6deg) brightness(1.04); } }
+      @keyframes fog-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .paint, .fog { animation: none !important; }
+        .granite-hero *, .scene.gr *, .granite-hero *::before, .granite-hero *::after, .scene.gr *::before, .scene.gr *::after,
+        .paint, .fog { animation: none !important; transition: none !important; }
+        .scene { animation: none !important; opacity: 1; transform: none; }
+      }
+
+      @media (max-width: 600px) {
+        .granite-hero { height: 22rem; }
+        .scene.gr .label, .granite-hero .label { letter-spacing: .12em; font-size: .46rem; }
+        .notebook .line { font-size: 2.8cqw; }
+        .notebook .line.caps { font-size: 2.5cqw; }
+        .screen .msg { font-size: 2.7cqw; }
+        .capn { font-size: 2.6cqw; }
+      }
+
+      .warmwin { position: absolute; z-index: 6;
+        background: linear-gradient(180deg, #f0c878, #e09448);
+        box-shadow: 0 0 14px rgba(240,180,80,.45);
+        border: .4cqw solid #3a342e; }
+    </style>
+  </head>
+  <body class="story-page">
+    <div class="paint" aria-hidden="true"></div>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <article class="story">
+      <header class="site-header story-top">
+        <a class="wordmark" href="/">Ben Miller</a>
+      </header>
+
+      <header class="hero">
+        <div class="granite-hero" aria-hidden="true">
+          <div class="sky moor"></div>
+          <div class="granite" style="left:0;right:0;bottom:0;height:48%"></div>
+          <div class="fault" style="left:28%;bottom:4%;width:8%;height:52%;transform:rotate(28deg);transform-origin:bottom center"></div>
+          <div class="heatglow" style="left:22%;bottom:2%;width:36%;height:28%"></div>
+          <div class="ground" style="height:22%"></div>
+          <div class="engine" style="left:14%;bottom:20%;width:14%;height:26%"><div class="bob"></div><div class="stack"></div></div>
+          <div class="mast" style="left:48%;bottom:20%;width:8%;height:62%"></div>
+          <div class="label">a slow radiator nobody had ever managed to plumb in</div>
+        </div>
+        <h1>The granite kept the heat</h1>
+        <p class="dek">In 2036 a Camborne drilling boss takes Britain's deepest well nine kilometres into the granite under her father's old mine, and when it hits a fault full of hot water, the drilling model and her dad's pencil notebook read it the same way.</p>
+        <time datetime="2026-12-04">4 December 2026</time>
+      </header>
+
+      <div class="prose">
+        <p>Tamsin Rowe kept her father's notebook in the door pocket of the pickup, under the ice scraper and a bag of Murdoch's pasties that never quite got eaten, and she had kept it there for the whole of the year that the rig stood on the old Dolcoath ground above Camborne, because it was the only thing she owned that had been as deep as she was trying to go.</p>
+        <p>It was a small black notebook with a red spine, the kind the Co-op had sold in the eighties, and Jack Rowe had filled it in pencil over twenty-two years underground at South Crofty with the things he thought worth keeping. Shift patterns. A list of the men on his level in 1979, with nicknames. The price of a pint at the Countryman. Drawings of the stopes he worked, done the way a miner draws, with the lode as a heavy slanting line and everything else as an afterthought. And here and there, scattered through the pages without any order to them, notes about heat. <em>420 fathom, hot as the hobs of hell, couldn't keep a shirt on.</em> <em>Water come in on the 380 east, too hot to put your hand in, Cap'n says don't drink it.</em> <em>Old men say Dolcoath bottom was worse. Glad I never.</em></p>
+      </div>
+
+      <figure class="scene tall gr note-scene" aria-hidden="true">
+        <div class="sky kitchen"></div>
+        <div class="notebook" style="left:14%;top:8%;width:72%;height:78%">
+          <div class="spine"></div>
+          <div class="page">
+            <div class="lode-line" style="left:12%;top:8%;width:48%;transform:rotate(24deg)"></div>
+            <div class="line" style="top:40%">420 fathom, hot as the hobs of hell,</div>
+            <div class="line" style="top:54%">couldn't keep a shirt on.</div>
+            <div class="line" style="top:68%">Water come in on the 380 east,</div>
+            <div class="line" style="top:82%">too hot to put your hand in.</div>
+          </div>
+        </div>
+        <div class="label">a small black notebook with a red spine</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>He had worked the last shift at South Crofty in the spring of 1998, when the mine closed and the town stood in the street and sang, and he had never worked underground again. He had driven a delivery van for Trago Mills for fifteen years and died in 2021 in the front room of the house on Agar Road in Pool, and Tamsin, who had been at college in Penryn when the mine shut and had gone off afterwards to the North Sea and then to Iceland and then to Kenya to learn how to drill holes for a living, had come home for the funeral and found the notebook in the drawer of his bedside table with his reading glasses and a packet of Polos.</p>
+        <p>She had read it on the train back to Aberdeen and laughed at the pint prices, and she had not thought much more about it for fourteen years, until the summer of 2035, when a company called Carn Heat put her in charge of drilling the deepest well ever attempted in Britain, on a scrap of rough ground a quarter of a mile from where her father had gone down every morning of his working life, and she found that she couldn't stop thinking about it at all.</p>
+        <p>The plan was simple enough to fit on the side of a lorry, which was where Carn Heat had put it. Nine kilometres down into the granite, two wells side by side, water pumped down one and up the other, and at the bottom, where the rock was close to three hundred degrees, the water would come back hot enough to make electricity for twenty thousand homes and warm another nine thousand through pipes laid under the streets of Camborne, Pool and Redruth. The heat was not going anywhere. It had been sitting under Cornwall for two hundred and ninety million years, ever since the granite cooled out of the earth, and the granite was full of uranium and thorium and potassium that went on quietly breaking down and keeping it warm, so that the whole spine of the county, from Dartmoor to the Scillies, was a slow radiator nobody had ever managed to plumb in.</p>
+      </div>
+
+      <figure class="scene tall gr lorry-scene" aria-hidden="true">
+        <div class="sky paper"></div>
+        <div class="lorry" style="left:10%;top:10%;width:80%;height:74%">
+          <div class="well" style="left:32%;top:10%;height:58%"></div>
+          <div class="well" style="left:62%;top:10%;height:58%"></div>
+          <div class="heatglow" style="left:28%;bottom:12%;width:40%;height:22%;filter:blur(6px)"></div>
+          <div class="pipe" style="left:8%;bottom:18%;width:84%"></div>
+          <div class="pipe" style="left:8%;bottom:24%;width:60%"></div>
+        </div>
+        <div class="label">simple enough to fit on the side of a lorry</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>People had tried. There had been the Hot Dry Rock experiments at Rosemanowes in the eighties, which Tamsin's father had called <em>the college boys up at Mabe</em>, and the United Downs well near Redruth, which had got down past five kilometres in 2019 and found hot water and lithium and made the papers. But nine kilometres was another thing. At nine kilometres the rock was under so much weight that it flowed like toffee into any hole you made in it, and every bit you ran wore out in hours, and no human being alive had any real idea what the granite looked like down there, because no human being had ever been.</p>
+        <p>What had changed was Lode.</p>
+        <p>Lode was the model that ran the drilling. It had been trained, the Carn Heat people said, on every deep well log anybody would sell them, oil and gas and geothermal, from the North Sea and Texas and Kenya and the Kola peninsula, along with every seismic survey of the British Isles and a couple of million hours of rigs talking to themselves through their sensors. It could feel the rock through the bit. That was how the engineers put it at the briefings, and Tamsin had rolled her eyes the first time, but after a month on the rig she put it that way herself. Every second the bit turned it sent back a little shiver of vibration up the drill string, and Lode read the shivers the way her father had read the sound of a drill in the face, and knew what it was cutting before the cuttings came to the surface, and turned the bit a few degrees one way or the other through a steering tool behind it to keep it in rock that would hold. It ran the mud weights and the pump rates and the bit changes. It wrote its reasoning to the screen in the doghouse in plain sentences, short ones, with numbers after them, and when it wasn't sure it said so.</p>
+        <p>Tamsin had spent thirty-odd years on rigs where the most dangerous thing on site was a confident man, and she had learned to like that about it before she liked anything else.</p>
+        <p>The rig went up on the Dolcoath ground in March. It was taller than anything in Camborne except the old engine houses, a red steel mast that you could see from the A30 and from the top of Carn Brea and, on a clear day, from the fishing boats off Portreath, and the town did what towns do and argued about it for a month and then started giving directions by it.</p>
+      </div>
+
+      <figure class="scene tall gr mast-scene" aria-hidden="true">
+        <div class="sky moor"></div>
+        <div class="ground" style="height:24%"></div>
+        <div class="engine" style="left:10%;bottom:22%;width:13%;height:24%"><div class="bob"></div><div class="stack"></div></div>
+        <div class="engine" style="left:74%;bottom:22%;width:12%;height:20%"><div class="bob"></div><div class="stack"></div></div>
+        <div class="mast" style="left:42%;bottom:22%;width:10%;height:68%"></div>
+        <div class="label">a red steel mast</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The crew were twenty-six, on two shifts. Half were from the North Sea, men and women who had come home to Cornwall and Devon and the Wirral when the oil work dried up and had been driving delivery vans and fitting heat pumps and sitting by the phone. Half were local and new, and of those the youngest was a lad called Kayden Trevaskis, nineteen, from Troon, who had done his apprenticeship at the college in Pool on the same site where the Camborne School of Mines had once trained men to go down the shafts the rig was now standing among. Kayden was tall and thin and asked too many questions, and on his first week he had asked Tamsin, in front of the whole tool pusher's shack, whether she was scared of what was down there.</p>
+        <p>"Rock," Tamsin said. "Rock's down there."</p>
+        <p>"Yeah, but hot."</p>
+        <p>"Hot rock."</p>
+        <p>He had looked at her with an expression she recognised, because it was the expression she had given her own father in 1994 when he told her there was nothing down a mine but rock, and she had felt for a moment that the year had folded over on itself like a page.</p>
+        <p>Her mother still lived on Agar Road. Jenny Rowe was eighty-two and had been born two streets away, and the house was the same two-up two-down granite terrace it had been when she married into it in 1971, with the same damp in the back bedroom that came in every November through a wall nobody had ever been able to fix, and the same gas boiler, now on its third replacement, that she ran for an hour in the morning and two in the evening and not a minute more, because of the bills. In the winter of 2034 she had spent most evenings in her coat. Tamsin had found that out from the woman next door, not from her mother.</p>
+        <p>The heat network, when it came, would run up Agar Road. It was on the map Carn Heat had sent to every house in the three towns, a web of blue lines spreading out from the Dolcoath site along the old roads, past the engine houses and the chapels and the Tesco, and Agar Road was on it, a short blue stub off Trevenson Road. Jenny had stuck the map on the fridge with a magnet from Newquay Zoo and did not mention it again, in the way of a woman who had seen a lot of maps of Cornwall's future come and go and had learned not to warm her hands at any of them.</p>
+      </div>
+
+      <figure class="scene tall gr map-scene" aria-hidden="true">
+        <div class="sky kitchen"></div>
+        <div class="map" style="left:12%;top:8%;width:76%;height:76%">
+          <div class="blueline" style="left:10%;top:48%;width:80%;transform:rotate(-8deg)"></div>
+          <div class="blueline" style="left:18%;top:30%;width:50%;transform:rotate(18deg)"></div>
+          <div class="blueline" style="left:40%;top:60%;width:45%;transform:rotate(6deg)"></div>
+          <div class="stub" style="left:28%;top:48%;height:18%"></div>
+          <div class="magnet" style="right:8%;top:8%;width:10%;height:12%"></div>
+        </div>
+        <div class="label">a web of blue lines</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Tamsin went to her for tea on Sunday nights, when the shift pattern let her, and they ate in the kitchen with the oven door open, and Jenny asked how deep they were now in the voice she used to ask about the weather.</p>
+        <p>"Three thousand two hundred," Tamsin said in April.</p>
+        <p>"Feet?"</p>
+        <p>"Metres."</p>
+        <p>"Your dad never got below three thousand feet," Jenny said. "Not in Crofty. He used to say the deeper levels were for men with no sense." She was quiet a moment. "He'd have hated it. He'd have been up there every day, mind, telling you how to do it."</p>
+        <p>It was in May, at about four thousand metres, that Lode asked for the mine plans.</p>
+        <p>The request came up on the screen at the end of a long block of reasoning about the rock, the way all its requests came, with a sentence of explanation and a number. It said that the granite it was drilling through was cut every few hundred metres by old faults that ran roughly north to south, which the Cornish had always called cross-courses, and that these faults mattered more than anything else for what it would find at depth, because some of them were sealed tight with clay and quartz and some of them carried water, and it could not tell which was which from vibration alone until it was in one. It said that the old mines had cut hundreds of these faults over two centuries, and recorded what they found, and that the records were in an archive in Redruth. It said it would like them.</p>
+        <p>The archive was Kresen Kernow, the county record office, in the old Redruth brewery. Carn Heat's data people spent three weeks there with scanners. They brought back eleven thousand sheets: mine plans and sections from Dolcoath and Cook's Kitchen and Carn Brea and South Crofty and a dozen smaller setts, some of them two hundred years old and drawn on linen in brown ink, with the levels marked in fathoms and the lodes coloured in red and the cross-courses in blue, and pencil notes in the margins in the handwriting of mine captains who had been dead since Victoria. Water. Heavy water. Bad air. Hot. Ground hot, men withdrawn. Lode took them in over a weekend and on the Monday morning it put a map on the doghouse screen that nobody had ever seen before, a map of the faults under Camborne joined up across two centuries and fifty mines, with each one marked by what the men who had cut it had found.</p>
+      </div>
+
+      <figure class="scene tall gr plan-scene" aria-hidden="true">
+        <div class="sky dog"></div>
+        <div class="plan" style="left:8%;top:8%;width:84%;height:78%">
+          <div class="redlode" style="left:8%;top:28%;width:70%;transform:rotate(24deg)"></div>
+          <div class="redlode" style="left:16%;top:52%;width:55%;transform:rotate(18deg)"></div>
+          <div class="bluecourse" style="left:30%;top:12%;width:8%;height:70%;transform:rotate(8deg);width:.7cqw;height:70%"></div>
+          <div class="bluecourse" style="left:48%;top:8%;width:.7cqw;height:78%;transform:rotate(-4deg)"></div>
+          <div class="bluecourse" style="left:66%;top:14%;width:.7cqw;height:68%;transform:rotate(6deg)"></div>
+        </div>
+        <div class="label">a map of the faults under Camborne</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Tamsin stood in front of it for a long time with her tea going cold.</p>
+        <p>"That's every mine?" she said.</p>
+        <p>Lode said it was every mine whose plans had survived, which was most of them, and that it was missing the deep levels of South Crofty after about 1970, because those plans were still owned by the company that had reopened the mine for tin in the twenties, and they had not answered.</p>
+        <p>"My dad worked those levels," Tamsin said, and then felt foolish, because she was talking to a screen, and went out on to the drill floor.</p>
+        <p>By the end of July they were at six kilometres, deeper than any well that had ever been drilled in Britain, and the newspapers came. The BBC sent a woman from Spotlight and the Guardian sent a man from London who wore the wrong boots, and Tamsin stood in front of the rig in her hard hat and said the things the Carn Heat press office had written for her, and then the man from the Guardian asked her whether it felt strange, drilling down where her father had worked, and she told him the truth, which was that it felt like nothing at all, because her father had been eight hundred metres down and she was six thousand, and it was a different world.</p>
+        <p>That was not quite true, and she knew it while she was saying it. The bottom of the hole was at a hundred and ninety degrees by then, hotter than an oven set for a roast, and the bits came up after eight hours' work with their teeth worn to stubs, and the steel of the drill pipe groaned in a way you could hear on the floor if the wind dropped, and every night when she went off shift she drove past the Dolcoath engine house and thought about the men in her father's notebook who couldn't keep a shirt on.</p>
+        <p>Kayden kept a tally of the depth on the inside of his locker door in marker pen, one line every hundred metres. He had drawn a little figure beside the six-thousand line, a man in a helmet with a candle on it, and under it written CAP'N JACK. Tamsin saw it and didn't say anything, and when she got into the pickup that night she sat with her hands on the wheel for a while before she started the engine.</p>
+      </div>
+
+      <figure class="scene tall gr locker-scene" aria-hidden="true">
+        <div class="sky dog"></div>
+        <div class="locker" style="left:28%;top:6%;width:44%;height:86%">
+          <div class="tally"></div>
+          <div class="minifig" style="left:36%;top:52%;width:28%;height:28%">
+            <div class="flame"></div><div class="candle"></div><div class="hat"></div>
+            <div class="hd"></div><div class="bd"></div>
+          </div>
+          <div class="capn">CAP'N JACK</div>
+        </div>
+        <div class="label">CAP'N JACK</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>They hit the fault on the nineteenth of August at a depth of six thousand four hundred and twelve metres, at ten past three in the morning, on Tamsin's shift.</p>
+        <p>It began as a change in the numbers that nobody on the floor would have noticed. The vibration Lode read through the bit went soft and then ragged, and the bit dropped two metres in a few seconds the way a foot drops when a stair isn't there, and before Tamsin had finished reading the line on the screen that said so, the pit volume alarm went. Mud was coming back up the hole faster than they were pumping it down. Something down there was pushing.</p>
+        <p>They did what you do. Lode closed the annular preventer before Tamsin had her hand on the panel, and she stood beside the driller, a quiet Geordie called Alan Stobbs who had been on the Brent Charlie when it was still pumping, and watched the gauges climb and then settle, and nobody said anything for about a minute, which on a rig is a long time.</p>
+        <p>Then Lode wrote, in its plain way, that it believed the bit had crossed into a fault zone about eight metres wide, that the fault was open and full of water, that the water was under more pressure than the mud in the hole could hold back by itself, that the well was under control, and that it was raising the mud weight in steps. It gave the steps. Then it wrote that the water was coming in at about two hundred and twenty degrees, and was heavy with salt, and that the cuttings, when they came to surface in forty minutes, would tell them more.</p>
+      </div>
+
+      <figure class="scene tall gr push-scene" aria-hidden="true">
+        <div class="sky dog"></div>
+        <div class="screen" style="left:12%;top:10%;width:76%;height:72%">
+          <div class="faultface" style="left:20%;top:12%;width:16%;height:70%;transform:rotate(12deg)"></div>
+          <div class="redline" style="left:48%;top:10%;height:40%"></div>
+          <div class="redline" style="left:48%;top:48%;height:8%;background:#e09448"></div>
+        </div>
+        <div class="alarm" style="right:10%;top:14%;width:6%;height:10%"></div>
+        <div class="label">Something down there was pushing.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>They came up at ten to four. Alan held a handful under the light at the shakers. They were grey granite, the same as they'd been for a kilometre, but mixed with them, glinting, were little fragments of something greenish and soft, and crusts of white crystal, and Tamsin, who had grown up with a jam jar of Crofty minerals on the windowsill, knew what she was looking at before the geologist had got out of bed. Chlorite. Quartz. The dirt of an old wet fault.</p>
+      </div>
+
+      <figure class="scene tall gr cut-scene" aria-hidden="true">
+        <div class="sky dog"></div>
+        <div class="shaker" style="left:10%;bottom:16%;width:80%;height:36%">
+          <div class="cut grt" style="left:8%;top:22%;width:14%;height:36%"></div>
+          <div class="cut grt" style="left:22%;top:30%;width:12%;height:32%"></div>
+          <div class="cut grn" style="left:36%;top:18%;width:11%;height:30%"></div>
+          <div class="cut qtz" style="left:48%;top:26%;width:10%;height:28%"></div>
+          <div class="cut grt" style="left:60%;top:20%;width:13%;height:34%"></div>
+          <div class="cut grn" style="left:18%;top:52%;width:9%;height:24%"></div>
+          <div class="cut qtz" style="left:72%;top:28%;width:11%;height:26%"></div>
+          <div class="cut grn" style="left:54%;top:50%;width:10%;height:22%"></div>
+        </div>
+        <div class="label">The dirt of an old wet fault.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Cross-course," she said.</p>
+        <p>By the end of the week there was a meeting in the portacabin that Carn Heat used as a boardroom, with the chief executive, a careful woman from Bristol called Hannah Lisle, on the screen from London, and the board's drilling adviser on from Houston, and the insurers on from somewhere nobody asked, and Tamsin and the geologist and the company engineer around a table with a box of Jaffa Cakes.</p>
+        <p>The problem was not that the well was dangerous. Lode had it held, and the mud weights were doing their job. The problem was the plan. The whole design of the project rested on two wells drilled down into tight, dry, solid granite at nine kilometres, and then cracked open with water pumped at pressure to make a reservoir between them, a sealed hot box in the rock that the water could be pushed through and drawn back out of. A big open fault full of hot brine at six and a half kilometres was exactly what the plan had been designed to avoid. It would leak. It would take the water and send it off sideways to God knew where. It might, if they pumped into it, slip, and shake the houses of Camborne, and every person in that portacabin had read about Pohang in South Korea, where a geothermal project had set off an earthquake in 2017 that injured scores of people and finished the project for good.</p>
+        <p>The adviser from Houston said plug back, cement the fault off, sidetrack a few hundred metres to the west where the seismic showed clean rock, and carry on. It would cost four months and eleven million pounds. He was polite about it. He had done it before.</p>
+        <p>The insurers said something similar, at greater length.</p>
+        <p>Hannah Lisle asked what Lode thought, and the company engineer read it out from his laptop, because that was the procedure, and Lode said it agreed that the sidetrack was the safest course and that it put the chance of a successful sidetrack at about seventy per cent. It said that the seismic to the west was poorer than the seismic they had drilled through, because the survey had been shot around the old mine workings, and that it was less confident about that rock than it would like to be. It said that the fault they had hit appeared, from its map, to line up with a cross-course recorded on the Dolcoath plans at the 412-fathom level, and that the old men had found that cross-course dry. It said this was odd. It said it would like more time to look.</p>
+        <p>"How much time?" Hannah said.</p>
+        <p>Lode said three days.</p>
+        <p>They gave it three days, because the Jaffa Cakes were finished and nobody had a better idea, and Tamsin drove home to Agar Road that night and sat with her mother in the kitchen with the oven door open and told her, for the first time since the rig went up, that it might not work.</p>
+        <p>Jenny Rowe listened to all of it, the fault and the water and the insurers, and when Tamsin had finished she got up and put the kettle on.</p>
+        <p>"Your dad had a word for a cross-course that carried water," she said, with her back to her daughter. "I can't think of it. He'd come home and say they'd cut one, and he'd be pleased, because it meant the pumps would be busy and there'd be overtime." She stood there waiting for the kettle. "It's in that book of his, I should think. Everything was."</p>
+        <p>The notebook was in the door pocket of the pickup, where it always was, and Tamsin went out in her slippers and fetched it and they read it together at the kitchen table under the strip light, turning the soft pages one at a time.</p>
+        <p>It took them an hour. Jack Rowe had not been a man for indexes. There was a page about a dog he'd bought from a man in Illogan that turned out to be deaf, and a page of football scores from 1986, and a recipe for hevva cake in Jenny's handwriting that Jenny had forgotten giving him, and she had to put the notebook down for a minute when they found that. But about two-thirds of the way through, on a page dated October 1987, in pencil gone shiny with handling, there was a drawing of a level with a heavy line slanting across it and a second line cutting it nearly at right angles, and beside the second line he had written:</p>
+        <p><em>Cut the big course on 380 east. Live 'un. Water come in hot, bad, Cap'n had us out for two days while the pumps caught up. Old Bill says same course as goes through Dolcoath, where it's dead as a doornail up top, clay all through. Says it's capped. Says the old men knew, the course is a teapot, lid on the top and tea in the bottom. Hot as I ever felt it. Overtime.</em></p>
+        <p>Underneath, he had drawn a teapot. It wasn't a good teapot. It had a spout like a carrot.</p>
+      </div>
+
+      <figure class="scene tall gr teapot-scene" aria-hidden="true">
+        <div class="sky kitchen"></div>
+        <div class="notebook" style="left:12%;top:8%;width:76%;height:78%">
+          <div class="spine"></div>
+          <div class="page">
+            <div class="lode-line" style="left:8%;top:22%;width:60%;transform:rotate(16deg)"></div>
+            <div class="cross" style="left:40%;top:10%;width:4%;height:36%;transform:rotate(8deg)"></div>
+            <div class="line" style="top:52%">Cut the big course on 380 east. Live 'un. Water come in hot, bad.</div>
+            <div class="teapot" style="left:58%;top:68%;width:16%;height:18%">
+              <div class="lid"></div><div class="spout"></div><div class="handle"></div>
+            </div>
+          </div>
+        </div>
+        <div class="label">the course is a teapot</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Live 'un," Jenny said. "That was it. That was the word."</p>
+        <p>Tamsin photographed the page, and the drawing, and the eleven other pages in the notebook where her father had said anything about water or heat, with the date and the level on each, and she sent them to the doghouse from the kitchen table at quarter past eleven at night with a message that said, <em>Deep Crofty, 1980s, my dad. Not official. Might be the same fault.</em> And then she felt foolish again and went to bed in her old room, under the sloping ceiling, and lay awake listening to the boiler not being on.</p>
+        <p>When she came on shift at six, Lode had a new map.</p>
+        <p>It said that her father's levels and directions, once converted from fathoms and matched to the mine survey grid, placed the cross-course he had cut in 1987 on the same plane as the fault the well had hit, a little under two kilometres away and five and a half kilometres shallower. It said that taken together with the Dolcoath plans, which showed the same fault dry and clay-filled at shallower depths, and the water chemistry from the well, which was old water, very old, salty and full of lithium and with no trace of rain in it, the simplest explanation was the one in the notebook. The fault was sealed near the top. Below the seal it was open, and full of hot water that had been sitting in it for a very long time, and that was not going anywhere, because it had nowhere to go.</p>
+        <p>It said there was a name for that in the trade, and the name was a reservoir.</p>
+        <p>Then it laid out what it wanted to do, in eleven short paragraphs, and Tamsin read it twice, standing up, and then sat down and read it a third time.</p>
+        <p>It wanted to stop trying to get past the fault and drill down it instead. It would turn the bit, slowly, over the next six hundred metres, until the well was running down the face of the fault plane like a lift down the side of a building, staying in the hard granite just beside it, and follow it down to nine kilometres, where the rock would be hotter than anything in the plan. The second well would come in from the east and meet the same fault from the other side, a kilometre lower. The water would go down one well and come up the other through the fault itself, which was already open, already permeable, already full of hot brine. There would be no need to crack the granite at high pressure to make a reservoir, because the reservoir was already there. The pumping pressures would be a fraction of the original design, and lower pressure meant much less chance of the ground slipping. It would watch for that in any case, through the seismometers already buried round the site, and stop at once if anything moved.</p>
+        <p>It put the chance of success at fifty-eight per cent. It said it wanted to be clear that this was lower than the sidetrack. It said the prize, if it worked, was larger: hotter water, more of it, a well that would run for fifty years or more without the slow clogging that came with cracking fresh rock. It said that some of this confidence came from a single notebook kept by one miner, and that the notebook could be wrong, and that it had no way to check it except by drilling. It said that, so far, every entry in the notebook that it could check against the official plans had been accurate to within a fathom.</p>
+        <p>At the bottom it said: <em>The drawing of the teapot is a good description of the structure.</em></p>
+      </div>
+
+      <figure class="scene tall gr lode-scene" aria-hidden="true">
+        <div class="sky dog"></div>
+        <div class="screen" style="left:10%;top:10%;width:80%;height:74%">
+          <div class="msg" style="top:36%;font-size:2.6cqw">The drawing of the teapot is a good description of the structure.</div>
+        </div>
+        <div class="label">The drawing of the teapot is a good description of the structure.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Tamsin laughed out loud in the doghouse, on her own, at six in the morning, and Alan Stobbs put his head round the door to see if she was all right.</p>
+        <p>The second meeting in the portacabin went on for four hours.</p>
+        <p>Houston did not like it. The insurers did not like it. The company engineer liked it but didn't want to say so first. Hannah Lisle listened to everyone and then asked Tamsin, directly, which she would do, and Tamsin, who had prepared a careful answer about risk matrices on the drive in, found that she couldn't give it.</p>
+        <p>"I'd go down the fault," she said.</p>
+        <p>"Because of your father's notebook?"</p>
+        <p>"Because of every miner's notebook," Tamsin said. "Mine's just the one that was missing." She heard how that sounded and tried again. "They spent two hundred years down there writing down where the hot water was. They wanted rid of it. It was killing them. We want it. That's the only difference."</p>
+        <p>Hannah was quiet on the screen for a moment.</p>
+        <p>"Fifty-eight per cent," she said.</p>
+        <p>"It's honest about it," Tamsin said. "That's more than I can say for most men I've drilled with."</p>
+        <p>They agreed to go down the fault, with conditions. The seismic limits were set lower than the regulator asked for. A second drilling adviser was flown in from Reykjavík. The insurers wrote a new policy at a price that made the finance director close his eyes. And on the first of September, Lode began, a few tenths of a degree at a time, to turn the bit.</p>
+        <p>The autumn was the slowest of Tamsin's life.</p>
+        <p>Going down the fault meant going carefully, and carefully at nine kilometres meant a metre or two an hour on a good day and nothing at all on a bad one. Lode kept the bit in a strip of hard granite that was sometimes only four metres wide, with the open fault on one side of it and rock it didn't trust on the other, and it steered the way you'd walk a dog along a cliff path, with a short lead. Every twelve hours it put up a picture on the doghouse screen of where the well was, a thin red line running down the blue face of the fault, and the whole crew got into the habit of looking at it at shift change, the way people on a long voyage look at a chart.</p>
+      </div>
+
+      <figure class="scene tall gr chart-scene" aria-hidden="true">
+        <div class="sky dog"></div>
+        <div class="screen" style="left:10%;top:8%;width:80%;height:78%">
+          <div class="faultface" style="left:28%;top:8%;width:36%;height:80%;transform:rotate(8deg);transform-origin:top center"></div>
+          <div class="redline" style="left:46%;top:10%;height:76%;transform:rotate(8deg);transform-origin:top center"></div>
+        </div>
+        <div class="label">a thin red line running down the blue face of the fault</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The bits wore out faster than ever. The temperature at the bottom went past two hundred and fifty degrees, then two hundred and sixty, and the electronics in the steering tool, which had been built to the best specification money could buy, started to fail after thirty hours instead of a hundred, so that every day or two the whole string of pipe, nine kilometres of it, had to come up out of the hole and go back down again, a job that took most of a shift each way. The crew got very good at it. Kayden got very good at it. By October he was running the pipe-handling machine on nights with Alan stood beside him saying nothing, which was the highest praise Alan had.</p>
+        <p>In the middle of October the seismometers picked up a tremor, magnitude 0.4, three hundred metres from the bottom of the hole. Nobody in Camborne felt it. You would not have felt it if you had been standing on top of it. But the limits said stop, and Lode stopped before the alarm had finished sounding, and they sat for five days while the seismologists from Exeter looked at the traces and argued, and the town found out, as towns do, and there was a public meeting in the hall at Centenary Chapel with three hundred people in it and a man from Beacon who stood up and said that his grandfather had died at Dolcoath in 1893 and that it had never been the ground's job to make anybody rich.</p>
+        <p>Tamsin stood at the front and answered questions for two hours. She did not have any good answers, only true ones. She told them what the tremor had been, and how big, and where. She told them the limits, and that they were lower than the law required. She told them the water they wanted was water their great-grandfathers had pumped out of the mines at great cost and thrown away into the rivers, and that the heat they wanted was the same heat that had killed men like the man from Beacon's grandfather, and that she had not thought of it as anything but rock until this year. She told them her mother lived on Agar Road and spent her winters in her coat.</p>
+        <p>At the end, the man from Beacon came up to her by the tea urn and asked what her father's name was, and when she said Jack Rowe, Crofty, he nodded and said he'd known him, a bit, from the Countryman, and that he'd been a good man in a pub argument, and then he went home. It was not a blessing. It was not nothing.</p>
+        <p>On the sixth day Exeter said the tremor was the fault settling round the cooler mud in the well, that it was exactly what you would expect, and that it was a long way below the limits. Lode wrote that it agreed, and that it had lowered the mud temperature by four degrees to make another one less likely, and they went on down.</p>
+        <p>The second well had been waiting since June on the other pad, half a mile east, on the edge of the industrial estate at Pool, stuck at five kilometres while everyone argued. When the decision was made, its crew had started again, and through October and November the two wells crept towards the same patch of rock from different sides, the red line on the screen and a new green one, like two people walking towards each other across a field in fog.</p>
+      </div>
+
+      <figure class="scene tall gr meet-scene" aria-hidden="true">
+        <div class="sky moor"></div>
+        <div class="granite" style="left:0;right:0;bottom:0;height:40%;opacity:.7"></div>
+        <div class="faultface" style="left:30%;bottom:8%;width:28%;height:70%;transform:rotate(10deg)"></div>
+        <div class="redline" style="left:26%;top:16%;height:68%;transform:rotate(16deg);transform-origin:top center"></div>
+        <div class="greenline" style="left:66%;top:18%;height:64%;transform:rotate(-18deg);transform-origin:top center"></div>
+        <div class="label">like two people walking towards each other across a field in fog</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The first well reached nine thousand metres on the eleventh of November.</p>
+        <p>There was no ceremony. It happened at twenty to two in the morning and the only people on the floor were Alan and Kayden and Tamsin and a mud engineer from Hayle called Sandra, and Lode wrote one line on the screen that said <em>9,000.0 m measured depth</em>, and then, on the next line, the bottom-hole temperature, which was two hundred and eighty-seven degrees. Kayden went to his locker and drew the line on the inside of the door. It was the ninetieth line. He had to go up onto the inside of the shelf to fit it in.</p>
+      </div>
+
+      <figure class="scene tall gr depth-scene" aria-hidden="true">
+        <div class="sky dog"></div>
+        <div class="screen" style="left:12%;top:12%;width:76%;height:70%">
+          <div class="msg" style="top:38%;text-align:center;font-size:4.2cqw;font-variant-numeric:lining-nums;letter-spacing:.04em">9,000.0 m measured depth</div>
+        </div>
+        <div class="label">9,000.0 m measured depth</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Tamsin went outside and stood at the bottom of the mast in the cold, with the floodlights on the wet ground and Carn Brea a black hump against the town's glow, and the Dolcoath engine house just visible through the drizzle, and she thought about her father going down the shaft at Crofty for the last time with his crib tin and his notebook, in 1998, singing, and coming up again in the afternoon to a town that didn't know what it was for any more. She thought about him telling her there was nothing down there but rock. She was fifty-seven years old and nine kilometres from him, give or take, and she cried in a way she had not managed at the funeral, standing in the mud in her hard hat, and nobody saw it but Kayden, who had come out for a vape and had the decency to go back in again.</p>
+        <p>The green line met the fault at nine thousand eight hundred metres in the second week of December, and on the eighteenth, a Thursday, they ran the first circulation test.</p>
+        <p>They pumped cold water down the first well, slowly, at a pressure Lode had worked out to the last decimal place, and they waited. It took the water nineteen hours to find its way through the fault from one well to the other, a kilometre through the old open crack in the granite where the hot brine had sat since before there were people. Tamsin did not go home. She slept for two hours on the bench in the doghouse with her coat over her and Jack Rowe's notebook in the inside pocket, and woke to Sandra shaking her arm.</p>
+        <p>On the east pad the flowline from the second well was steaming. The gauge on it read two hundred and sixty-eight degrees. The flow rate was higher than the original plan for both wells together.</p>
+      </div>
+
+      <figure class="scene tall gr steam-scene" aria-hidden="true">
+        <div class="sky plant"></div>
+        <div class="ground" style="height:32%"></div>
+        <div class="pipe" style="left:6%;bottom:34%;width:72%;height:6%;z-index:5"></div>
+        <div class="gauge" style="left:66%;bottom:40%;width:16%;height:26%"><div class="needle"></div></div>
+        <div class="steam" style="left:22%;bottom:38%;width:26%;height:40%"></div>
+        <div class="steam" style="left:34%;bottom:54%;width:18%;height:28%"></div>
+        <div class="label">the flowline from the second well was steaming</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Lode wrote it all down in its plain way, with the numbers, and at the end it wrote that the reservoir was behaving as the notebook described.</p>
+        <p>It took another eleven months to build the plant and lay the pipes.</p>
+        <p>The plant went up on the Dolcoath ground where the rig had been, a long low shed clad in grey steel with a row of cooling fans along the roof, and beside it a smaller building where a company from Truro took the lithium out of the brine before it went back down, so that three hundred people were employed on the site by the end of 2037, which was more than had worked at South Crofty in its last year. The heat network went in under the streets of Camborne and Pool and Redruth in trenches that closed one road after another for most of the summer, and the town did what towns do and complained about the trenches for six months, and then, in the first cold week of November, began to complain about being too warm in the Co-op.</p>
+        <p>Agar Road was dug up in September. A man called Pete came round to Jenny's with an apprentice and took out the gas boiler, the third one, which had been in the house since 2019 and which Jenny watched go out of the front door with an expression Tamsin couldn't read, and put in its place a white box about the size of a bread bin, with two pipes coming up from the floor and a little screen on the front. He showed Jenny how to work it. There was not much to work. You turned the dial up for warmer and down for cooler. The bill, which came from a co-operative that the three towns now partly owned, was fixed for ten years at a price that Jenny read three times and then rang Tamsin about, at work, which she had never done before.</p>
+        <p>"There's a mistake in it," she said.</p>
+        <p>"There isn't, Mum."</p>
+        <p>"There must be."</p>
+        <p>"There isn't. It's the water. It's coming up hot whether anybody uses it or not."</p>
+        <p>Jenny was quiet on the line.</p>
+        <p>"Your dad used to say they were pumping a fortune into the river at Crofty," she said. "Every day. Millions of gallons. He used to say somebody'd be glad of it one day." She sniffed. "He never said who."</p>
+        <p>On the second Sunday of December Tamsin went for tea and found her mother in the kitchen in a cardigan, with the oven door shut.</p>
+        <p>The house was warm. Not warm in the way it had been warm when Tamsin was small, in front of the fire with her feet on the fender and her back freezing, but warm all the way through, the stairs and the landing and the bathroom and the back bedroom, where the damp had been coming through the wall every November since 1971. Tamsin went up to look at it, because her mother told her to. The wall was dry. The mould along the skirting, which Jenny had been scrubbing with bleach every winter of Tamsin's life, was gone, and the paper had begun, very slightly, to curl at the seam, because for the first time in sixty-odd years there was nothing holding it to the plaster but paste.</p>
+      </div>
+
+      <figure class="scene tall gr house-scene" aria-hidden="true">
+        <div class="sky kitchen"></div>
+        <div class="house" style="left:18%;bottom:14%;width:64%;height:66%">
+          <div class="roof"></div>
+          <div class="warmwin" style="left:14%;top:28%;width:22%;height:28%"></div>
+          <div class="warmwin" style="right:14%;top:28%;width:22%;height:28%"></div>
+        </div>
+        <div class="whitebox" style="left:40%;bottom:16%;width:16%;height:20%">
+          <div class="dial"></div>
+        </div>
+        <div class="label">The house was warm.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>They ate pasties and then Jenny brought out a tin of hevva cake, made from the recipe in the notebook, which she had got Tamsin to photograph for her and had printed out at the library, and they sat in the front room with the cake and the telly on low and the window cracked open, because it was too warm, and through it Tamsin could hear the Camborne Town Band playing carols outside the Methodist chapel at the top of the road, the way they had played them every Christmas since before her father was born.</p>
+        <p>"You'll be off again, I suppose," Jenny said. "Now it's done."</p>
+        <p>Tamsin had had four offers since the summer. There was a project in the Massif Central, and one in Bavaria, and two in the States. There was another one in Cornwall, too, under the granite of the St Austell clay country, where Lode had spent the autumn reading another eight thousand sheets from the archive in Redruth and had found, among them, two more teapots.</p>
+        <p>"Not far," Tamsin said.</p>
+        <p>Kayden was going to be the driller on the new one. He had passed his well control certificate in October at the first go and Alan had bought him a pint at the Countryman and said nothing at all for the whole of it, which Kayden understood perfectly.</p>
+        <p>She drove back to the site that night because she wanted to see it, though there was nothing to see. The plant hummed under the floodlights. The fans turned slowly on the roof. Nine kilometres under it, in the dark, in the old crack in the granite that her father's mine captain had called a teapot, the water went round and round, through rock that was close to three hundred degrees and two hundred and ninety million years old, and came back up into a hundred miles of pipe that ran under every street she had walked down as a girl, and nobody in any of those streets had to think about it, which was the whole point.</p>
+        <p>The Dolcoath engine house stood beside the plant against the sky the way it had stood for well over a century, with no engine in it and no roof on it and a jackdaw going in and out of the empty bob wall. They'd put a plaque on it in the summer. It had the names of the mines and the dates and a line about the men, and Tamsin had asked them to leave her father's name off it, because his name was on the one at Crofty already, and because he would have been embarrassed.</p>
+        <p>She sat in the pickup with the engine running and the heater on and got the notebook out of the door pocket, from under the ice scraper and the bag of pasties, and found the last page with any writing on it, which was a shopping list from 2021 in a hand that was going shaky. Bread. Milk. Polos. Paper. Ring Tam.</p>
+        <p>She found a pencil in the glovebox and turned to the next page, and sat for a while, and then she wrote it the way he would have, with the date and the level and nothing else that didn't need to be there.</p>
+        <p><em>Dec 2037. Dolcoath, 9,000 m, east of the course. Hot as the hobs of hell. Live 'un. Mum's warm.</em></p>
+        <p>Then she drew a teapot. It wasn't a good teapot either.</p>
+      </div>
+
+      <figure class="scene tall gr close-scene" aria-hidden="true">
+        <div class="sky night"></div>
+        <div class="notebook" style="left:10%;top:8%;width:80%;height:78%">
+          <div class="spine"></div>
+          <div class="page">
+            <div class="line" style="top:22%;left:6%;right:8%">Dec 2037. Dolcoath, 9,000 m, east of the course. Hot as the hobs of hell. Live 'un. Mum's warm.</div>
+            <div class="teapot" style="left:36%;top:58%;width:22%;height:24%">
+              <div class="lid"></div><div class="spout"></div><div class="handle"></div>
+            </div>
+          </div>
+        </div>
+        <div class="label">Then she drew a teapot.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+    </article>
+  </body>
+</html>
