@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The jar kept the meadow — Ben Miller</title>
+    <meta name="description" content="When a research funding AI decides a simulator can predict a 163-year-old Lancashire hay meadow better than the people who count it, the station&#x27;s archive technician has one summer to show that the clover on plot eleven really is dying, and a garage to keep her grandfather&#x27;s soil jars in.">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+
+
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500&family=Caveat:wght@500;600&display=swap");
+
+      :root {
+        --night: #0f130f;
+        --ink: #e8e6d6;
+        --mute: #96a08c;
+        --cream: #eeecd8;
+        --gold: #d08a3a;
+        --yolk: #dcb860;
+        --leaf: #5a7a50;
+        --cool: #6f9396;
+        --ember: #e8742c;
+        --alert: #b0472c;
+        --bark: #3a4236;
+        --lamp: #f6e2b0;
+        --steel: #8a948c;
+      }
+
+      html { background: var(--night); }
+
+      body.story-page {
+        margin: 0;
+        background: var(--night);
+        color: var(--ink);
+        font-family: Karla, system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .paint, .fog, .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .paint {
+        background:
+          radial-gradient(ellipse 54% 34% at 50% 100%, rgba(232, 116, 44, 0.10), transparent 62%),
+          radial-gradient(ellipse 44% 26% at 14% 12%, rgba(150, 175, 130, 0.10), transparent 58%),
+          radial-gradient(ellipse 40% 24% at 86% 18%, rgba(208, 160, 80, 0.07), transparent 58%),
+          radial-gradient(ellipse 36% 22% at 80% 78%, rgba(111, 147, 150, 0.12), transparent 60%),
+          linear-gradient(180deg, #182018 0%, #121812 40%, #0e120e 72%, #0b0e0b 100%);
+        animation: paint-breathe 44s ease-in-out infinite alternate;
+      }
+
+      .fog {
+        background:
+          radial-gradient(ellipse 90% 24% at 50% 100%, rgba(180, 210, 220, 0.06), transparent 70%),
+          linear-gradient(90deg, transparent, rgba(200, 220, 230, 0.03), transparent);
+        animation: fog-drift 60s linear infinite alternate;
+      }
+
+      .grain {
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+      }
+
+      .story {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.4rem 8rem;
+      }
+
+      .story-top { margin-bottom: 0; }
+
+      .story a.wordmark {
+        color: #dcdcc4;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .hero { margin: 2.6rem 0 3.4rem; }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        font-weight: 600;
+        font-style: italic;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--cream);
+        text-shadow: 0 0 40px rgba(232, 116, 44, 0.22), 0 0 2px rgba(220, 230, 190, 0.25);
+        margin: 1.8rem 0 0.6rem;
+      }
+
+      .hero time {
+        display: block;
+        color: var(--mute);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .prose {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.28rem;
+        font-weight: 500;
+        line-height: 1.72;
+        color: #e6e4d2;
+      }
+
+      .prose p { margin: 0; }
+      .prose p + p { margin-top: 1.35rem; }
+      .prose em { font-style: italic; color: #c9b27a; }
+      .prose strong { font-weight: 700; color: #f0e4c8; }
+
+      hr.break {
+        border: 0;
+        width: 4.6rem;
+        height: 0.7rem;
+        margin: 3rem auto;
+        background:
+          radial-gradient(circle, rgba(232, 116, 44, 0.95) 0 1.5px, rgba(176, 71, 44, 0.32) 2.5px, transparent 4px) center / 1.55rem 100% repeat-x;
+        filter: drop-shadow(0 0 6px rgba(232, 116, 44, 0.35));
+        opacity: 0.85;
+      }
+      hr.break.lead { margin-bottom: 0; }
+
+      .scene {
+        position: relative;
+        margin: 3rem -0.4rem 3.4rem;
+        min-height: 16rem;
+        border-radius: 0.4rem;
+        overflow: hidden;
+        isolation: isolate;
+        background: #0e120e;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(150, 175, 130, 0.18);
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .scene.tall { min-height: 20rem; height: 20rem; }
+
+      .scene::after, .jar-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 84% 74% at 50% 46%, transparent 56%, rgba(6, 10, 6, 0.6) 100%),
+          repeating-linear-gradient(112deg, rgba(255, 240, 220, 0.018) 0 2px, transparent 2px 7px),
+          repeating-linear-gradient(24deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 5px);
+      }
+
+      .scene > *, .jar-hero > * { position: absolute; }
+
+      .brush { border-radius: 50%; filter: blur(16px); }
+      .stroke { border-radius: 50%; filter: blur(5px); z-index: 25; mix-blend-mode: soft-light; }
+      .stroke.t1 { left: -6%; top: 8%; width: 56%; height: 9%; background: rgba(170, 200, 190, 0.14); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; top: 44%; width: 48%; height: 7%; background: rgba(232, 150, 80, 0.10); transform: rotate(8deg); }
+      .stroke.t3 { left: 16%; bottom: 7%; width: 54%; height: 6%; background: rgba(120, 160, 150, 0.14); transform: rotate(-3deg); }
+
+      .label {
+        left: 0; right: 0; bottom: 4.5%;
+        z-index: 28;
+        text-align: center;
+        font-family: Karla, system-ui, sans-serif;
+        font-size: 0.5rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(244, 234, 214, 0.88);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+
+
+
+      .hero .dek { font-size: 1.15em; line-height: 1.5; opacity: .82; margin: .4em 0 .8em; }
+
+      .jar-hero { position: relative; height: 26rem; margin: 0 -.4rem; border-radius: .5rem; overflow: hidden; isolation: isolate; container-type: size;
+        background: #0e120e; box-shadow: 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(150,175,130,.18); }
+      .scene.jr { container-type: size; background: #0e120e; }
+
+      /* every art element starts with jr- and is absolutely placed; stages centre a fixed-aspect box so 1280 and 390 stay attached */
+      [class*="jr-"] { position: absolute; }
+      .jr-sq { left: calc(50% - min(50cqw, 50cqh)); top: calc(50% - min(50cqw, 50cqh)); width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+      .jr-w  { left: calc(50% - min(50cqw, 100cqh)); top: calc(50% - min(25cqw, 50cqh)); width: min(100cqw, 200cqh); height: min(50cqw, 100cqh); }
+      .jr-h  { left: calc(50% - min(50cqw, 66.6cqh)); top: calc(50% - min(37.5cqw, 50cqh)); width: min(100cqw, 133.3cqh); height: min(75cqw, 100cqh); }
+      .jr-fill { inset: 0; }
+
+      /* ---------- skies and rooms ---------- */
+      .jr-dawn  { inset: 0; background: linear-gradient(180deg, #2c3a34 0%, #55665a 26%, #a8a984 40%, #c5b684 44%, #1a2218 44.1%); }
+      .jr-barnroom { inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(200,150,70,.20), transparent 70%), linear-gradient(180deg, #080a08 0%, #151a14 60%, #1d2218 100%); }
+      .jr-screenbg { inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(111,147,150,.14), transparent 70%), #0c1110; }
+      .jr-room { inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 30%, rgba(246,226,176,.18), transparent 70%), linear-gradient(180deg, #151912, #0d100c); }
+      .jr-table { left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(180deg, #2a2a20, #15170f); box-shadow: 0 -8px 20px rgba(0,0,0,.35); }
+      .jr-brick { inset: 0; background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 7cqh),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 1px, transparent 1px 11cqh),
+        linear-gradient(180deg, #3a3228, #231e18); }
+      .jr-yardbg { inset: 0; background: linear-gradient(180deg, #313a36 0%, #566058 40%, #8a8c72 52%, #2a2e28 52.1%, #1b1e1a 100%); }
+      .jr-gloam { inset: 0; background: linear-gradient(180deg, #4a5650 0%, #8c917a 50%, #bda978 62%, #1a2018 62.1%); }
+      .jr-hedgebg { inset: 0; background: linear-gradient(180deg, #3b4a42 0%, #8e947a 38%, #c4b684 46%, #1d261b 46.1%); }
+
+      @keyframes jr-pulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+      @keyframes jr-sweep { from { left: 18%; } to { left: 98%; } }
+      @keyframes jr-belt { from { transform: translateX(0); } to { transform: translateX(-7cqh); } }
+      @keyframes jr-gull { from { transform: translateX(-3cqh); } to { transform: translateX(3cqh); } }
+      @keyframes jr-creep { from { transform: translateX(-2cqh); } to { transform: translateX(2cqh); } }
+      @keyframes jr-hum { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+      @keyframes paint-breathe { from { filter: hue-rotate(0deg) brightness(1); } to { filter: hue-rotate(5deg) brightness(1.04); } }
+      @keyframes fog-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+
+      /* ---------- hero: the meadow, the barn, the model laid over it ---------- */
+      .jr-sun { left: -14%; top: 18%; width: 66%; height: 46%; border-radius: 50%; background: radial-gradient(ellipse at 50% 60%, rgba(255,214,140,.55), rgba(255,190,110,.12) 55%, transparent 72%); filter: blur(10px); }
+      .jr-ridge { left: 0; right: 0; top: 33%; height: 12%; background: #26352a; clip-path: polygon(0 70%, 12% 40%, 28% 58%, 44% 30%, 60% 52%, 78% 26%, 100% 50%, 100% 100%, 0 100%); }
+      .jr-meadow { --phi: 40deg; left: 0; right: 0; top: 43%; bottom: 0; background: var(--jr-strips); }
+      @container (max-width: 450px) { .jr-meadow { --phi: 30deg; } }
+      .jr-haze { left: 0; right: 0; top: 43%; height: 22%; background: linear-gradient(180deg, rgba(200,190,140,.5), transparent); }
+      .jr-shade { left: 0; right: 0; top: 43%; bottom: 0; background: linear-gradient(180deg, transparent 0%, rgba(8,12,8,.55) 100%); }
+      .jr-brook { left: 0; right: 0; bottom: 0; height: 8%; background: linear-gradient(180deg, #5d7478, #34484c); box-shadow: 0 -4px 10px rgba(0,0,0,.35); }
+      .jr-brook::after { content: ""; position: absolute; left: 10%; right: 10%; top: 28%; height: 14%; background: linear-gradient(90deg, transparent, rgba(220,235,225,.5), transparent); border-radius: 50%; }
+      .jr-barn { background: #0c100c; box-shadow: 0 0 0 1px rgba(120,140,100,.25); }
+      .jr-barnroof { background: #0a0d0a; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+      .jr-door { background: linear-gradient(180deg, #f0c070, #b87a30); box-shadow: 0 0 2.4cqh rgba(240,180,90,.55); }
+      .jr-shelfdots { inset: 8% 6%; background:
+        repeating-linear-gradient(0deg, transparent 0 22%, rgba(10,8,4,.8) 22% 28%),
+        repeating-linear-gradient(90deg, rgba(255,235,190,.7) 0 34%, transparent 34% 50%); mix-blend-mode: multiply; opacity: .75; }
+      .jr-gridover { right: 0; top: 43%; bottom: 0; width: 62%;
+        background:
+          repeating-linear-gradient(0deg, rgba(111,147,150,.55) 0 1px, transparent 1px 7cqh),
+          repeating-linear-gradient(90deg, rgba(111,147,150,.55) 0 1px, transparent 1px 7cqh);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 60%); mask-image: linear-gradient(90deg, transparent 0, #000 60%); }
+      .jr-scanline { top: 43%; bottom: 0; width: .35cqh; left: 80%; background: #e8742c; box-shadow: 0 0 1.6cqh #e8742c; animation: jr-sweep 16s linear infinite alternate; }
+      .jr-mark { width: 3.4cqh; height: 2.2cqh; background: #e8742c; border-radius: .4cqh; box-shadow: 0 0 1.6cqh rgba(232,116,44,.8); }
+      .jr-markring { width: 6cqh; height: 6cqh; border: .35cqh solid #e8742c; border-radius: 50%; animation: jr-pulse 4.6s ease-in-out infinite; }
+      .jr-kn { width: 5.6cqh; height: 3.2cqh; background: #0c100c; border-radius: 50% 50% 20% 20%; }
+      .jr-kn::before { content: ""; position: absolute; left: 14%; top: -62%; width: 40%; height: 70%; background: #0c100c; border-radius: 50%; }
+      .jr-frame { width: 4.6cqh; height: 4.6cqh; border: .3cqh solid #c9d0cc; opacity: .9; }
+
+      /* ---------- shared bits ---------- */
+      .jr-shelfboard { height: 2.2%; background: linear-gradient(180deg, #4b3f2c, #2c2418); box-shadow: 0 .6cqh 1.2cqh rgba(0,0,0,.45); }
+      .jr-jar { width: 6.6%; height: 15%; border-radius: 16% 16% 12% 12% / 10% 10% 8% 8%;
+        background: linear-gradient(90deg, rgba(120,160,150,.35), rgba(220,238,228,.38) 38%, rgba(70,100,96,.4));
+        box-shadow: inset 0 0 0 .25cqh rgba(210,230,220,.35); }
+      .jr-jar::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: 3%; height: 74%; border-radius: 12% 12% 10% 10%; background: linear-gradient(180deg, #4a3a2a, #2e2418); }
+      .jr-jar::after { content: ""; position: absolute; left: 22%; right: 22%; top: -9%; height: 14%; border-radius: 20%; background: linear-gradient(180deg, #c9a24d, #8a6a2c); }
+      .jr-jar b { position: absolute; left: 22%; right: 22%; top: 38%; height: 26%; background: #e6dfc4; border-radius: 8%; box-shadow: 0 0 .5cqh rgba(0,0,0,.4); }
+      .jr-jar.lit { box-shadow: inset 0 0 0 .25cqh rgba(210,230,220,.35), 0 0 1.4cqh rgba(240,190,100,.45); }
+      .jr-person { background: linear-gradient(180deg, #1c2418, #0c100c); border-radius: 40% 40% 12% 12%; box-shadow: 0 0 .6cqh rgba(240,200,120,.28); }
+      .jr-person::before { content: ""; position: absolute; left: 22%; top: -34%; width: 56%; height: 38%; background: #1a2216; border-radius: 50%; box-shadow: 0 0 .6cqh rgba(240,200,120,.28); }
+      .jr-paper { background: linear-gradient(180deg, #ece4c8, #ddd2b0); box-shadow: 0 1cqh 2.4cqh rgba(0,0,0,.45); }
+      .jr-hand { font-family: Caveat, "Cormorant Garamond", cursive; font-weight: 600; color: #2a261c; line-height: 1.12; letter-spacing: .01em; text-transform: none; text-shadow: none; }
+      .jr-ui { font-family: Karla, system-ui, sans-serif; font-variant-numeric: lining-nums; font-weight: 400; text-transform: none; letter-spacing: 0; text-shadow: none; }
+      .jr-seg { height: .7cqh; transform-origin: 0 50%; border-radius: .4cqh; }
+      .jr-whisk { width: .35cqh; background: rgba(200,215,205,.55); }
+      .jr-dot { width: 1.7cqh; height: 1.7cqh; border-radius: 50%; background: #dfe8de; }
+
+      /* ---------- F1 quadrats ---------- */
+      .jr-quad { border: .75cqh solid #b9c2c4; box-shadow: 0 .5cqh 1cqh rgba(0,0,0,.4), inset 0 0 0 .2cqh rgba(40,50,50,.5); }
+      .jr-quad::before, .jr-quad::after { content: ""; position: absolute; width: 22%; height: 22%; background: radial-gradient(circle, #f2f6f4, transparent 70%); top: -14%; left: -14%; }
+      .jr-quad::after { top: auto; left: auto; right: -14%; bottom: -14%; }
+
+      /* ---------- F3 plot eleven ---------- */
+      .jr-ground11 { inset: 0; background: radial-gradient(ellipse 80% 60% at 40% 50%, rgba(120,128,70,.35), transparent 70%), linear-gradient(180deg, #29331f, #171c12); }
+      .jr-clv { width: 9%; height: 9%; background:
+        radial-gradient(ellipse 27% 27% at 28% 68%, #77905a 0 58%, #cdd0a0 72%, transparent 100%),
+        radial-gradient(ellipse 27% 27% at 72% 68%, #77905a 0 58%, #cdd0a0 72%, transparent 100%),
+        radial-gradient(ellipse 27% 27% at 50% 30%, #77905a 0 58%, #cdd0a0 72%, transparent 100%); filter: drop-shadow(0 .3cqh .3cqh rgba(0,0,0,.4)); }
+      .jr-clvhead { width: 2.4%; height: 2.4%; border-radius: 50%; background: #c98a98; box-shadow: 0 0 .8cqh rgba(200,130,150,.4); }
+      .jr-bare { background: radial-gradient(ellipse, #3a2c20 0 60%, transparent 72%); }
+      .jr-rustmoss { background: radial-gradient(circle at 50% 42%, #c85a38 0 30%, #8a3a24 52%, transparent 66%); filter: drop-shadow(0 .3cqh .3cqh rgba(0,0,0,.5)); }
+      .jr-palm { background: linear-gradient(180deg, #b08a70, #7a5a46); border-radius: 18% 18% 34% 34% / 12% 12% 40% 40%; box-shadow: 0 1cqh 2cqh rgba(0,0,0,.55); }
+      .jr-finger { background: linear-gradient(180deg, #b08a70, #8a6a54); border-radius: 40%; }
+
+      /* ---------- F4 the barn meeting ---------- */
+      .jr-bench { height: 3%; background: linear-gradient(180deg, #6a5a3c, #3a3020); box-shadow: 0 1cqh 1.6cqh rgba(0,0,0,.5); }
+      .jr-benchleg { width: 1.6%; background: #30281a; }
+      .jr-printout { background: #f0ecd8; box-shadow: 0 0 2.2cqh rgba(240,230,190,.5); transform: rotate(-4deg); }
+      .jr-glasses { height: .5cqh; background: #cfd6d2; border-radius: .3cqh; }
+      .jr-pigeon { width: 3.4cqh; height: 2cqh; background: #4a5256; border-radius: 50% 50% 40% 40%; }
+
+      /* ---------- F5 / F17 charts ---------- */
+      .jr-chart { background: #0b1013; box-shadow: inset 0 0 0 .3cqh rgba(111,147,150,.35), 0 1cqh 2.4cqh rgba(0,0,0,.45); }
+      .jr-axis { background: rgba(160,185,185,.5); }
+      .jr-gridln { background: rgba(111,147,150,.14); }
+      .jr-model { background: #4f9094; box-shadow: 0 0 1cqh rgba(127,179,182,.4); }
+      .jr-modelfaint { background: #d4d4c2; box-shadow: none; }
+      .jr-tip { background: #161d20; border: .25cqh solid rgba(232,116,44,.85); box-shadow: 0 0 1.6cqh rgba(232,116,44,.25); color: #e8e4d0; }
+
+      /* ---------- F6 the count book ---------- */
+      .jr-book { background: #1a1a14; border-radius: .6cqh; box-shadow: 0 1.4cqh 3cqh rgba(0,0,0,.6); }
+      .jr-page { background: linear-gradient(90deg, #d6ccaa, #e8e0c2 12%, #e8e0c2 88%, #cfc4a2); }
+      .jr-sprout { width: 6%; height: 8%; background:
+        radial-gradient(ellipse 34% 28% at 24% 30%, #4e7a3a 0 90%, transparent 100%),
+        radial-gradient(ellipse 34% 28% at 76% 30%, #4e7a3a 0 90%, transparent 100%),
+        linear-gradient(90deg, transparent 45%, #3a5a2a 45% 55%, transparent 55%) bottom / 100% 62% no-repeat; }
+      .jr-laptop { background: linear-gradient(180deg, #3a4c52, #202c30); border-radius: .8cqh .8cqh 0 0; box-shadow: 0 0 3cqh rgba(111,147,150,.35); }
+      .jr-lamp { border-radius: 50%; background: radial-gradient(circle, rgba(246,226,176,.55), transparent 70%); filter: blur(5px); }
+
+      /* ---------- F7 the portal ---------- */
+      .jr-row { background: rgba(111,147,150,.14); border-radius: .4cqh; }
+      .jr-bar { background: #5a8a70; border-radius: .4cqh; }
+      .jr-ghost { color: #d9d0b0; border-bottom: .3cqh dashed rgba(217,208,176,.7); }
+
+      /* ---------- F8 cores ---------- */
+      .jr-tray { background: linear-gradient(180deg, #59482c, #33291a); border-radius: .8cqh; box-shadow: 0 1.6cqh 3cqh rgba(0,0,0,.55); }
+      .jr-core { border-radius: .8cqh .8cqh 1.2cqh 1.2cqh / .8cqh .8cqh 1.6cqh 1.6cqh; background: linear-gradient(180deg, #6a5238 0%, #5a4430 28%, #4a3828 52%, #3a2c20 78%, #2a2018 100%); box-shadow: inset .5cqh 0 0 rgba(255,235,200,.18), inset -.6cqh 0 0 rgba(0,0,0,.35), 0 .6cqh 1cqh rgba(0,0,0,.5); }
+      .jr-turf { height: 17%; left: -7%; right: -7%; top: -12%; background: linear-gradient(180deg, #7a9a58, #4e6e3a); border-radius: 50% 50% 38% 38% / 70% 70% 50% 50%; box-shadow: 0 .4cqh .8cqh rgba(0,0,0,.4); }
+      .jr-grassblade { width: .5cqh; background: #8aaa62; border-radius: .3cqh; transform-origin: 50% 100%; }
+
+      /* ---------- F9 moss under the lens ---------- */
+      .jr-lens { border-radius: 50%; background: radial-gradient(circle at 50% 50%, #26302a 0%, #151c18 62%, #0a0e0c 100%); box-shadow: 0 0 0 1.6cqh #20272a, 0 0 0 2cqh #5a666a, inset 0 0 3cqh rgba(0,0,0,.7); overflow: hidden; }
+      .jr-star { clip-path: polygon(50% 0, 58% 34%, 92% 14%, 66% 42%, 100% 50%, 66% 58%, 92% 86%, 58% 66%, 50% 100%, 42% 66%, 8% 86%, 34% 58%, 0 50%, 34% 42%, 8% 14%, 42% 34%); }
+      .jr-scope { background: linear-gradient(90deg, #2c3438, #566268 40%, #2a3236); border-radius: 1cqh; box-shadow: 0 1cqh 2cqh rgba(0,0,0,.5); }
+
+      /* ---------- F10 scanner ---------- */
+      .jr-machine { background: linear-gradient(180deg, #50595a, #2c3436); border-radius: 1.4cqh; box-shadow: 0 1.4cqh 3cqh rgba(0,0,0,.5); }
+      .jr-chair { background: linear-gradient(90deg, #3c474a, #5a6668); border-radius: 2cqh 2cqh .6cqh .6cqh; }
+      .jr-arm { height: 1.3cqh; background: linear-gradient(180deg, #8a9698, #50595a); border-radius: .7cqh; transform-origin: 0 50%; }
+      .jr-lightcone { clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(160,230,235,.65), rgba(160,230,235,.05)); animation: jr-hum 3s ease-in-out infinite; }
+      .jr-belt { background: repeating-linear-gradient(90deg, #232a2a 0 6cqh, #2e3636 6cqh 7cqh); border-radius: .8cqh; box-shadow: 0 .8cqh 1.6cqh rgba(0,0,0,.5); overflow: hidden; }
+      .jr-belt i { position: absolute; top: 18%; height: 64%; width: 3.6cqh; border-radius: 16%; background: linear-gradient(90deg, rgba(120,160,150,.55), rgba(220,238,228,.5) 40%, rgba(70,100,96,.55)); }
+      .jr-beltrun { inset: 0; animation: jr-belt 3.4s linear infinite; width: 140%; }
+      .jr-dish { background: #cfd6d2; border-radius: 50%; }
+
+      /* ---------- F11 the yard ---------- */
+      .jr-crate { background: repeating-linear-gradient(0deg, #6a4e2c 0 18%, #4a361e 18% 22%); border: .3cqh solid #3a2a16; box-shadow: 0 .6cqh 1cqh rgba(0,0,0,.45); }
+      .jr-skip { clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+      .jr-skipglass { background: linear-gradient(180deg, #5a8a82, #2f554f); }
+      .jr-skipsoil { background: linear-gradient(180deg, #6a5034, #3a2a1a); }
+      .jr-wall { background: linear-gradient(180deg, #4a4438, #2a2820); }
+      .jr-doorhole { background: linear-gradient(180deg, #1a1a14, #0a0a08); box-shadow: inset 0 0 1.6cqh rgba(240,200,120,.25); }
+
+      /* ---------- F13 / F20 the jar with its label ---------- */
+      .jr-bigjar { border-radius: 8% 8% 6% 6% / 6% 6% 5% 5%; background: linear-gradient(90deg, rgba(120,160,150,.38), rgba(226,240,232,.42) 36%, rgba(70,100,96,.45)); box-shadow: inset 0 0 0 .5cqh rgba(215,232,224,.4), 0 2cqh 3cqh rgba(0,0,0,.5); }
+      .jr-bigsoil { border-radius: 6% 6% 5% 5%; background: linear-gradient(180deg, #54402e, #2c2217); }
+      .jr-bigcork { background: linear-gradient(180deg, #d2ae5a, #8a6a2c); border-radius: 12% 12% 6% 6%; }
+      .jr-string { height: .35cqh; background: #b8a67a; transform-origin: 0 50%; }
+      .jr-cam { width: 8%; height: 8%; border: .5cqh solid rgba(232,116,44,.85); }
+      .jr-cam.tl { border-right: 0; border-bottom: 0; } .jr-cam.tr { border-left: 0; border-bottom: 0; }
+      .jr-cam.bl { border-right: 0; border-top: 0; } .jr-cam.br { border-left: 0; border-top: 0; }
+
+      /* ---------- F14 garage ---------- */
+      .jr-bulb { width: 3.2cqh; height: 4cqh; border-radius: 50%; background: #fff0c0; box-shadow: 0 0 3cqh 1.6cqh rgba(255,226,150,.5); }
+      .jr-glow { border-radius: 50%; background: radial-gradient(circle, rgba(255,226,150,.38), transparent 68%); }
+      .jr-tape { height: 3%; background: #d8cfa0; opacity: .85; }
+      .jr-dehum { background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 .5cqh, transparent .5cqh 2cqh), linear-gradient(180deg, #8f958c, #5a6058); border-radius: .8cqh; box-shadow: 0 1cqh 1.6cqh rgba(0,0,0,.5); }
+      .jr-led { width: 1cqh; height: 1cqh; border-radius: 50%; background: #e8742c; box-shadow: 0 0 1cqh #e8742c; animation: jr-hum 2.4s ease-in-out infinite; }
+      .jr-shoebox { background: linear-gradient(180deg, #8a6a46, #5d4630); box-shadow: 0 .6cqh 1cqh rgba(0,0,0,.5); }
+      .jr-dial { border-radius: 50%; background: radial-gradient(circle, #1c2220 0 58%, #cfd6d0 60% 72%, #50585a 74%); }
+
+      /* ---------- F15 the ploughing ---------- */
+      .jr-furrow { background: linear-gradient(180deg, #4a3624, #2c2014); }
+      .jr-ribbon { height: 2.6%; background: linear-gradient(180deg, #8a6a44 0%, #3a2a1a 60%, #6a4e30 100%); border-radius: 50%; box-shadow: 0 .4cqh .6cqh rgba(0,0,0,.4); }
+      .jr-yellow { background: linear-gradient(180deg, #f0cf4a, #b88e18); border-radius: 1cqh 1cqh .5cqh .5cqh; box-shadow: 0 .8cqh 1.2cqh rgba(0,0,0,.5); animation: jr-creep 9s ease-in-out infinite alternate; }
+      .jr-wheelb { width: 2.4cqh; height: 2.4cqh; border-radius: 50%; background: #14181a; }
+      .jr-mastb { width: .6cqh; background: #cfd4d0; }
+      .jr-gullb { width: 5cqh; height: 2.2cqh; border-top: .55cqh solid #e6e8e0; border-radius: 50% 50% 0 0; animation: jr-gull 7s ease-in-out infinite alternate; }
+      .jr-gate { background: #b8bcb2; height: .5cqh; }
+      .jr-gatepost { width: .9cqh; background: #b8bcb2; }
+
+      /* ---------- F16 roots and nodules ---------- */
+      .jr-soilcut { background: linear-gradient(180deg, #3a2c20, #1e1610); }
+      .jr-turfcut { background: linear-gradient(180deg, #7a9a58, #4a6a36); }
+      .jr-root { background: #e8e4cc; border-radius: .5cqh; transform-origin: 0 50%; opacity: .92; }
+      .jr-nod { border-radius: 50%; background: radial-gradient(circle at 40% 36%, #b8b2a2, #7a7668 60%, #504c42); }
+      .jr-nodpink { border-radius: 50%; background: radial-gradient(circle at 40% 36%, #e8a8b4, #c0707e 62%, #8a4452); box-shadow: 0 0 1.4cqh rgba(220,130,150,.35); }
+      .jr-nodsoft { border-radius: 50% 50% 40% 40%; background: radial-gradient(ellipse at 50% 40%, #9a9686, #5e5a4e 70%); transform: scaleY(.62); }
+
+      /* ---------- F18 hedge margin ---------- */
+      .jr-thorn { border-radius: 50% 50% 30% 30%; background: radial-gradient(circle at 36% 34%, #3e5a36, #1c2c1c 70%); box-shadow: inset 0 -1cqh 2cqh rgba(0,0,0,.4); }
+      .jr-sack { background: #5d4a32; border-radius: .6cqh; }
+      .jr-wheatrow { background: repeating-linear-gradient(90deg, #6a6030 0 .8cqh, #544c26 .8cqh 1.6cqh); }
+      .jr-longgrass { width: .45cqh; background: linear-gradient(180deg, #a8b078, #5a6a3c); border-radius: .3cqh .3cqh 0 0; transform-origin: 50% 100%; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .paint, .fog { animation: none !important; }
+        .jar-hero *, .scene.jr *, .jar-hero *::before, .jar-hero *::after, .scene.jr *::before, .scene.jr *::after { animation: none !important; transition: none !important; }
+        .scene { animation: none !important; opacity: 1; transform: none; }
+        .jr-scanline { left: 62%; }
+      }
+
+      @media (max-width: 600px) {
+        .jar-hero { height: 22rem; }
+        .scene.jr .label, .jar-hero .label { letter-spacing: .12em; font-size: .46rem; }
+      }
+
+      .jr-hscene > .label { position: absolute; }
+
+      .jr-meadow { --jr-strips: conic-gradient(from calc(180deg - var(--phi)) at 50% -40cqh, #6c8450 calc(var(--phi) * 2 * 0 / 22) calc(var(--phi) * 2 * 1 / 22), #7a9058 calc(var(--phi) * 2 * 1 / 22) calc(var(--phi) * 2 * 2 / 22), #a9b39a calc(var(--phi) * 2 * 2 / 22) calc(var(--phi) * 2 * 3 / 22), #5f7a48 calc(var(--phi) * 2 * 3 / 22) calc(var(--phi) * 2 * 4 / 22), #6c8a52 calc(var(--phi) * 2 * 4 / 22) calc(var(--phi) * 2 * 5 / 22), #78905a calc(var(--phi) * 2 * 5 / 22) calc(var(--phi) * 2 * 6 / 22), #587044 calc(var(--phi) * 2 * 6 / 22) calc(var(--phi) * 2 * 7 / 22), #6a824c calc(var(--phi) * 2 * 7 / 22) calc(var(--phi) * 2 * 8 / 22), #233e27 calc(var(--phi) * 2 * 8 / 22) calc(var(--phi) * 2 * 9 / 22), #7a8e56 calc(var(--phi) * 2 * 9 / 22) calc(var(--phi) * 2 * 10 / 22), #98a066 calc(var(--phi) * 2 * 10 / 22) calc(var(--phi) * 2 * 11 / 22), #6e8650 calc(var(--phi) * 2 * 11 / 22) calc(var(--phi) * 2 * 12 / 22), #5c7646 calc(var(--phi) * 2 * 12 / 22) calc(var(--phi) * 2 * 13 / 22), #7c9258 calc(var(--phi) * 2 * 13 / 22) calc(var(--phi) * 2 * 14 / 22), #688050 calc(var(--phi) * 2 * 14 / 22) calc(var(--phi) * 2 * 15 / 22), #74885a calc(var(--phi) * 2 * 15 / 22) calc(var(--phi) * 2 * 16 / 22), #60784a calc(var(--phi) * 2 * 16 / 22) calc(var(--phi) * 2 * 17 / 22), #82965c calc(var(--phi) * 2 * 17 / 22) calc(var(--phi) * 2 * 18 / 22), #5e7848 calc(var(--phi) * 2 * 18 / 22) calc(var(--phi) * 2 * 19 / 22), #6f8654 calc(var(--phi) * 2 * 19 / 22) calc(var(--phi) * 2 * 20 / 22), #7a9058 calc(var(--phi) * 2 * 20 / 22) calc(var(--phi) * 2 * 21 / 22), #5a7248 calc(var(--phi) * 2 * 21 / 22) calc(var(--phi) * 2 * 22 / 22)); }
+      .jr-hscene { --phi: atan2(54cqw, 97cqh); inset: 0; }
+    </style>
+  </head>
+  <body class="story-page">
+    <div class="paint" aria-hidden="true"></div>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <article class="story">
+      <header class="site-header story-top">
+        <a class="wordmark" href="/">Ben Miller</a>
+      </header>
+
+      <header class="hero">
+        <div class="jar-hero" aria-hidden="true">
+         <div class="jr-hscene">
+          <div class="jr-dawn"></div>
+          <div class="jr-sun"></div>
+          <div class="jr-ridge"></div>
+          <div class="jr-barn" style="left:calc(50cqw + 16cqh);top:27cqh;width:24cqh;height:15cqh;"><div class="jr-shelfdots"></div></div>
+          <div class="jr-barnroof" style="left:calc(50cqw + 14cqh);top:20cqh;width:28cqh;height:8cqh;"></div>
+          <div class="jr-door" style="left:calc(50cqw + 22cqh);top:32cqh;width:8cqh;height:10cqh;"><div class="jr-shelfdots"></div></div>
+          <div class="jr-meadow"></div>
+          <div class="jr-haze"></div>
+          <div class="jr-shade"></div>
+          <div class="jr-brook"></div>
+          <div class="jr-gridover"></div>
+          <div class="jr-scanline"></div>
+          <div class="jr-markring" style="left:calc(calc(50cqw - tan(calc(var(--phi) * -0.04545)) * 63.0cqh) - 3.00cqh);top:calc(66cqh - 3.00cqh);"></div>
+          <div class="jr-mark" style="left:calc(calc(50cqw - tan(calc(var(--phi) * -0.04545)) * 63.0cqh) - 1.70cqh);top:calc(66cqh - 1.10cqh);"></div>
+          <div class="jr-kn" style="left:calc(calc(50cqw - tan(calc(var(--phi) * -0.68182)) * 83.0cqh) - 2.80cqh);top:calc(86cqh - 1.60cqh);"></div>
+          <div class="jr-kn" style="left:calc(calc(50cqw - tan(calc(var(--phi) * -0.86364)) * 85.0cqh) - 2.80cqh);top:calc(88cqh - 1.60cqh);transform:scaleX(-1);"></div>
+          <div class="jr-frame" style="left:calc(calc(50cqw - tan(calc(var(--phi) * -0.77273)) * 84.0cqh) - 2.30cqh);top:calc(87cqh - 2.30cqh);"></div>
+          <div class="label">twenty-two strips running down the slope towards the brook</div>
+         </div>
+        </div>
+        <h1>The jar kept the meadow</h1>
+        <p class="dek">When a research funding AI decides a simulator can predict a 163-year-old Lancashire hay meadow better than the people who count it, the station's archive technician has one summer to show that the clover on plot eleven really is dying, and a garage to keep her grandfather's soil jars in.</p>
+        <time datetime="2026-12-07">7 December 2026</time>
+      </header>
+
+      <div class="prose">
+        <p>Count day was the second Tuesday in June, and it had been the second Tuesday in June for longer than anyone at Lathom could prove, because the notebooks before 1902 only gave the month. Pauline Hesketh liked that. She liked that there was a gap at the bottom of the record where people had simply known when to go out, and gone.</p>
+        <p>She was at the field gate by half six with the quadrats in the boot, twelve of them, half-metre squares of galvanised wire that her grandfather had welded in the shed behind the station in 1951 and that nobody had ever seen a reason to replace. The meadow lay below her in the long light coming over from Parbold, twenty-two strips running down the slope towards the brook, each one a little different in colour if you knew how to look. Plot three, which had never been given anything at all since 1871, was thin and silvery and full of quaking-grass. Plot nine, which had been given nitrogen every spring for a hundred and sixty-three years, stood up tall and dark and almost nothing but cocksfoot. Between them ran all the other strips, limed and unlimed, potash and no potash, the old landowner's questions about what feeds a field still being asked every year in the same order, by people who had mostly never met the people who'd asked them before.</p>
+      </div>
+
+      <figure class="scene tall jr jrf1" aria-hidden="true">
+        <div class="jr-fill" style="background:linear-gradient(90deg, #6c8450 0.00% 4.55%, #7a9058 4.55% 9.09%, #a9b39a 9.09% 13.64%, #5f7a48 13.64% 18.18%, #6c8a52 18.18% 22.73%, #78905a 22.73% 27.27%, #587044 27.27% 31.82%, #6a824c 31.82% 36.36%, #233e27 36.36% 40.91%, #7a8e56 40.91% 45.45%, #98a066 45.45% 50.00%, #6e8650 50.00% 54.55%, #5c7646 54.55% 59.09%, #7c9258 59.09% 63.64%, #688050 63.64% 68.18%, #74885a 68.18% 72.73%, #60784a 72.73% 77.27%, #82965c 77.27% 81.82%, #5e7848 81.82% 86.36%, #6f8654 86.36% 90.91%, #7a9058 90.91% 95.45%, #5a7248 95.45% 100.00%);"></div>
+        <div class="jr-fill" style="background:linear-gradient(180deg,rgba(255,240,190,.18),rgba(0,0,0,.4));"></div>
+        <div class="jr-sq"><div class="jr-quad" style="left:7.00%;top:8.00%;width:17.00%;height:17.00%;transform:rotate(-5.1deg);"></div><div class="jr-quad" style="left:29.50%;top:8.00%;width:17.00%;height:17.00%;transform:rotate(4.9deg);"></div><div class="jr-quad" style="left:52.00%;top:8.00%;width:17.00%;height:17.00%;transform:rotate(3.7deg);"></div><div class="jr-quad" style="left:74.50%;top:8.00%;width:17.00%;height:17.00%;transform:rotate(-3.4deg);"></div><div class="jr-quad" style="left:7.00%;top:33.50%;width:17.00%;height:17.00%;transform:rotate(-0.1deg);"></div><div class="jr-quad" style="left:29.50%;top:33.50%;width:17.00%;height:17.00%;transform:rotate(-0.7deg);"></div><div class="jr-quad" style="left:52.00%;top:33.50%;width:17.00%;height:17.00%;transform:rotate(2.1deg);"></div><div class="jr-quad" style="left:74.50%;top:33.50%;width:17.00%;height:17.00%;transform:rotate(4.0deg);"></div><div class="jr-quad" style="left:7.00%;top:59.00%;width:17.00%;height:17.00%;transform:rotate(-5.7deg);"></div><div class="jr-quad" style="left:29.50%;top:59.00%;width:17.00%;height:17.00%;transform:rotate(-6.6deg);"></div><div class="jr-quad" style="left:52.00%;top:59.00%;width:17.00%;height:17.00%;transform:rotate(4.7deg);"></div><div class="jr-quad" style="left:74.50%;top:59.00%;width:17.00%;height:17.00%;transform:rotate(-0.9deg);"></div></div>
+        <div class="label">half-metre squares of galvanised wire</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Dennis Shaw's car came down the lane at twenty to seven, which was early for him. He got out slowly and stood for a moment with one hand on the roof, the way he did now, and then he took his hat from the back seat and his hand lens on its bootlace and came over.</p>
+        <p>"Dew's off three already," he said. "We'll start there."</p>
+        <p>He was eighty-one. He had done the June count at Lathom every year since 1979, first as a postgraduate who'd been told it would be good for him, then as the botanist at Ormskirk who came over on his day off, then as the retired man who came because it was the second Tuesday in June. He could name every grass on the meadow from twenty feet by the way it moved. He said the trick was not to look for the plants you expected but to sit still until the ones you didn't expect gave themselves away.</p>
+        <p>They knelt on plot three with the first quadrat between them. Pauline wrote. Dennis called the names in the order his eye found them, which was not the order on the sheet, and she had long ago stopped minding.</p>
+        <p>"Briza. Anthoxanthum. Lotus. Plantago lanceolata. Leontodon, that's hispidus, look at the hairs. Rhinanthus. Agrostis capillaris. Luzula. Little bit of Trifolium pratense coming in at the corner, there. Achillea."</p>
+        <p>She wrote them down and the percentages after them when he gave them, and the sun came properly over the hedge and lit up the yellow rattle so it looked like someone had spilled something. A skylark went up off plot five. Behind them, at the top of the field, the station's old stone barn sat with its doors open, and inside it, on shelves that went up into the dark, there were three hundred and eleven thousand glass jars of soil.</p>
+        <p>People who came to Lathom for the first time always wanted to see the jars. They didn't mind the meadow so much, because a meadow is a meadow, but the Long Room did something to them. Every jar was the same squat shape, a pound of dried soil under a cork and a wax seal, with a paper label tied round the neck, and every label said which plot and which depth and which year. They began in 1871 with Josiah Pye's own handwriting, very upright, and they went on through the hands of the men and then the women who'd come after him, and in among them, for twenty-six years from 1931, there was a looping, careful hand that Pauline would have known anywhere, because it had signed her birthday cards until she was nine.</p>
+      </div>
+
+      <figure class="scene tall jr jrf2" aria-hidden="true">
+        <div class="jr-barnroom"></div>
+        <div class="jr-w"><div class="jr-shelfboard" style="left:3.0%;width:96.3%;top:27.0%;"></div><div class="jr-jar" style="left:4.00%;top:11.47%;width:6.6%;height:15.53%;"><b></b></div><div class="jr-jar" style="left:11.90%;top:12.82%;width:6.6%;height:14.18%;"><b></b></div><div class="jr-jar" style="left:19.80%;top:11.65%;width:6.6%;height:15.35%;"><b></b></div><div class="jr-jar" style="left:27.70%;top:11.90%;width:6.6%;height:15.10%;"><b></b></div><div class="jr-jar" style="left:35.60%;top:11.99%;width:6.6%;height:15.01%;"><b></b></div><div class="jr-jar" style="left:43.50%;top:12.03%;width:6.6%;height:14.97%;"><b></b></div><div class="jr-jar" style="left:51.40%;top:12.25%;width:6.6%;height:14.75%;"><b></b></div><div class="jr-jar" style="left:59.30%;top:11.82%;width:6.6%;height:15.18%;"><b></b></div><div class="jr-jar" style="left:67.20%;top:11.48%;width:6.6%;height:15.52%;"><b></b></div><div class="jr-jar" style="left:75.10%;top:12.23%;width:6.6%;height:14.77%;"><b></b></div><div class="jr-jar lit" style="left:83.00%;top:12.85%;width:6.6%;height:14.15%;"><b></b></div><div class="jr-jar" style="left:90.90%;top:12.20%;width:6.6%;height:14.80%;"><b></b></div><div class="jr-shelfboard" style="left:3.0%;width:96.3%;top:47.0%;"></div><div class="jr-jar" style="left:4.00%;top:32.33%;width:6.6%;height:14.67%;"><b></b></div><div class="jr-jar" style="left:11.90%;top:32.11%;width:6.6%;height:14.89%;"><b></b></div><div class="jr-jar lit" style="left:19.80%;top:32.55%;width:6.6%;height:14.45%;"><b></b></div><div class="jr-jar" style="left:27.70%;top:32.41%;width:6.6%;height:14.59%;"><b></b></div><div class="jr-jar" style="left:35.60%;top:32.13%;width:6.6%;height:14.87%;"><b></b></div><div class="jr-jar" style="left:43.50%;top:31.89%;width:6.6%;height:15.11%;"><b></b></div><div class="jr-jar" style="left:51.40%;top:31.56%;width:6.6%;height:15.44%;"><b></b></div><div class="jr-jar" style="left:59.30%;top:31.80%;width:6.6%;height:15.20%;"><b></b></div><div class="jr-jar" style="left:67.20%;top:31.76%;width:6.6%;height:15.24%;"><b></b></div><div class="jr-jar" style="left:75.10%;top:32.37%;width:6.6%;height:14.63%;"><b></b></div><div class="jr-jar" style="left:83.00%;top:31.46%;width:6.6%;height:15.54%;"><b></b></div><div class="jr-jar" style="left:90.90%;top:31.77%;width:6.6%;height:15.23%;"><b></b></div><div class="jr-shelfboard" style="left:3.0%;width:96.3%;top:67.0%;"></div><div class="jr-jar" style="left:4.00%;top:52.21%;width:6.6%;height:14.79%;"><b></b></div><div class="jr-jar" style="left:11.90%;top:52.16%;width:6.6%;height:14.84%;"><b></b></div><div class="jr-jar" style="left:19.80%;top:52.15%;width:6.6%;height:14.85%;"><b></b></div><div class="jr-jar" style="left:27.70%;top:52.37%;width:6.6%;height:14.63%;"><b></b></div><div class="jr-jar" style="left:35.60%;top:51.55%;width:6.6%;height:15.45%;"><b></b></div><div class="jr-jar" style="left:43.50%;top:52.05%;width:6.6%;height:14.95%;"><b></b></div><div class="jr-jar" style="left:51.40%;top:51.81%;width:6.6%;height:15.19%;"><b></b></div><div class="jr-jar" style="left:59.30%;top:52.57%;width:6.6%;height:14.43%;"><b></b></div><div class="jr-jar" style="left:67.20%;top:51.85%;width:6.6%;height:15.15%;"><b></b></div><div class="jr-jar" style="left:75.10%;top:51.54%;width:6.6%;height:15.46%;"><b></b></div><div class="jr-jar" style="left:83.00%;top:51.53%;width:6.6%;height:15.47%;"><b></b></div><div class="jr-jar" style="left:90.90%;top:51.46%;width:6.6%;height:15.54%;"><b></b></div><div class="jr-shelfboard" style="left:3.0%;width:96.3%;top:87.0%;"></div><div class="jr-jar" style="left:4.00%;top:72.14%;width:6.6%;height:14.86%;"><b></b></div><div class="jr-jar" style="left:11.90%;top:71.92%;width:6.6%;height:15.08%;"><b></b></div><div class="jr-jar" style="left:19.80%;top:72.43%;width:6.6%;height:14.57%;"><b></b></div><div class="jr-jar" style="left:27.70%;top:72.13%;width:6.6%;height:14.87%;"><b></b></div><div class="jr-jar" style="left:35.60%;top:71.97%;width:6.6%;height:15.03%;"><b></b></div><div class="jr-jar" style="left:43.50%;top:71.67%;width:6.6%;height:15.33%;"><b></b></div><div class="jr-jar" style="left:51.40%;top:71.54%;width:6.6%;height:15.46%;"><b></b></div><div class="jr-jar lit" style="left:59.30%;top:71.78%;width:6.6%;height:15.22%;"><b></b></div><div class="jr-jar" style="left:67.20%;top:71.92%;width:6.6%;height:15.08%;"><b></b></div><div class="jr-jar" style="left:75.10%;top:72.56%;width:6.6%;height:14.44%;"><b></b></div><div class="jr-jar" style="left:83.00%;top:72.74%;width:6.6%;height:14.26%;"><b></b></div><div class="jr-jar" style="left:90.90%;top:71.62%;width:6.6%;height:15.38%;"><b></b></div><div class="jr-fill" style="background:linear-gradient(180deg,#050705 0%,rgba(5,7,5,.82) 22%,rgba(5,7,5,.2) 70%,transparent 100%);"></div><div class="jr-fill" style="background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 22%,transparent 78%,rgba(0,0,0,.55));"></div></div>
+        <div class="label">a pound of dried soil under a cork and a wax seal</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Tom Hesketh had come to Lathom at fourteen to scare crows. He'd stayed to dig the soil cores and dry them on the barn floor and fill the jars, and he'd written the labels in fountain pen with his tongue between his teeth, and when the old director asked him in 1946 whether he'd like to go to college he'd said he would rather not, thank you, because somebody had to do the jars. Pauline had come in 1996 as a lab assistant on a short contract that kept getting renewed. Nobody had ever planned that she should end up in charge of the Long Room. It had just turned out that she was the one who noticed when the wax was going.</p>
+        <p>By eleven they had done eight plots and Dennis needed to sit. She got the flask out and they sat on the bench by the brook that had a little brass plate on it for Margaret Ellison, director from 1972 to 1994, who'd started the pH series. Dennis drank his tea without talking. Then he said, "Eleven's going to be odd."</p>
+        <p>"Odd how?"</p>
+        <p>"I came down on Sunday to have a look. I like to see it before. The clover's not right."</p>
+        <p>Plot eleven was one of the limed, unmanured strips, and it had always been the best for clover. The red clover and the bird's-foot trefoil had held it together through the drought of 1976 and the wet summers in the twenties and the heat of 2031. Pauline had a photograph of herself at nine in a cardigan, crouching on plot eleven with her grandfather's hand on her shoulder, and the clover in it came up past her knees.</p>
+        <p>"Not right how?"</p>
+        <p>"Go and look," Dennis said. "I'll finish this."</p>
+        <p>She walked across. From the edge of plot eleven it looked fine, green and busy and full of bees. It was only when she got down on her knees that she saw the clover leaves were small and pale at the edges, and the heads were few, and there were patches between the grass where nothing much was growing at all except a fine reddish moss she didn't know. She put her hand flat on the ground. It felt the same as it always had. She looked up the slope at the barn.</p>
+      </div>
+
+      <figure class="scene tall jr jrf3" aria-hidden="true">
+        <div class="jr-ground11"></div>
+        <div class="jr-sq"><div class="jr-fill" style="background:linear-gradient(90deg,rgba(20,24,12,.8),transparent 30%);"></div><div class="jr-clv" style="left:47.4%;top:45.2%;transform:rotate(133deg) scale(0.91);opacity:0.93;"></div><div class="jr-clv" style="left:39.1%;top:6.9%;transform:rotate(301deg) scale(0.79);opacity:0.85;"></div><div class="jr-clv" style="left:83.8%;top:39.9%;transform:rotate(301deg) scale(0.87);opacity:0.93;"></div><div class="jr-clv" style="left:43.2%;top:51.7%;transform:rotate(312deg) scale(0.88);opacity:0.95;"></div><div class="jr-clv" style="left:68.2%;top:10.6%;transform:rotate(273deg) scale(0.91);opacity:0.86;"></div><div class="jr-clv" style="left:37.5%;top:68.3%;transform:rotate(170deg) scale(0.95);opacity:0.98;"></div><div class="jr-clv" style="left:70.3%;top:72.3%;transform:rotate(142deg) scale(0.98);opacity:0.89;"></div><div class="jr-clv" style="left:80.9%;top:69.3%;transform:rotate(35deg) scale(0.75);opacity:0.84;"></div><div class="jr-clv" style="left:82.3%;top:37.4%;transform:rotate(226deg) scale(0.81);opacity:0.90;"></div><div class="jr-clv" style="left:54.5%;top:31.3%;transform:rotate(211deg) scale(0.90);opacity:0.98;"></div><div class="jr-clv" style="left:68.7%;top:72.9%;transform:rotate(308deg) scale(1.05);opacity:0.93;"></div><div class="jr-clv" style="left:43.8%;top:68.0%;transform:rotate(347deg) scale(1.02);opacity:0.91;"></div><div class="jr-clv" style="left:70.3%;top:21.2%;transform:rotate(299deg) scale(0.90);opacity:0.86;"></div><div class="jr-clv" style="left:39.0%;top:67.5%;transform:rotate(356deg) scale(0.73);opacity:0.96;"></div><div class="jr-clv" style="left:55.7%;top:16.9%;transform:rotate(106deg) scale(0.97);opacity:0.97;"></div><div class="jr-clvhead" style="left:42.0%;top:51.0%;"></div><div class="jr-clvhead" style="left:42.1%;top:58.3%;"></div><div class="jr-clvhead" style="left:55.2%;top:69.7%;"></div><div class="jr-clvhead" style="left:85.1%;top:43.4%;"></div><div class="jr-bare" style="left:39.00%;top:15.00%;width:15.00%;height:11.00%;"></div><div class="jr-rustmoss" style="left:43.00%;top:17.43%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:44.35%;top:18.30%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:47.46%;top:17.09%;width:4.20%;height:4.20%;"></div><div class="jr-bare" style="left:55.00%;top:41.00%;width:15.00%;height:11.00%;"></div><div class="jr-rustmoss" style="left:57.82%;top:44.33%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:60.51%;top:42.63%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:65.14%;top:43.44%;width:4.20%;height:4.20%;"></div><div class="jr-bare" style="left:65.00%;top:13.00%;width:15.00%;height:11.00%;"></div><div class="jr-rustmoss" style="left:68.92%;top:17.19%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:70.96%;top:15.88%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:74.44%;top:16.43%;width:4.20%;height:4.20%;"></div><div class="jr-bare" style="left:45.00%;top:65.00%;width:15.00%;height:11.00%;"></div><div class="jr-rustmoss" style="left:48.19%;top:68.18%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:51.44%;top:69.32%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:54.41%;top:67.79%;width:4.20%;height:4.20%;"></div><div class="jr-bare" style="left:73.00%;top:55.00%;width:15.00%;height:11.00%;"></div><div class="jr-rustmoss" style="left:76.44%;top:57.21%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:78.80%;top:59.43%;width:4.20%;height:4.20%;"></div><div class="jr-rustmoss" style="left:82.44%;top:58.15%;width:4.20%;height:4.20%;"></div><div class="jr-handwrap" style="left:-6%;top:42%;width:46%;height:46%;transform:rotate(-16deg);"><div class="jr-palm" style="left:0.00%;top:28.00%;width:44.00%;height:44.00%;"></div><div class="jr-finger" style="left:40.00%;top:26.00%;width:42.00%;height:8.50%;"></div><div class="jr-finger" style="left:40.00%;top:38.00%;width:50.00%;height:8.50%;"></div><div class="jr-finger" style="left:40.00%;top:50.00%;width:46.00%;height:8.50%;"></div><div class="jr-finger" style="left:40.00%;top:62.00%;width:36.00%;height:8.50%;"></div><div class="jr-finger" style="left:26.00%;top:14.00%;width:30.00%;height:9.00%;transform:rotate(-30deg);"></div></div></div>
+        <div class="label">a fine reddish moss she didn't know</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Her phone buzzed in her pocket. She didn't look at it. She went back for the quadrats, and she and Dennis did plot eleven properly, five squares, every one written down, and the clover came in at six per cent where it had been thirty-one the summer before. Dennis didn't say anything about it. He just called the names, slower than usual, and once or twice he made her wait while he went down close with the lens.</p>
+        <p>It wasn't until she got back to the car at three that she read the message. It was from Martin Crane, the director, and it had gone to all eleven staff.</p>
+        <p><em>Everyone, the Research Council's allocation review for 2035–2040 has come through on the Long Meadow. I'd like us to meet tomorrow at ten in the barn. I'm sorry to do this on count day. Martin.</em></p>
+        <p>They met in the barn because the barn was where Lathom had always met about things that mattered, and because the seminar room in the new block had a screen that Martin didn't want to use. He stood by the bottom of the Long Room shelves with his reading glasses pushed up on his head and a printout in his hand, which was itself a kind of signal, and the other ten of them sat on the old sorting benches and waited.</p>
+      </div>
+
+      <figure class="scene tall jr jrf4" aria-hidden="true">
+        <div class="jr-barnroom"></div>
+        <div class="jr-w"><div class="jr-fill" style="background:radial-gradient(ellipse 60% 50% at 55% 30%,rgba(240,190,100,.40),transparent 72%);"></div><div class="jr-shelfdots" style="left:0;right:0;top:4%;height:34%;opacity:.55;"></div><div class="jr-bench" style="left:30.00%;top:58.00%;width:60.00%;height:3.00%;"></div><div class="jr-bench" style="left:26.00%;top:86.00%;width:68.00%;height:3.40%;"></div><div class="jr-person" style="left:37.00%;top:41.00%;width:6.60%;height:17.00%;"></div><div class="jr-person" style="left:33.00%;top:66.00%;width:7.40%;height:20.00%;"></div><div class="jr-person" style="left:47.60%;top:41.00%;width:6.60%;height:17.00%;"></div><div class="jr-person" style="left:44.40%;top:66.00%;width:7.40%;height:20.00%;"></div><div class="jr-person" style="left:58.20%;top:41.00%;width:6.60%;height:17.00%;"></div><div class="jr-person" style="left:55.80%;top:66.00%;width:7.40%;height:20.00%;"></div><div class="jr-person" style="left:68.80%;top:41.00%;width:6.60%;height:17.00%;"></div><div class="jr-person" style="left:67.20%;top:66.00%;width:7.40%;height:20.00%;"></div><div class="jr-person" style="left:79.40%;top:41.00%;width:6.60%;height:17.00%;"></div><div class="jr-person" style="left:78.60%;top:66.00%;width:7.40%;height:20.00%;"></div><div class="jr-person" style="left:10.00%;top:40.00%;width:8.60%;height:46.00%;"></div><div class="jr-glasses" style="left:11.40%;top:30.00%;width:5.60%;height:0.60%;"></div><div class="jr-printout" style="left:15.40%;top:52.00%;width:6.00%;height:10.00%;"></div><div class="jr-pigeon" style="left:70%;top:9%;"></div><div class="jr-shelfboard" style="left:55%;width:40%;top:13%;"></div></div>
+        <div class="label">sat on the old sorting benches and waited</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"I'm going to read you the summary first," he said, "because I'd rather you heard it in its own words than mine."</p>
+        <p>He read it. It was not long. The Research Council had, since 2031, used a model called Quorum to help it decide how to divide the national science budget, and for the 2035 round Quorum had been asked to look not only at new proposals but at the long-running programmes too, the observatories and the archives and the slow experiments that had been funded for so long that nobody had thought to ask about them. It had looked at the Long Meadow. It had found that the meadow's yearly measurements, its species counts and soil chemistry and hay weights, could now be predicted by Sward, the grassland simulator the Council had paid for in 2029, with a median error smaller than the measurement error of the counts themselves. The expected information gained from carrying on, Quorum said, was low relative to cost. It recommended that physical measurement on the meadow be ended at the close of the 2034 season, that the record be continued as a modelled series, and that the plots be released for higher-value use. It recommended that the soil archive be fully digitised by spectral scan and the physical samples disposed of, with storage savings estimated at forty-one thousand pounds a year.</p>
+      </div>
+
+      <figure class="scene tall jr jrf5" aria-hidden="true">
+        <div class="jr-screenbg"></div>
+        <div class="jr-sq"><div class="jr-chart" style="left:6.00%;top:6.00%;width:88.00%;height:78.00%;"></div><div class="jr-gridln" style="left:12%;width:80%;top:20%;height:.3cqh;"></div><div class="jr-gridln" style="left:12%;width:80%;top:34%;height:.3cqh;"></div><div class="jr-gridln" style="left:12%;width:80%;top:48%;height:.3cqh;"></div><div class="jr-gridln" style="left:12%;width:80%;top:62%;height:.3cqh;"></div><div class="jr-gridln" style="left:12%;width:80%;top:74%;height:.3cqh;"></div><div class="jr-axis" style="left:12%;top:12%;width:.4cqh;height:66%;"></div><div class="jr-axis" style="left:12%;top:77.6%;width:80%;height:.4cqh;"></div><div class="jr-seg jr-model" style="left:14.00%;top:48.02%;width:3.01%;transform:rotate(32.68deg);"></div><div class="jr-seg jr-model" style="left:16.53%;top:49.64%;width:2.54%;transform:rotate(3.08deg);"></div><div class="jr-seg jr-model" style="left:19.07%;top:49.78%;width:2.71%;transform:rotate(-20.58deg);"></div><div class="jr-seg jr-model" style="left:21.60%;top:48.83%;width:2.79%;transform:rotate(-24.72deg);"></div><div class="jr-seg jr-model" style="left:24.13%;top:47.66%;width:2.60%;transform:rotate(-12.67deg);"></div><div class="jr-seg jr-model" style="left:26.67%;top:47.09%;width:2.55%;transform:rotate(6.78deg);"></div><div class="jr-seg jr-model" style="left:29.20%;top:47.40%;width:2.65%;transform:rotate(16.74deg);"></div><div class="jr-seg jr-model" style="left:31.73%;top:48.16%;width:2.56%;transform:rotate(8.75deg);"></div><div class="jr-seg jr-model" style="left:34.27%;top:48.55%;width:2.63%;transform:rotate(-15.83deg);"></div><div class="jr-seg jr-model" style="left:36.80%;top:47.83%;width:3.22%;transform:rotate(-38.07deg);"></div><div class="jr-seg jr-model" style="left:39.33%;top:45.85%;width:3.68%;transform:rotate(-46.48deg);"></div><div class="jr-seg jr-model" style="left:41.87%;top:43.18%;width:3.41%;transform:rotate(-42.03deg);"></div><div class="jr-seg jr-model" style="left:44.40%;top:40.89%;width:2.68%;transform:rotate(-19.32deg);"></div><div class="jr-seg jr-model" style="left:46.93%;top:40.01%;width:2.70%;transform:rotate(20.20deg);"></div><div class="jr-seg jr-model" style="left:49.47%;top:40.94%;width:3.46%;transform:rotate(43.00deg);"></div><div class="jr-seg jr-model" style="left:52.00%;top:43.30%;width:3.77%;transform:rotate(47.75deg);"></div><div class="jr-seg jr-model" style="left:54.53%;top:46.09%;width:3.30%;transform:rotate(39.89deg);"></div><div class="jr-seg jr-model" style="left:57.07%;top:48.21%;width:2.66%;transform:rotate(17.64deg);"></div><div class="jr-seg jr-model" style="left:59.60%;top:49.01%;width:2.57%;transform:rotate(-9.02deg);"></div><div class="jr-seg jr-model" style="left:62.13%;top:48.61%;width:2.69%;transform:rotate(-19.42deg);"></div><div class="jr-seg jr-model" style="left:64.67%;top:47.72%;width:2.59%;transform:rotate(-11.65deg);"></div><div class="jr-seg jr-model" style="left:67.20%;top:47.20%;width:2.55%;transform:rotate(7.34deg);"></div><div class="jr-seg jr-model" style="left:69.73%;top:47.52%;width:2.71%;transform:rotate(21.07deg);"></div><div class="jr-seg jr-model" style="left:72.27%;top:48.50%;width:2.68%;transform:rotate(18.82deg);"></div><div class="jr-seg jr-model" style="left:74.80%;top:49.36%;width:2.54%;transform:rotate(-2.69deg);"></div><div class="jr-seg jr-model" style="left:77.33%;top:49.24%;width:2.97%;transform:rotate(-31.31deg);"></div><div class="jr-seg jr-model" style="left:79.87%;top:47.70%;width:3.67%;transform:rotate(-46.39deg);"></div><div class="jr-seg jr-model" style="left:82.40%;top:45.04%;width:3.80%;transform:rotate(-48.12deg);"></div><div class="jr-seg jr-model" style="left:84.93%;top:42.22%;width:3.14%;transform:rotate(-36.20deg);"></div><div class="jr-seg jr-model" style="left:87.47%;top:40.36%;width:2.54%;transform:rotate(-3.06deg);"></div><div class="jr-whisk" style="left:16.53%;top:40.64%;height:18%;"></div><div class="jr-dot" style="left:calc(16.53% - .85cqh);top:calc(53.21% - .85cqh);"></div><div class="jr-whisk" style="left:21.60%;top:39.83%;height:18%;"></div><div class="jr-dot" style="left:calc(21.60% - .85cqh);top:calc(50.69% - .85cqh);"></div><div class="jr-whisk" style="left:26.67%;top:38.09%;height:18%;"></div><div class="jr-dot" style="left:calc(26.67% - .85cqh);top:calc(45.67% - .85cqh);"></div><div class="jr-whisk" style="left:31.73%;top:39.16%;height:18%;"></div><div class="jr-dot" style="left:calc(31.73% - .85cqh);top:calc(50.67% - .85cqh);"></div><div class="jr-whisk" style="left:36.80%;top:38.83%;height:18%;"></div><div class="jr-dot" style="left:calc(36.80% - .85cqh);top:calc(46.18% - .85cqh);"></div><div class="jr-whisk" style="left:41.87%;top:34.18%;height:18%;"></div><div class="jr-dot" style="left:calc(41.87% - .85cqh);top:calc(42.98% - .85cqh);"></div><div class="jr-whisk" style="left:46.93%;top:31.01%;height:18%;"></div><div class="jr-dot" style="left:calc(46.93% - .85cqh);top:calc(41.28% - .85cqh);"></div><div class="jr-whisk" style="left:52.00%;top:34.30%;height:18%;"></div><div class="jr-dot" style="left:calc(52.00% - .85cqh);top:calc(45.86% - .85cqh);"></div><div class="jr-whisk" style="left:57.07%;top:39.21%;height:18%;"></div><div class="jr-dot" style="left:calc(57.07% - .85cqh);top:calc(44.02% - .85cqh);"></div><div class="jr-whisk" style="left:62.13%;top:39.61%;height:18%;"></div><div class="jr-dot" style="left:calc(62.13% - .85cqh);top:calc(47.37% - .85cqh);"></div><div class="jr-whisk" style="left:67.20%;top:38.20%;height:18%;"></div><div class="jr-dot" style="left:calc(67.20% - .85cqh);top:calc(43.07% - .85cqh);"></div><div class="jr-whisk" style="left:72.27%;top:39.50%;height:18%;"></div><div class="jr-dot" style="left:calc(72.27% - .85cqh);top:calc(45.34% - .85cqh);"></div><div class="jr-whisk" style="left:77.33%;top:40.24%;height:18%;"></div><div class="jr-dot" style="left:calc(77.33% - .85cqh);top:calc(47.97% - .85cqh);"></div><div class="jr-whisk" style="left:82.40%;top:36.04%;height:18%;"></div><div class="jr-dot" style="left:calc(82.40% - .85cqh);top:calc(47.42% - .85cqh);"></div><div class="jr-whisk" style="left:87.47%;top:31.36%;height:18%;"></div><div class="jr-dot" style="left:calc(87.47% - .85cqh);top:calc(43.29% - .85cqh);"></div></div>
+        <div class="label">smaller than the measurement error of the counts themselves</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Nobody said anything when he finished. A wood pigeon was walking about on the roof. Then Kath from the chemistry lab said, "Disposed of," as if she was checking she'd heard it.</p>
+        <p>"That's the word they use."</p>
+        <p>"Three hundred thousand jars."</p>
+        <p>"Three hundred and eleven," Pauline said.</p>
+        <p>Martin looked at her and then away. He'd been director for six years. He was a decent man who had come from a big institute in Norwich, and he'd fought for Lathom harder than anyone before him because he'd known before anyone else what was coming. He'd been to London four times that spring. He'd brought back nothing but the printout.</p>
+        <p>"I'd like Ife to explain the modelling," he said, "because I think we should all understand it, and because I think it's actually very good, which is part of the problem."</p>
+        <p>Ife Adeyemi was thirty-one and had come up from Bristol two years ago to be the station's statistician. She was the only person at Lathom who'd met the Sward team. She stood up and didn't go to the screen either. She just talked.</p>
+        <p>Sward had been trained, she said, on everything. Every count from every long grassland experiment in Europe, and Lathom's was one of the longest. Every soil jar that had ever been analysed. Weather back to the 1860s, deposition records, the nitrogen that had come down in the rain from Liverpool and Manchester for a hundred years and then stopped. It could take the meadow as it was in any year and run it forward, and when they'd tested it by hiding the last twenty years of Lathom's data from it and asking it to predict them, it had got the species counts closer than two botanists counting the same quadrat usually got to each other.</p>
+        <p>"So it's better than us," Kath said.</p>
+        <p>"It's better than any one of us on any one day," Ife said. "That's what it means. It's not saying it knows the meadow better. It's saying our numbers are noisy and its numbers aren't, and if you're paying for information, you pay for the thing with less noise."</p>
+        <p>"And when the meadow does something it hasn't seen before?"</p>
+        <p>"Then it would be wrong," Ife said. "But it would also be wrong in a way that we'd have no way of seeing, because we wouldn't be measuring." She sat down. "I did put that in the response. Martin put it in the response. Quorum's answer was that the probability of a novel regime shift on a stable long-term experiment over a five-year window was under two per cent and the expected value of detecting it didn't cover the cost."</p>
+        <p>"Under two per cent," Dennis said from the back. He'd come in quietly after they'd started. Nobody had expected him the day after a count. "You'd better tell it about eleven, then."</p>
+        <p>Ife turned round. Pauline watched her face, which was a nice face, open and tired, and she saw her understand before Dennis had said anything else.</p>
+        <p>"What about eleven?"</p>
+        <p>"Clover's gone," Dennis said. "Six per cent. And there's a moss I can't name, and I can name all of them."</p>
+        <p>There was a pause, and in it Pauline could feel what everyone in the room was thinking, which was not about the clover. It was about a bit of luck. A thing the model hadn't predicted, the very week of the review, as if the meadow had heard. Kath actually laughed. Martin took his glasses off his head and looked at them.</p>
+        <p>"Send me the sheets," Ife said. "Tonight if you can. I'll run them against Sward's forecast for 2034 and we can put it in the appeal."</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>Pauline typed up the count sheets that evening at the kitchen table, the way she'd typed them up every June since 1997, with the radio on low and the window open so she could hear the blackbirds in Mrs Ashcroft's laurel. When she'd finished, she didn't send them straight away. She went up into the loft and got down the box of her grandfather's things, which she hadn't opened in years, and found what she was looking for at the bottom, under his medals and the letters from her grandmother: his own count book from 1947, the year the meadow had last done something nobody expected.</p>
+        <p>She'd heard the story as a child. The winter of 1947 had been the hardest anyone remembered, snow on the meadow from January to March, and when it melted the old director had walked the plots and found that the quaking-grass on three had been almost wiped out. Everyone had said it would never come back. There'd been a paper written about it. Tom Hesketh had gone out every week that summer on his own time and counted the seedlings coming up in the gaps, and in his book, in the looping hand, he'd written down every single one, and in September he'd written underneath, <em>It is not gone. It is in the ground waiting. T.H.</em></p>
+        <p>It had come back by 1950. It was all through plot three now, silver in the mornings. She'd knelt on it the day before.</p>
+        <p>She put the book on the table beside her laptop and looked at it for a while. Then she attached the sheets to an email and sent them to Ife, and she wrote underneath, <em>I think it's in the soil. I don't know what yet. I'd like to take cores off eleven before they shut the season. P.</em></p>
+      </div>
+
+      <figure class="scene tall jr jrf6" aria-hidden="true">
+        <div class="jr-room"></div>
+        <div class="jr-table"></div>
+        <div class="jr-sq"><div class="jr-lamp" style="left:6.00%;top:-10.00%;width:60.00%;height:56.00%;"></div><div class="jr-book" style="left:6.00%;top:20.00%;width:88.00%;height:56.00%;"></div><div class="jr-page" style="left:8.00%;top:22.00%;width:41.50%;height:52.00%;"></div><div class="jr-page" style="left:50.50%;top:22.00%;width:41.50%;height:52.00%;"></div><div class="jr-fill"></div><div class="jr-sprouts" style="left:8%;top:22%;width:41.5%;height:52%;"><div class="jr-sprout" style="left:66.0%;top:4.0%;"></div><div class="jr-sprout" style="left:66.0%;top:17.4%;"></div><div class="jr-sprout" style="left:19.5%;top:30.8%;"></div><div class="jr-sprout" style="left:66.0%;top:30.8%;"></div><div class="jr-sprout" style="left:19.5%;top:44.2%;"></div><div class="jr-sprout" style="left:81.5%;top:44.2%;"></div><div class="jr-sprout" style="left:4.0%;top:57.6%;"></div><div class="jr-sprout" style="left:50.5%;top:57.6%;"></div><div class="jr-sprout" style="left:66.0%;top:57.6%;"></div><div class="jr-sprout" style="left:81.5%;top:57.6%;"></div><div class="jr-sprout" style="left:4.0%;top:71.0%;"></div><div class="jr-sprout" style="left:19.5%;top:71.0%;"></div><div class="jr-sprout" style="left:50.5%;top:71.0%;"></div><div class="jr-sprout" style="left:66.0%;top:71.0%;"></div><div class="jr-sprout" style="left:81.5%;top:71.0%;"></div><div class="jr-sprout" style="left:4.0%;top:84.4%;"></div><div class="jr-sprout" style="left:19.5%;top:84.4%;"></div><div class="jr-sprout" style="left:35.0%;top:84.4%;"></div><div class="jr-sprout" style="left:50.5%;top:84.4%;"></div><div class="jr-sprout" style="left:66.0%;top:84.4%;"></div><div class="jr-sprout" style="left:81.5%;top:84.4%;"></div></div><div class="jr-hand" style="left:54%;top:30%;width:34%;font-size:4.9cqh;">It is not gone. It is in the ground waiting. T.H.</div><div class="jr-fill" style="left:49.2%;top:22%;width:1.6%;height:52%;background:linear-gradient(90deg,transparent,rgba(0,0,0,.4),transparent);"></div></div>
+        <div class="label">the year the meadow had last done something nobody expected</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Ife came down to the Long Room two days later with her laptop under her arm and the look of someone who'd been up most of the night. Pauline was at the sorting bench re-waxing the 1903 jars, which was a job she did every June after the count because it calmed her down, and she put the spoon back in the wax pot and wiped her hands.</p>
+        <p>"I need to show you something and I want you to know before you see it that I've already written to them about it," Ife said.</p>
+        <p>She opened the laptop on the bench between the jars. On the screen was the Council's data portal, the place where Lathom's numbers had gone every year since they'd stopped posting printouts to London. Everything got checked there now before it was published. That had been true for a few years. The checking was done by a part of Sward that the Council called reconciliation, and most of the time nobody at Lathom noticed it, because most of the time it changed nothing.</p>
+        <p>The 2034 count was up. Pauline found plot eleven. The figure next to red clover said twenty-seven per cent.</p>
+        <p>"That's not what we wrote."</p>
+        <p>"No."</p>
+        <p>"We wrote six."</p>
+        <p>"I know. Look here." Ife pointed at a small orange mark by the number, and when she put the cursor over it a box came up. <em>Observation reconciled. Deviation from expected exceeds 4.2 standard deviations on a stable plot. Observer-level adjustment applied (observer tenure covariate). Raw value retained in audit layer.</em></p>
+      </div>
+
+      <figure class="scene tall jr jrf7" aria-hidden="true">
+        <div class="jr-screenbg"></div>
+        <div class="jr-sq"><div class="jr-chart" style="left:4.00%;top:5.00%;width:92.00%;height:82.00%;"></div><div class="jr-row" style="left:8.00%;top:10.00%;width:84.00%;height:7.00%;"></div><div class="jr-bar" style="left:10.00%;top:12.60%;width:22.00%;height:2.00%;"></div><div class="jr-row" style="left:8.00%;top:20.00%;width:84.00%;height:11.00%;background:rgba(232,116,44,.10);box-shadow:inset 0 0 0 .25cqh rgba(232,116,44,.45);"></div><div class="jr-ui" style="left:11%;top:22.6%;font-size:4.6cqh;color:#e6e4d2;">red clover</div><div class="jr-ui" style="left:56%;top:22.2%;font-size:5.2cqh;color:#f2efde;">27 per cent</div><div class="jr-mark" style="left:47%;top:23.4%;width:3.4cqh;height:2.2cqh;"></div><div class="jr-markring" style="left:calc(47% - 1.3cqh);top:calc(23.4% - 2cqh);width:6cqh;height:6cqh;"></div><div class="jr-row" style="left:8.00%;top:34.00%;width:84.00%;height:7.00%;"></div><div class="jr-bar" style="left:10.00%;top:36.60%;width:14.00%;height:2.00%;"></div><div class="jr-tip" style="left:8.00%;top:45.00%;width:84.00%;height:38.00%;"></div><div class="jr-ui" style="left:11%;top:47%;width:78%;font-size:min(4.1cqh,3.3cqw);line-height:1.3;color:#e8e4d0;">Observation reconciled.<br>Observer-level adjustment applied (observer tenure covariate).<br>Raw value retained in audit layer.</div><div class="jr-ui jr-ghost" style="left:60%;top:73.5%;font-size:4.4cqh;">6 per cent</div></div>
+        <div class="label">the figure next to red clover said twenty-seven per cent</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Pauline read it twice. "What's an observer tenure covariate?"</p>
+        <p>Ife closed her eyes for a moment. "It's a thing in the model that knows how long each counter has been counting. In the training data, people who've been counting for a very long time drift. Their eyes change. They start seeing what they expect, or not seeing small things. It's real, there are papers on it. So when a count from a long-tenure observer comes in a long way off the forecast, Sward leans towards the observer being wrong and pulls the number back towards what it expected." She stopped. "Dennis has the longest tenure of anyone in the training data. In Europe. It's not even close."</p>
+        <p>"So it thinks he's gone blind."</p>
+        <p>"It thinks the most likely explanation for six per cent on a plot that's been thirty per cent for fifty years is an eighty-one-year-old man having a bad day. And I'm not saying I'd have thought differently, if I was a model, if I didn't know him." She rubbed her face. "I wrote to the portal team. They said the raw value is still there in the audit layer, which it is, and that anyone using the series for research would be advised to use the reconciled value, which they would be. And they said that if we had independent corroboration they'd look again."</p>
+        <p>"I was there," Pauline said. "I wrote every one of them down."</p>
+        <p>"You were the recorder. The model has you down as the recorder, not an observer. It's only interested in who called the names." Ife looked at the jars on the bench, the open wax pot, the cardboard tray of corks. "I'm so sorry. I'm going to keep going at it. I just didn't want you to find it on the website."</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>Pauline took the cores off plot eleven the next morning, ten of them, the way Tom had taught her father and her father had never had any use for and she'd learned anyway, sitting on the barn floor with him when she was six, watching him push the auger in and lift it out turning, so the soil came up in a little column with the turf on top like a hat. She dried them on trays on the barn floor and ground half of them and gave the powder to Kath, and Kath ran them that week on the old instruments she'd been told not to bother calibrating any more.</p>
+      </div>
+
+      <figure class="scene tall jr jrf8" aria-hidden="true">
+        <div class="jr-barnroom"></div>
+        <div class="jr-w"><div class="jr-tray" style="left:10.00%;top:54.00%;width:80.00%;height:38.00%;"></div><div class="jr-tray" style="left:12.00%;top:26.00%;width:76.00%;height:28.00%;opacity:.85;"></div><div class="jr-core" style="left:23.50%;top:30.00%;width:6.40%;height:24.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:35.50%;top:30.00%;width:6.40%;height:24.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:47.50%;top:30.00%;width:6.40%;height:24.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:59.50%;top:30.00%;width:6.40%;height:24.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:71.50%;top:30.00%;width:6.40%;height:24.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:15.00%;top:60.00%;width:7.40%;height:28.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:28.20%;top:60.00%;width:7.40%;height:28.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:41.40%;top:60.00%;width:7.40%;height:28.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:54.60%;top:60.00%;width:7.40%;height:28.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div><div class="jr-core" style="left:67.80%;top:60.00%;width:7.40%;height:28.00%;"><div class="jr-turf"></div><div class="jr-grassblade" style="left:14%;top:-34%;height:24%;transform:rotate(-18deg);"></div><div class="jr-grassblade" style="left:32%;top:-34%;height:24%;transform:rotate(-9deg);"></div><div class="jr-grassblade" style="left:50%;top:-34%;height:24%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:68%;top:-34%;height:24%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:86%;top:-34%;height:24%;transform:rotate(18deg);"></div></div></div>
+        <div class="label">the soil came up in a little column with the turf on top like a hat</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The pH on eleven had dropped by nearly half a unit since the September before. It had never done anything like that. Kath ran them three times. The lime had been put on in 2030 on schedule and should have held it for another two years at least. Something in the soil was eating it, or something was coming in from somewhere, or something was happening in the ground that neither of them could name, any more than Dennis could name his moss.</p>
+        <p>"Clover hates acid," Kath said. "That's your six per cent. It's real. It's real, Pauline."</p>
+        <p>"Will they take it?"</p>
+        <p>Kath looked at her the way people at Lathom had started looking at each other that summer. "It's two women and an old lab nobody's paid to calibrate since 2031. What do you think?"</p>
+        <p>They sent it anyway. Martin put it in the appeal with Ife's analysis and Dennis's species list and a photograph of the moss under Dennis's lens, and a short paragraph that Pauline wrote and he left in, about the quaking-grass in 1947 and her grandfather's book. The appeal went to London at the end of July.</p>
+        <p>The answer came at the end of August, and it was polite. Quorum had considered the new material. It noted the reported acidification on a single plot and judged it most consistent with sampling or calibration error on unvalidated instruments, given that no comparable signal appeared on the neighbouring limed plots or in regional deposition data. It noted the botanical survey was a single-observer count reconciled under standard procedure. It said the Council recognised the Long Meadow's historic significance and the dedication of its staff. Its recommendation was unchanged. It added, at the bottom, that the Council would support the station in exploring the plots' future use, including potential participation in the national robotic crop phenotyping network, for which Lathom's slope and drainage were well suited.</p>
+        <p>Dennis saw the letter, because Martin sent it to everyone, and because Dennis was everyone, as far as Martin was concerned. He didn't come in the week after. Pauline rang him on the Thursday and he answered on the eighth ring and said he was fine, love, he'd just been doing a bit in the garden, and was there anything she needed.</p>
+        <p>"No," she said. "I just wanted to see how you were."</p>
+        <p>"I read the bit about single-observer," he said. "I've been single-observer since 1979. They never minded before." He was quiet for a moment, and she could hear his kitchen clock behind him. "It's a funny thing. I was going to stop next year. I thought I'd do my fifty-seventh and then hand it over to somebody. I'd been thinking about who." She heard him breathe out. "Never mind. Did the moss key out?"</p>
+        <p>"Not yet."</p>
+        <p>"It's a Campylopus," he said. "I'd put money on it. One of the ones that came over. I'll come in and have a look at it under the scope when I'm feeling a bit brighter. You keep it damp."</p>
+        <p>The scanning firm came in October. They were from Milton Keynes and they were nice about it, two young men and a woman called Shelley who ran the job, and they set up in the barn on the Monday with a machine that looked like a dentist's chair crossed with a sorting office. It had an arm that lifted a jar off a tray, took the wax and the cork off it in two neat movements, put a steel spoon into the soil and drew out a few grams onto a little dish, and slid the dish under a light that hummed for nine seconds. Then the arm photographed the label front and back, and put the jar on a conveyor, and the conveyor took it out through the side door to the yard.</p>
+      </div>
+
+      <figure class="scene tall jr jrf10" aria-hidden="true">
+        <div class="jr-barnroom"></div>
+        <div class="jr-w"><div class="jr-chair" style="left:5.00%;top:20.00%;width:11.00%;height:56.00%;transform:rotate(-10deg);"></div><div class="jr-machine" style="left:10.00%;top:40.00%;width:34.00%;height:46.00%;"></div><div class="jr-arm" style="left:20.00%;top:46.00%;width:17.00%;transform:rotate(-55.00deg);"></div><div class="jr-arm" style="left:29.75%;top:18.15%;width:15.00%;transform:rotate(35.00deg);height:1.1cqh;"></div><div class="jr-jar" style="left:40.6%;top:34.9%;width:5%;height:12%;"></div><div class="jr-shelfboard" style="left:30.00%;top:80.00%;width:24.00%;height:2.20%;"></div><div class="jr-jar" style="left:32%;top:66%;width:4.6%;height:14%;"></div><div class="jr-jar" style="left:38%;top:66%;width:4.6%;height:14%;"></div><div class="jr-lightcone" style="left:52.00%;top:49.00%;width:12.00%;height:22.00%;"></div><div class="jr-machine" style="left:48.00%;top:40.00%;width:20.00%;height:8.00%;border-radius:.8cqh;"></div><div class="jr-dish" style="left:54.50%;top:70.00%;width:7.00%;height:3.00%;"></div><div class="jr-belt" style="left:56.00%;top:82.00%;width:32.00%;height:8.00%;"><div class="jr-beltrun"><i class="" style="left:0cqh;"></i><i class="" style="left:7cqh;"></i><i class="" style="left:14cqh;"></i><i class="" style="left:21cqh;"></i><i class="" style="left:28cqh;"></i><i class="" style="left:35cqh;"></i><i class="" style="left:42cqh;"></i><i class="" style="left:49cqh;"></i><i class="" style="left:56cqh;"></i><i class="" style="left:63cqh;"></i><i class="" style="left:70cqh;"></i><i class="" style="left:77cqh;"></i><i class="" style="left:84cqh;"></i><i class="" style="left:91cqh;"></i></div></div><div class="jr-doorhole" style="left:88.00%;top:52.00%;width:10.00%;height:38.00%;"></div></div>
+        <div class="label">slid the dish under a light that hummed for nine seconds</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>In the yard the jars went into crates by year, corked again, to wait for the end of the job, and beside the crates there were two skips. One was for glass and one was for soil. The soil was going to a composting firm near Southport. Shelley had explained this to Pauline very kindly on the first morning, as if Pauline might be glad to know it was going to be used.</p>
+      </div>
+
+      <figure class="scene tall jr jrf11" aria-hidden="true">
+        <div class="jr-yardbg"></div>
+        <div class="jr-w"><div class="jr-wall" style="left:0.00%;top:18.00%;width:28.00%;height:82.00%;"></div><div class="jr-doorhole" style="left:14.00%;top:56.00%;width:14.00%;height:22.00%;"></div><div class="jr-belt" style="left:22.00%;top:70.00%;width:16.00%;height:6.00%;height:6%;"><div class="jr-beltrun"><i class="" style="left:0cqh;"></i><i class="" style="left:7cqh;"></i><i class="" style="left:14cqh;"></i><i class="" style="left:21cqh;"></i><i class="" style="left:28cqh;"></i><i class="" style="left:35cqh;"></i><i class="" style="left:42cqh;"></i><i class="" style="left:49cqh;"></i><i class="" style="left:56cqh;"></i><i class="" style="left:63cqh;"></i><i class="" style="left:70cqh;"></i><i class="" style="left:77cqh;"></i><i class="" style="left:84cqh;"></i><i class="" style="left:91cqh;"></i></div></div><div class="jr-fill" style="left:0;right:0;top:84%;height:16%;background:#1d201a;"></div><div class="jr-crate" style="left:36.00%;top:74.60%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:41.30%;top:74.60%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:41.30%;top:65.20%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:46.60%;top:74.60%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:46.60%;top:65.20%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:46.60%;top:55.80%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:51.90%;top:74.60%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:51.90%;top:65.20%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:51.90%;top:55.80%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:51.90%;top:46.40%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:57.20%;top:74.60%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:57.20%;top:65.20%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:57.20%;top:55.80%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:57.20%;top:46.40%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:57.20%;top:37.00%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:62.50%;top:74.60%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:62.50%;top:65.20%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:62.50%;top:55.80%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:62.50%;top:46.40%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:62.50%;top:37.00%;width:5.00%;height:9.00%;"></div><div class="jr-crate" style="left:62.50%;top:27.60%;width:5.00%;height:9.00%;"></div><div class="jr-skip jr-skipglass" style="left:74.00%;top:52.00%;width:12.50%;height:32.00%;"></div><div class="jr-skip jr-skipsoil" style="left:87.50%;top:52.00%;width:12.50%;height:32.00%;"></div><div class="jr-wheelb" style="left:78%;top:44%;width:3cqh;height:3cqh;opacity:0;"></div></div>
+        <div class="label">beside the crates there were two skips</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"It'll be on somebody's roses by spring," she said.</p>
+        <p>"Whose?"</p>
+        <p>Shelley looked at her. "I don't know, actually. Garden centres."</p>
+        <p>The machine could do five thousand jars a day if nobody slowed it down. Pauline's job, the job the Council was paying her for until the end of December, was to slow it down as little as possible. She brought the trays down from the shelves on the old wooden ladder, row by row, starting at 1871, and she put them where the arm could reach them, and every so often when a label was too faded for the camera she read it out to Shelley, who typed it in. Josiah Pye's hand went through the machine on the Monday and Tuesday. On the Thursday it was the 1880s, and the first of the women, a Miss Ord who'd written the sevens with a bar through them. By the end of the first week the shelves at the near end of the Long Room were bare boards, and you could see the marks on the whitewash behind them where the jars had stood since before anyone's grandmother was born.</p>
+        <p>Ife came down most afternoons and sat on the bench and watched the scans come in on her laptop, a long column of spectra, each one a wavy line. She said they were beautiful. She said they were going to be very useful to people. Pauline believed her. She didn't think Ife was lying to make her feel better; she didn't think anyone at Lathom was lying. She thought the spectra probably would be useful, and that somebody somewhere would train something on them and find something out, and that it would be published, and that the jars would be on somebody's roses.</p>
+        <p>The trouble with a spectrum, Kath had said one evening in the pub, was that it only measured what you already knew how to ask about. You could get carbon off it and nitrogen and clay and pH and a hundred other things, and you could never get back to the soil to ask it the question nobody had thought of yet. "Josiah didn't keep these to measure carbon," she said. "He'd never heard of soil carbon. He kept them because he thought somebody would think of something. That's the whole point of a jar. It's a question you haven't asked."</p>
+        <p>On a Wednesday in the fifth week, early in November, Pauline got to 1931 and the looping hand began.</p>
+        <p>She'd known it was coming. She'd thought about it a lot. She'd thought about it at night, and on the drive in, and while she stood on the ladder handing trays down. What she hadn't thought about was what it would be like to read her grandfather's writing aloud to a stranger because a camera couldn't make it out. <em>Plot 3. 0–23 cm. 14 Oct 1931. T.H.</em> Shelley typed it in and said thank you and the arm lifted the jar off the tray and took the wax off it, and Pauline went outside into the yard and stood by the skips until she'd stopped shaking.</p>
+      </div>
+
+      <figure class="scene tall jr jrf13" aria-hidden="true">
+        <div class="jr-screenbg"></div>
+        <div class="jr-sq"><div class="jr-cam tl" style="left:12%;top:8%;"></div><div class="jr-cam tr" style="right:12%;top:8%;"></div><div class="jr-cam bl" style="left:12%;bottom:12%;"></div><div class="jr-cam br" style="right:12%;bottom:12%;"></div><div class="jr-bigjar" style="left:24.00%;top:14.00%;width:52.00%;height:66.00%;"></div><div class="jr-bigsoil" style="left:26.00%;top:32.00%;width:48.00%;height:46.00%;"></div><div class="jr-bigcork" style="left:30.00%;top:8.00%;width:40.00%;height:9.00%;"></div><div class="jr-string" style="left:36.00%;top:20.00%;width:21.59%;transform:rotate(103.39deg);"></div><div class="jr-string" style="left:64.00%;top:20.00%;width:23.54%;transform:rotate(77.74deg);"></div><div class="jr-paper jr-hand" style="left:27%;top:38%;width:46%;height:30%;transform:rotate(-3deg);padding:0;font-size:5.6cqh;"><div class="jr-hand" style="left:7%;top:10%;right:5%;">Plot 3. 0–23 cm.<br>14 Oct 1931. T.H.</div></div></div>
+        <div class="label">read her grandfather's writing aloud to a stranger</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Martin found her there. He didn't say anything for a while. Then he said, "How many could you get in a car?"</p>
+        <p>She looked at him.</p>
+        <p>"I'm only asking," he said. "I've not asked. I'm signing the disposal certificate at the end of the job and it'll say three hundred and eleven thousand, two hundred and six, because that's the number on the inventory, and I've no reason to count the skips." He looked at the glass skip. "Nobody counts the skips. I've asked."</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>She borrowed her brother-in-law Gary's van on the Saturday and went in when nobody was there and loaded from the crates in the yard and the shelves until the springs were down. She couldn't take all of anything. There were dozens of jars for every strip in every year, spring cores and autumn cores, three depths, duplicates, so she took one from each: the October jar, top depth. She took plot eleven that way, every year from 1871 to 2033, a hundred and sixty-three seasons of the one strip of ground that had just done something nobody could explain, and she put the ten fresh cores from June in with them in a shoebox. She took plot three, the strip that had never been given anything, because Dennis said that in any experiment the plot you leave alone is the one that tells you the truth. She took Tom's twenty-six years for every plot, which she knew was wrong of her, because it was sentiment and not science, and she took them anyway. When she'd got that far she stopped and stood in the Long Room with the torch and looked at everything she wasn't taking, which was nearly all of it, and then she drove home very slowly with the jars clinking in their trays behind her like a milk float.</p>
+        <p>She had put shelves up in the garage the week before, ten of them, from B&amp;Q, and screwed them into the brick with her father's drill. She put the jars on them in order and labelled the ends of the shelves with masking tape. Her car went out on the drive. She bought a dehumidifier and a hygrometer and ran a cable from the kitchen and in the end the garage looked like nothing so much as a small, dim, peculiar shop.</p>
+        <p>There were eight hundred and forty-six jars and a shoebox. She knew because she counted them twice, on the Sunday afternoon, with the radio on.</p>
+      </div>
+
+      <figure class="scene tall jr jrf14" aria-hidden="true">
+        <div class="jr-brick"></div>
+        <div class="jr-w"><div class="jr-glow" style="left:30.00%;top:-8.00%;width:40.00%;height:64.00%;"></div><div class="jr-mastb" style="left:50%;top:0;height:10%;width:.3%;"></div><div class="jr-bulb" style="left:calc(50% - 1.6cqh);top:9%;"></div><div class="jr-shelfboard" style="left:5%;width:40%;top:30%;"></div><div class="jr-tape" style="left:41.8%;top:32.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:6.2%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:10.9%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:15.600000000000001%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:20.3%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:25.0%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:5%;width:40%;top:44%;"></div><div class="jr-tape" style="left:41.8%;top:46.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:6.2%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:10.9%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:15.600000000000001%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:20.3%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:25.0%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:29.7%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:5%;width:40%;top:58%;"></div><div class="jr-tape" style="left:41.8%;top:60.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:6.2%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:10.9%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:15.600000000000001%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:20.3%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:25.0%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:29.7%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:34.400000000000006%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:5%;width:40%;top:72%;"></div><div class="jr-tape" style="left:41.8%;top:74.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:6.2%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:10.9%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:15.600000000000001%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:20.3%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:25.0%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:29.7%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:34.400000000000006%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:5%;width:40%;top:86%;"></div><div class="jr-tape" style="left:41.8%;top:88.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:6.2%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:10.9%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:15.600000000000001%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:20.3%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:25.0%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:29.7%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:34.400000000000006%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:55%;width:40%;top:30%;"></div><div class="jr-tape" style="left:91.8%;top:32.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:56.2%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:60.900000000000006%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:65.60000000000001%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:70.30000000000001%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:75.0%;top:19.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:55%;width:40%;top:44%;"></div><div class="jr-tape" style="left:91.8%;top:46.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:56.2%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:60.900000000000006%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:65.60000000000001%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:70.30000000000001%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:75.0%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:79.7%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:84.4%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:89.1%;top:33.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:55%;width:40%;top:58%;"></div><div class="jr-tape" style="left:91.8%;top:60.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:56.2%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:60.900000000000006%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:65.60000000000001%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:70.30000000000001%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:75.0%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:79.7%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:84.4%;top:47.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:55%;width:40%;top:72%;"></div><div class="jr-tape" style="left:91.8%;top:74.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:56.2%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:60.900000000000006%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:65.60000000000001%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:70.30000000000001%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:75.0%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:79.7%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:84.4%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:89.1%;top:61.5%;width:3.9%;height:10.5%;"></div><div class="jr-shelfboard" style="left:55%;width:40%;top:86%;"></div><div class="jr-tape" style="left:91.8%;top:88.4%;width:3%;height:3%;"></div><div class="jr-jar" style="left:56.2%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:60.900000000000006%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:65.60000000000001%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:70.30000000000001%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:75.0%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:79.7%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:84.4%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-jar" style="left:89.1%;top:75.5%;width:3.9%;height:10.5%;"></div><div class="jr-shoebox" style="left:7.00%;top:76.00%;width:8.00%;height:10.00%;"></div><div class="jr-dehum" style="left:45.00%;top:56.00%;width:10.00%;height:32.00%;"></div><div class="jr-led" style="left:50%;top:64%;"></div><div class="jr-dial" style="left:46.50%;top:30.00%;width:7.00%;height:14.00%;"></div><div class="jr-fill" style="background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.4));"></div></div>
+        <div class="label">eight hundred and forty-six jars and a shoebox</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>On the Monday the arm took the wax off the rest of the 1930s, the jars she hadn't taken, and she read the labels aloud in a steady voice, and Shelley typed them in.</p>
+        <p>Dennis came in at the end of November to look at the moss. He sat at the microscope in the prep room for twenty minutes without speaking and then sat back and took his glasses off and said, "Campylopus introflexus. Heath star moss. I knew it."</p>
+      </div>
+
+      <figure class="scene tall jr jrf9" aria-hidden="true">
+        <div class="jr-screenbg"></div>
+        <div class="jr-sq"><div class="jr-scope" style="left:70.00%;top:4.00%;width:16.00%;height:92.00%;"></div><div class="jr-scope" style="left:60.00%;top:38.00%;width:30.00%;height:8.00%;"></div><div class="jr-lens" style="left:4.00%;top:14.00%;width:68.00%;height:68.00%;"></div><div class="jr-fill" style="clip-path:circle(34% at 38% 48%);"><div class="jr-star" style="left:15.9%;top:43.6%;width:9.2%;height:9.2%;background:#a05a36;transform:rotate(24deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:18.7%;top:46.4%;width:3.7%;height:3.7%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:9.2%;top:44.1%;width:11.0%;height:11.0%;background:#a05a36;transform:rotate(52deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:12.5%;top:47.4%;width:4.4%;height:4.4%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:33.7%;top:59.2%;width:16.6%;height:16.6%;background:#b0623c;transform:rotate(11deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:38.6%;top:64.2%;width:6.6%;height:6.6%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:23.9%;top:42.6%;width:12.6%;height:12.6%;background:#a05a36;transform:rotate(56deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:27.7%;top:46.4%;width:5.0%;height:5.0%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:11.1%;top:54.5%;width:8.9%;height:8.9%;background:#6e7a3a;transform:rotate(15deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:13.8%;top:57.2%;width:3.6%;height:3.6%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:25.3%;top:58.3%;width:16.0%;height:16.0%;background:#6e7a3a;transform:rotate(66deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:30.1%;top:63.1%;width:6.4%;height:6.4%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:18.7%;top:47.2%;width:8.4%;height:8.4%;background:#a05a36;transform:rotate(63deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:21.3%;top:49.7%;width:3.4%;height:3.4%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:33.1%;top:43.1%;width:12.4%;height:12.4%;background:#a05a36;transform:rotate(17deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:36.8%;top:46.8%;width:5.0%;height:5.0%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:19.7%;top:15.6%;width:16.7%;height:16.7%;background:#a05a36;transform:rotate(9deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:24.7%;top:20.6%;width:6.7%;height:6.7%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:4.6%;top:30.1%;width:9.8%;height:9.8%;background:#a05a36;transform:rotate(64deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:7.5%;top:33.0%;width:3.9%;height:3.9%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:39.7%;top:57.5%;width:12.5%;height:12.5%;background:#b0623c;transform:rotate(39deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:43.5%;top:61.2%;width:5.0%;height:5.0%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:25.7%;top:42.8%;width:9.7%;height:9.7%;background:#a05a36;transform:rotate(50deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:28.6%;top:45.7%;width:3.9%;height:3.9%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:37.7%;top:58.1%;width:14.5%;height:14.5%;background:#a05a36;transform:rotate(4deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:42.0%;top:62.4%;width:5.8%;height:5.8%;background:#e8dcc0;opacity:.8;"></div><div class="jr-star" style="left:10.5%;top:36.0%;width:9.3%;height:9.3%;background:#6e7a3a;transform:rotate(53deg);filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.6));"></div><div class="jr-star" style="left:13.3%;top:38.8%;width:3.7%;height:3.7%;background:#e8dcc0;opacity:.8;"></div></div></div>
+        <div class="label">Campylopus introflexus. Heath star moss.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Is that bad?"</p>
+        <p>"It's from the southern hemisphere. Came into Britain in the war, on something, nobody knows what. It likes it sour. You get it on heaths and burnt ground and old tips." He put his glasses back on and looked down the eyepiece again as if to make sure. "I've never seen it on a lowland meadow. Not on a limed plot. It shouldn't be able to get a hold."</p>
+        <p>"Unless the plot's not limed any more."</p>
+        <p>"Unless something's taking the lime out from under it, aye." He looked at her. "Which is what your Kath said. Which they say is the instruments." He sat for a while longer. "You want to write this up. You and Kath. Put my name on the end if it's any use, but it won't be."</p>
+        <p>She tried. Over Christmas she wrote to a soil scientist at Lancaster she'd met at a conference in 2019, and to the woman at Rothamsted who looked after their archive, and to a man in Aberystwyth who'd once written a paper about clover and acid. The woman at Rothamsted wrote back first, and she was kind, and she said what Pauline had half known she would say. The Lathom archive no longer existed, as far as any journal would be concerned. There was a disposal certificate signed by the station director. Jars in a private garage, however carefully kept, had no chain of custody; there was no way for a reviewer to know they hadn't been swapped or spoiled or mislabelled. "It's a collection now," she wrote, "not an archive. I am so sorry. If it's any consolation, which it won't be, we've been asked about ours too."</p>
+        <p>The man at Lancaster said he'd be interested to see the spectral data from plot eleven when it was released. The man in Aberystwyth didn't reply.</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>Lathom's contract ended on the thirty-first of December. Martin found three of them jobs on the phenotyping project, which was coming in March, and Ife went to the Sward team in Reading, which surprised nobody, least of all Ife. Kath retired. Pauline was offered a part-time post as site liaison, sixteen hours a week, which as far as she could tell meant unlocking the gate for the robot people and keeping the barn dry. She took it, because the barn was the barn.</p>
+        <p>They ploughed the meadow on the fourth of March.</p>
+        <p>It wasn't a tractor. The phenotyping network used small electric machines, low and yellow, that worked in pairs and talked to each other and to a mast they'd put up by the brook, and they did the whole slope in a day and a half without a person anywhere on it. Pauline watched from the gate. Dennis had rung that morning to say he'd like to come and she'd said she didn't think he should and he'd come anyway, and they stood together in the cold with their hands in their pockets and watched the machines go down plot three and come up plot four, turning the turf over in long glossy ribbons so the wormy dark side lay to the sky.</p>
+        <p>It was very quick. Plot three had taken a hundred and sixty-four years to become what it was, and it took about twenty minutes to stop being it. The gulls came in off the fields towards the coast and followed the machines, screaming. When the yellow pair reached eleven Pauline found she was holding the gate so hard her fingers hurt.</p>
+      </div>
+
+      <figure class="scene tall jr jrf15" aria-hidden="true">
+        <div class="jr-gloam"></div>
+        <div class="jr-w"><div class="jr-furrow" style="left:0;right:0;top:44%;height:56%;"></div><div class="jr-ribbon" style="left:-4.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:5.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:14.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:23.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:32.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:41.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:50.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:59.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:68.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:77.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:86.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:95.0%;top:48.0%;width:8.6%;"></div><div class="jr-ribbon" style="left:1.3%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:12.0%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:22.8%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:33.4%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:44.1%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:54.9%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:65.5%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:76.2%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:86.9%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:97.6%;top:56.2%;width:10.3%;"></div><div class="jr-ribbon" style="left:-4.0%;top:64.4%;width:11.9%;"></div><div class="jr-ribbon" style="left:8.4%;top:64.4%;width:11.9%;"></div><div class="jr-ribbon" style="left:20.8%;top:64.4%;width:11.9%;"></div><div class="jr-ribbon" style="left:33.2%;top:64.4%;width:11.9%;"></div><div class="jr-ribbon" style="left:45.6%;top:64.4%;width:11.9%;"></div><div class="jr-ribbon" style="left:58.0%;top:64.4%;width:11.9%;"></div><div class="jr-ribbon" style="left:70.4%;top:64.4%;width:11.9%;"></div><div class="jr-ribbon" style="left:82.8%;top:64.4%;width:11.9%;"></div><div class="jr-ribbon" style="left:3.0%;top:72.6%;width:13.5%;"></div><div class="jr-ribbon" style="left:17.1%;top:72.6%;width:13.5%;"></div><div class="jr-ribbon" style="left:31.2%;top:72.6%;width:13.5%;"></div><div class="jr-ribbon" style="left:45.3%;top:72.6%;width:13.5%;"></div><div class="jr-ribbon" style="left:59.4%;top:72.6%;width:13.5%;"></div><div class="jr-ribbon" style="left:73.5%;top:72.6%;width:13.5%;"></div><div class="jr-ribbon" style="left:87.6%;top:72.6%;width:13.5%;"></div><div class="jr-ribbon" style="left:-4.0%;top:80.8%;width:15.2%;"></div><div class="jr-ribbon" style="left:11.8%;top:80.8%;width:15.2%;"></div><div class="jr-ribbon" style="left:27.6%;top:80.8%;width:15.2%;"></div><div class="jr-ribbon" style="left:43.4%;top:80.8%;width:15.2%;"></div><div class="jr-ribbon" style="left:59.2%;top:80.8%;width:15.2%;"></div><div class="jr-ribbon" style="left:75.0%;top:80.8%;width:15.2%;"></div><div class="jr-ribbon" style="left:4.8%;top:89.0%;width:16.8%;"></div><div class="jr-ribbon" style="left:22.2%;top:89.0%;width:16.8%;"></div><div class="jr-ribbon" style="left:39.8%;top:89.0%;width:16.8%;"></div><div class="jr-ribbon" style="left:57.2%;top:89.0%;width:16.8%;"></div><div class="jr-ribbon" style="left:74.8%;top:89.0%;width:16.8%;"></div><div class="jr-ribbon" style="left:92.2%;top:89.0%;width:16.8%;"></div><div class="jr-mastb" style="left:14%;top:26%;height:20%;"></div><div class="jr-yellow" style="left:52.00%;top:52.00%;width:15.00%;height:10.00%;"></div><div class="jr-wheelb" style="left:53.5%;top:60%;"></div><div class="jr-wheelb" style="left:63%;top:60%;"></div><div class="jr-yellow" style="left:34.00%;top:66.00%;width:17.00%;height:11.00%;animation-delay:-4s;"></div><div class="jr-wheelb" style="left:35.5%;top:75%;"></div><div class="jr-wheelb" style="left:46.5%;top:75%;"></div><div class="jr-gullb" style="left:20%;top:14%;animation-delay:-0s;"></div><div class="jr-gullb" style="left:31%;top:21%;animation-delay:-1s;"></div><div class="jr-gullb" style="left:42%;top:16%;animation-delay:-2s;"></div><div class="jr-gullb" style="left:53%;top:23%;animation-delay:-3s;"></div><div class="jr-gullb" style="left:64%;top:18%;animation-delay:-4s;"></div><div class="jr-gullb" style="left:75%;top:25%;animation-delay:-5s;"></div><div class="jr-gate" style="left:62%;width:36%;top:82%;"></div><div class="jr-gate" style="left:62%;width:36%;top:90%;"></div><div class="jr-gatepost" style="left:62%;top:78%;height:22%;"></div><div class="jr-gatepost" style="left:97%;top:78%;height:22%;"></div><div class="jr-person" style="left:73.00%;top:66.00%;width:5.20%;height:24.00%;"></div><div class="jr-person" style="left:82.00%;top:70.00%;width:5.20%;height:20.00%;"></div></div>
+        <div class="label">twenty minutes to stop being it</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"He'd have hated this," Dennis said. He meant Josiah Pye, or her grandfather, or both. "Mind you, he ploughed up a field to start it. Somebody always has." He watched the ribbons going over. "What'll they put in?"</p>
+        <p>"Wheat. Forty-eight thousand little plots of wheat. Every one a different line. The machines photograph them every morning."</p>
+        <p>"And somebody'll learn something."</p>
+        <p>"I expect so."</p>
+        <p>"Well, then." He was quiet. "I hope they keep the photographs."</p>
+        <p>When the machines had gone up the slope to the top of eleven and turned, she let go of the gate and walked out into the furrows in her wellingtons, the soil sticky and heavy round her feet, until she got to the middle of eleven and could crouch down. The turned turf lay in long strips beside her. She broke a bit off with her fingers. Underneath the grass the roots were thick and white and bound together, a whole mat of them that had been holding the ground for a hundred and sixty years, and in among them there were small, pale nodules, the clover's, the little lumps where it had made its own nitrogen out of the air for every one of those years. Most of them were soft. A few, when she pressed them, were still hard and pink inside.</p>
+      </div>
+
+      <figure class="scene tall jr jrf16" aria-hidden="true">
+        <div class="jr-screenbg"></div>
+        <div class="jr-sq"><div class="jr-soilcut" style="left:0.00%;top:25.00%;width:100.00%;height:27.00%;"></div><div class="jr-turfcut" style="left:0.00%;top:16.00%;width:100.00%;height:10.00%;"></div><div class="jr-grassblade" style="left:4.0%;top:6%;height:9.5%;transform:rotate(-13deg);"></div><div class="jr-grassblade" style="left:7.3%;top:6%;height:12.9%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:10.6%;top:6%;height:12.0%;transform:rotate(1deg);"></div><div class="jr-grassblade" style="left:13.9%;top:6%;height:9.2%;transform:rotate(-10deg);"></div><div class="jr-grassblade" style="left:17.2%;top:6%;height:9.5%;transform:rotate(-1deg);"></div><div class="jr-grassblade" style="left:20.5%;top:6%;height:8.3%;transform:rotate(6deg);"></div><div class="jr-grassblade" style="left:23.8%;top:6%;height:11.6%;transform:rotate(-14deg);"></div><div class="jr-grassblade" style="left:27.1%;top:6%;height:12.2%;transform:rotate(-0deg);"></div><div class="jr-grassblade" style="left:30.4%;top:6%;height:12.6%;transform:rotate(-1deg);"></div><div class="jr-grassblade" style="left:33.7%;top:6%;height:12.0%;transform:rotate(-1deg);"></div><div class="jr-grassblade" style="left:37.0%;top:6%;height:11.1%;transform:rotate(-0deg);"></div><div class="jr-grassblade" style="left:40.3%;top:6%;height:8.1%;transform:rotate(-10deg);"></div><div class="jr-grassblade" style="left:43.6%;top:6%;height:9.2%;transform:rotate(-3deg);"></div><div class="jr-grassblade" style="left:46.9%;top:6%;height:9.8%;transform:rotate(1deg);"></div><div class="jr-grassblade" style="left:50.2%;top:6%;height:11.3%;transform:rotate(-3deg);"></div><div class="jr-grassblade" style="left:53.5%;top:6%;height:9.6%;transform:rotate(0deg);"></div><div class="jr-grassblade" style="left:56.8%;top:6%;height:12.8%;transform:rotate(8deg);"></div><div class="jr-grassblade" style="left:60.1%;top:6%;height:11.3%;transform:rotate(9deg);"></div><div class="jr-grassblade" style="left:63.4%;top:6%;height:9.1%;transform:rotate(-11deg);"></div><div class="jr-grassblade" style="left:66.7%;top:6%;height:8.5%;transform:rotate(-11deg);"></div><div class="jr-grassblade" style="left:70.0%;top:6%;height:8.0%;transform:rotate(4deg);"></div><div class="jr-grassblade" style="left:73.3%;top:6%;height:12.6%;transform:rotate(-11deg);"></div><div class="jr-grassblade" style="left:76.6%;top:6%;height:11.4%;transform:rotate(12deg);"></div><div class="jr-grassblade" style="left:79.9%;top:6%;height:11.8%;transform:rotate(-10deg);"></div><div class="jr-grassblade" style="left:83.2%;top:6%;height:11.2%;transform:rotate(-7deg);"></div><div class="jr-grassblade" style="left:86.5%;top:6%;height:8.9%;transform:rotate(-14deg);"></div><div class="jr-grassblade" style="left:89.8%;top:6%;height:10.6%;transform:rotate(12deg);"></div><div class="jr-grassblade" style="left:93.1%;top:6%;height:8.5%;transform:rotate(-10deg);"></div><div class="jr-grassblade" style="left:96.4%;top:6%;height:9.9%;transform:rotate(-13deg);"></div><div class="jr-root" style="left:10.0%;top:25%;width:21.6%;height:.9cqh;transform:rotate(89deg);"></div><div class="jr-nod" style="left:9.0%;top:45.2%;width:2.8%;height:2.8%;"></div><div class="jr-root" style="left:15.2%;top:25%;width:22.2%;height:.9cqh;transform:rotate(87deg);"></div><div class="jr-root" style="left:20.4%;top:25%;width:22.1%;height:.9cqh;transform:rotate(99deg);"></div><div class="jr-nod" style="left:15.6%;top:45.4%;width:2.8%;height:2.8%;"></div><div class="jr-root" style="left:25.6%;top:25%;width:20.6%;height:.9cqh;transform:rotate(98deg);"></div><div class="jr-root" style="left:30.8%;top:25%;width:18.1%;height:.9cqh;transform:rotate(79deg);"></div><div class="jr-nod" style="left:32.9%;top:41.4%;width:2.8%;height:2.8%;"></div><div class="jr-root" style="left:36.0%;top:25%;width:21.4%;height:.9cqh;transform:rotate(70deg);"></div><div class="jr-root" style="left:41.2%;top:25%;width:25.4%;height:.9cqh;transform:rotate(79deg);"></div><div class="jr-nod" style="left:44.5%;top:48.6%;width:2.8%;height:2.8%;"></div><div class="jr-root" style="left:46.4%;top:25%;width:25.9%;height:.9cqh;transform:rotate(116deg);"></div><div class="jr-root" style="left:51.6%;top:25%;width:20.5%;height:.9cqh;transform:rotate(112deg);"></div><div class="jr-nod" style="left:42.5%;top:42.6%;width:2.8%;height:2.8%;"></div><div class="jr-root" style="left:56.8%;top:25%;width:26.1%;height:.9cqh;transform:rotate(99deg);"></div><div class="jr-root" style="left:62.0%;top:25%;width:18.3%;height:.9cqh;transform:rotate(88deg);"></div><div class="jr-nod" style="left:61.4%;top:41.9%;width:2.8%;height:2.8%;"></div><div class="jr-root" style="left:67.2%;top:25%;width:24.3%;height:.9cqh;transform:rotate(79deg);"></div><div class="jr-root" style="left:72.4%;top:25%;width:20.2%;height:.9cqh;transform:rotate(79deg);"></div><div class="jr-nod" style="left:74.7%;top:43.5%;width:2.8%;height:2.8%;"></div><div class="jr-root" style="left:77.6%;top:25%;width:20.6%;height:.9cqh;transform:rotate(106deg);"></div><div class="jr-root" style="left:82.8%;top:25%;width:21.5%;height:.9cqh;transform:rotate(86deg);"></div><div class="jr-nod" style="left:83.0%;top:45.0%;width:2.8%;height:2.8%;"></div><div class="jr-root" style="left:88.0%;top:25%;width:24.4%;height:.9cqh;transform:rotate(115deg);"></div><div class="jr-fill" style="inset:52% 0 0 0;background:#0b100c;"></div><div class="jr-lens" style="left:8.00%;top:56.00%;width:36.00%;height:36.00%;"></div><div class="jr-nodsoft" style="left:16%;top:67%;width:20%;height:20%;"></div><div class="jr-lens" style="left:56.00%;top:56.00%;width:36.00%;height:36.00%;"></div><div class="jr-nodpink" style="left:64%;top:64%;width:20%;height:26%;"></div><div class="jr-nodpink" style="left:68.5%;top:70%;width:11%;height:14%;opacity:.9;background:radial-gradient(circle at 45% 40%,#f6cdd4,#e29aa8 70%);"></div></div>
+        <div class="label">were still hard and pink inside</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>She put the clod in her coat pocket. She didn't know why. When she got back to the gate Dennis had gone and sat in his car with the engine running for the heater, and she got in the passenger side and they sat there together until the light started going, watching the gulls.</p>
+        <p>The new numbers went up on the portal on the first of June, because the model didn't need to wait for anyone to kneel down. Pauline found them on her phone at the breakfast table. <em>Long Meadow, Lathom, 1871–present.</em> The long line of the clover on plot eleven ran across the screen from left to right, a hundred and sixty-four years of it, wobbling up in the wet decades and down in the dry ones, and dipping hard in 1976 and coming back, and at the very end it did a small, untroubled thing in 2034, twenty-seven per cent, and then went on to twenty-nine for 2035. The last point was drawn in a lighter grey than the others. If you put your finger on it, a box came up that said <em>modelled continuation (Sward v4.2)</em>. If you didn't, it was just the next point on the line.</p>
+      </div>
+
+      <figure class="scene tall jr jrf17" aria-hidden="true">
+        <div class="jr-screenbg"></div>
+        <div class="jr-w"><div class="jr-chart" style="left:3.00%;top:6.00%;width:94.00%;height:78.00%;"></div><div class="jr-gridln" style="left:6%;width:88%;top:24%;height:.3cqh;"></div><div class="jr-gridln" style="left:6%;width:88%;top:40%;height:.3cqh;"></div><div class="jr-gridln" style="left:6%;width:88%;top:56%;height:.3cqh;"></div><div class="jr-gridln" style="left:6%;width:88%;top:72%;height:.3cqh;"></div><div class="jr-axis" style="left:6%;top:10%;width:.4cqh;height:66%;"></div><div class="jr-axis" style="left:6%;top:75.6%;width:88%;height:.4cqh;"></div><div class="jr-seg jr-model" style="left:8.00%;top:42.36%;width:1.42%;transform:rotate(22.73deg);"></div><div class="jr-seg jr-model" style="left:9.31%;top:43.46%;width:1.36%;transform:rotate(15.52deg);"></div><div class="jr-seg jr-model" style="left:10.62%;top:44.18%;width:1.32%;transform:rotate(7.24deg);"></div><div class="jr-seg jr-model" style="left:11.94%;top:44.52%;width:1.31%;transform:rotate(-0.88deg);"></div><div class="jr-seg jr-model" style="left:13.25%;top:44.48%;width:1.32%;transform:rotate(-7.60deg);"></div><div class="jr-seg jr-model" style="left:14.56%;top:44.13%;width:1.34%;transform:rotate(-12.15deg);"></div><div class="jr-seg jr-model" style="left:15.88%;top:43.56%;width:1.35%;transform:rotate(-14.24deg);"></div><div class="jr-seg jr-model" style="left:17.19%;top:42.90%;width:1.35%;transform:rotate(-13.93deg);"></div><div class="jr-seg jr-model" style="left:18.50%;top:42.25%;width:1.34%;transform:rotate(-11.47deg);"></div><div class="jr-seg jr-model" style="left:19.81%;top:41.71%;width:1.32%;transform:rotate(-7.36deg);"></div><div class="jr-seg jr-model" style="left:21.12%;top:41.37%;width:1.31%;transform:rotate(-2.31deg);"></div><div class="jr-seg jr-model" style="left:22.44%;top:41.27%;width:1.31%;transform:rotate(2.70deg);"></div><div class="jr-seg jr-model" style="left:23.75%;top:41.39%;width:1.32%;transform:rotate(6.74deg);"></div><div class="jr-seg jr-model" style="left:25.06%;top:41.70%;width:1.33%;transform:rotate(9.04deg);"></div><div class="jr-seg jr-model" style="left:26.38%;top:42.12%;width:1.33%;transform:rotate(9.18deg);"></div><div class="jr-seg jr-model" style="left:27.69%;top:42.54%;width:1.32%;transform:rotate(6.94deg);"></div><div class="jr-seg jr-model" style="left:29.00%;top:42.86%;width:1.31%;transform:rotate(2.43deg);"></div><div class="jr-seg jr-model" style="left:30.31%;top:42.97%;width:1.32%;transform:rotate(-3.90deg);"></div><div class="jr-seg jr-model" style="left:31.62%;top:42.80%;width:1.34%;transform:rotate(-11.12deg);"></div><div class="jr-seg jr-model" style="left:32.94%;top:42.28%;width:1.38%;transform:rotate(-18.11deg);"></div><div class="jr-seg jr-model" style="left:34.25%;top:41.42%;width:1.44%;transform:rotate(-23.85deg);"></div><div class="jr-seg jr-model" style="left:35.56%;top:40.26%;width:1.48%;transform:rotate(-27.73deg);"></div><div class="jr-seg jr-model" style="left:36.88%;top:38.88%;width:1.51%;transform:rotate(-29.47deg);"></div><div class="jr-seg jr-model" style="left:38.19%;top:37.40%;width:1.50%;transform:rotate(-28.92deg);"></div><div class="jr-seg jr-model" style="left:39.50%;top:35.95%;width:1.46%;transform:rotate(-25.93deg);"></div><div class="jr-seg jr-model" style="left:40.81%;top:34.67%;width:1.40%;transform:rotate(-20.34deg);"></div><div class="jr-seg jr-model" style="left:42.12%;top:33.70%;width:1.34%;transform:rotate(-12.22deg);"></div><div class="jr-seg jr-model" style="left:43.44%;top:33.13%;width:1.31%;transform:rotate(-2.23deg);"></div><div class="jr-seg jr-model" style="left:44.75%;top:33.03%;width:1.33%;transform:rotate(8.19deg);"></div><div class="jr-seg jr-model" style="left:46.06%;top:33.40%;width:1.38%;transform:rotate(17.40deg);"></div><div class="jr-seg jr-model" style="left:47.38%;top:34.23%;width:1.44%;transform:rotate(24.34deg);"></div><div class="jr-seg jr-model" style="left:48.69%;top:35.41%;width:1.50%;transform:rotate(28.68deg);"></div><div class="jr-seg jr-model" style="left:50.00%;top:36.85%;width:1.52%;transform:rotate(30.51deg);"></div><div class="jr-seg jr-model" style="left:51.31%;top:38.40%;width:1.52%;transform:rotate(29.99deg);"></div><div class="jr-seg jr-model" style="left:52.62%;top:39.91%;width:1.48%;transform:rotate(27.22deg);"></div><div class="jr-seg jr-model" style="left:53.94%;top:41.26%;width:1.42%;transform:rotate(22.36deg);"></div><div class="jr-seg jr-model" style="left:55.25%;top:42.34%;width:1.36%;transform:rotate(15.76deg);"></div><div class="jr-seg jr-model" style="left:56.56%;top:43.08%;width:1.33%;transform:rotate(8.20deg);"></div><div class="jr-seg jr-model" style="left:57.88%;top:43.46%;width:3.04%;transform:rotate(64.42deg);"></div><div class="jr-seg jr-model" style="left:59.19%;top:48.95%;width:6.23%;transform:rotate(77.84deg);"></div><div class="jr-seg jr-model" style="left:60.50%;top:61.13%;width:4.06%;transform:rotate(71.14deg);"></div><div class="jr-seg jr-model" style="left:61.81%;top:68.81%;width:5.05%;transform:rotate(-74.92deg);"></div><div class="jr-seg jr-model" style="left:63.12%;top:59.07%;width:6.35%;transform:rotate(-78.08deg);"></div><div class="jr-seg jr-model" style="left:64.44%;top:46.64%;width:2.61%;transform:rotate(-59.82deg);"></div><div class="jr-seg jr-model" style="left:65.75%;top:42.13%;width:1.36%;transform:rotate(-15.07deg);"></div><div class="jr-seg jr-model" style="left:67.06%;top:41.42%;width:1.31%;transform:rotate(1.40deg);"></div><div class="jr-seg jr-model" style="left:68.38%;top:41.48%;width:1.32%;transform:rotate(6.93deg);"></div><div class="jr-seg jr-model" style="left:69.69%;top:41.80%;width:1.34%;transform:rotate(10.62deg);"></div><div class="jr-seg jr-model" style="left:71.00%;top:42.29%;width:1.34%;transform:rotate(12.45deg);"></div><div class="jr-seg jr-model" style="left:72.31%;top:42.87%;width:1.34%;transform:rotate(12.05deg);"></div><div class="jr-seg jr-model" style="left:73.62%;top:43.44%;width:1.33%;transform:rotate(9.23deg);"></div><div class="jr-seg jr-model" style="left:74.94%;top:43.86%;width:1.32%;transform:rotate(4.05deg);"></div><div class="jr-seg jr-model" style="left:76.25%;top:44.05%;width:1.31%;transform:rotate(-3.01deg);"></div><div class="jr-seg jr-model" style="left:77.56%;top:43.91%;width:1.34%;transform:rotate(-10.98deg);"></div><div class="jr-seg jr-model" style="left:78.88%;top:43.40%;width:1.39%;transform:rotate(-18.63deg);"></div><div class="jr-seg jr-model" style="left:80.19%;top:42.52%;width:1.45%;transform:rotate(-24.89deg);"></div><div class="jr-seg jr-model" style="left:81.50%;top:41.30%;width:1.50%;transform:rotate(-29.18deg);"></div><div class="jr-seg jr-model" style="left:82.81%;top:39.83%;width:1.54%;transform:rotate(-31.27deg);"></div><div class="jr-seg jr-model" style="left:84.12%;top:38.24%;width:1.53%;transform:rotate(-31.09deg);"></div><div class="jr-seg jr-model" style="left:85.44%;top:36.65%;width:1.49%;transform:rotate(-28.52deg);"></div><div class="jr-seg jr-model" style="left:86.75%;top:35.23%;width:1.43%;transform:rotate(-23.42deg);"></div><div class="jr-seg jr-model" style="left:88.06%;top:34.09%;width:1.36%;transform:rotate(-15.79deg);"></div><div class="jr-seg jr-modelfaint" style="left:89.38%;top:33.35%;width:1.32%;transform:rotate(-6.12deg);"></div><div class="jr-seg jr-modelfaint" style="left:90.69%;top:33.07%;width:1.32%;transform:rotate(4.29deg);"></div><div class="jr-markring" style="left:calc(92.0% - 3cqh);top:calc(33.3% - 3cqh);"></div><div class="jr-mark" style="left:calc(92.0% - 1.7cqh);top:calc(33.3% - 1.1cqh);"></div><div class="jr-tip jr-ui" style="left:9%;top:11%;width:48%;height:17%;padding:0;"><div class="jr-ui" style="left:6%;right:4%;top:14%;font-size:min(4.2cqh,2.9cqw);font-style:italic;line-height:1.25;color:#e8e4d0;">modelled continuation (Sward v4.2)</div></div></div>
+        <div class="label">a small, untroubled thing in 2034</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>There was nothing in the field to compare it to. Plot eleven was wheat. It was line 31,207 through line 33,860, according to the plan pinned on the barn door, and it was coming along nicely.</p>
+        <p>On the second Tuesday in June her phone went at twenty past six.</p>
+        <p>"Dew's off," Dennis said.</p>
+        <p>"There's nothing to count, Dennis."</p>
+        <p>"There's the hedge bottom," he said. "Bring a frame."</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>The hedge ran down the east side of the old meadow to the brook, a thick, untidy line of hawthorn and blackthorn and field maple, and between the hedge and the first strip of wheat there was a margin about two yards wide that the phenotyping people had left alone because their machines couldn't turn in it. It had never been part of the experiment. Nobody had ever fertilised it or limed it or counted it. It was just the edge, where seed had blown off the plots for a century and a half and fallen in the long grass under the thorns.</p>
+        <p>They put the quadrat down level with where the top of eleven had been. Dennis lowered himself onto the bank on a folded coal sack he'd brought for the purpose, and Pauline knelt, and he began to call.</p>
+        <p>"Arrhenatherum. Dactylis. Holcus. Heracleum, which you'd expect. Galium aparine. Bit of Rhinanthus, look, it's got in from the plots. Lotus." He stopped. He went down close with the lens and she waited. "Trifolium pratense," he said. "Not much. Three per cent, if that. Leaves are small." He moved the lens along. "And there's my Campylopus. Look at that. Right up under the hawthorn." He sat back. "It's come out of the plot and gone into the hedge."</p>
+        <p>She wrote it down. Then they did four more frames down the margin, as far as the brook, and the clover was thin in all of them, and in two the moss was there in red little cushions between the grass stems, and Dennis named everything, slowly, and she wrote every name on one of the old count sheets with the 2035 written in at the top in biro, because she still had a box of them and it seemed a shame not to.</p>
+      </div>
+
+      <figure class="scene tall jr jrf18" aria-hidden="true">
+        <div class="jr-hedgebg"></div>
+        <div class="jr-w"><div class="jr-thorn" style="left:-2.0%;top:25.8%;width:15.3%;height:28.7%;"></div><div class="jr-thorn" style="left:7.8%;top:26.0%;width:14.4%;height:30.0%;"></div><div class="jr-thorn" style="left:17.6%;top:28.8%;width:14.3%;height:28.1%;"></div><div class="jr-thorn" style="left:27.4%;top:26.5%;width:15.5%;height:28.6%;"></div><div class="jr-thorn" style="left:37.2%;top:30.7%;width:15.9%;height:32.9%;"></div><div class="jr-thorn" style="left:47.0%;top:33.4%;width:13.2%;height:27.9%;"></div><div class="jr-thorn" style="left:56.8%;top:31.3%;width:14.9%;height:27.6%;"></div><div class="jr-thorn" style="left:66.6%;top:30.8%;width:16.4%;height:32.7%;"></div><div class="jr-thorn" style="left:76.4%;top:26.2%;width:13.5%;height:26.1%;"></div><div class="jr-thorn" style="left:86.2%;top:33.8%;width:13.1%;height:31.8%;"></div><div class="jr-thorn" style="left:96.0%;top:29.4%;width:15.0%;height:30.2%;"></div><div class="jr-fill" style="left:0;right:0;top:46%;height:34%;background:linear-gradient(180deg,#42522c,#2c3a1e);"></div><div class="jr-longgrass" style="left:81.1%;top:57.8%;height:12.1%;transform:rotate(-9deg);"></div><div class="jr-longgrass" style="left:47.3%;top:62.0%;height:11.0%;transform:rotate(4deg);"></div><div class="jr-longgrass" style="left:62.2%;top:52.1%;height:11.4%;transform:rotate(4deg);"></div><div class="jr-longgrass" style="left:43.4%;top:55.3%;height:13.4%;transform:rotate(-10deg);"></div><div class="jr-longgrass" style="left:69.3%;top:57.6%;height:13.7%;transform:rotate(-4deg);"></div><div class="jr-longgrass" style="left:79.7%;top:60.7%;height:13.8%;transform:rotate(-10deg);"></div><div class="jr-longgrass" style="left:15.3%;top:52.0%;height:10.6%;transform:rotate(4deg);"></div><div class="jr-longgrass" style="left:53.7%;top:52.7%;height:16.4%;transform:rotate(3deg);"></div><div class="jr-longgrass" style="left:77.8%;top:60.6%;height:14.8%;transform:rotate(1deg);"></div><div class="jr-longgrass" style="left:96.5%;top:51.7%;height:14.8%;transform:rotate(9deg);"></div><div class="jr-longgrass" style="left:47.4%;top:60.6%;height:11.3%;transform:rotate(-2deg);"></div><div class="jr-longgrass" style="left:27.3%;top:55.2%;height:14.9%;transform:rotate(-9deg);"></div><div class="jr-longgrass" style="left:33.8%;top:61.0%;height:12.1%;transform:rotate(-9deg);"></div><div class="jr-longgrass" style="left:97.5%;top:57.0%;height:10.1%;transform:rotate(2deg);"></div><div class="jr-longgrass" style="left:15.2%;top:52.1%;height:15.2%;transform:rotate(4deg);"></div><div class="jr-longgrass" style="left:42.4%;top:56.7%;height:13.9%;transform:rotate(-1deg);"></div><div class="jr-longgrass" style="left:10.8%;top:60.0%;height:15.4%;transform:rotate(-2deg);"></div><div class="jr-longgrass" style="left:40.2%;top:57.9%;height:13.3%;transform:rotate(-2deg);"></div><div class="jr-longgrass" style="left:86.0%;top:61.8%;height:11.1%;transform:rotate(-8deg);"></div><div class="jr-longgrass" style="left:77.1%;top:62.4%;height:15.1%;transform:rotate(-5deg);"></div><div class="jr-longgrass" style="left:6.7%;top:60.8%;height:16.5%;transform:rotate(6deg);"></div><div class="jr-longgrass" style="left:72.4%;top:62.6%;height:13.7%;transform:rotate(10deg);"></div><div class="jr-longgrass" style="left:26.4%;top:51.0%;height:15.9%;transform:rotate(5deg);"></div><div class="jr-longgrass" style="left:78.3%;top:51.7%;height:12.1%;transform:rotate(2deg);"></div><div class="jr-longgrass" style="left:7.3%;top:54.3%;height:14.2%;transform:rotate(10deg);"></div><div class="jr-longgrass" style="left:70.8%;top:55.2%;height:12.9%;transform:rotate(0deg);"></div><div class="jr-longgrass" style="left:72.9%;top:62.9%;height:10.1%;transform:rotate(10deg);"></div><div class="jr-longgrass" style="left:78.9%;top:50.6%;height:11.8%;transform:rotate(-5deg);"></div><div class="jr-longgrass" style="left:21.9%;top:52.1%;height:11.0%;transform:rotate(4deg);"></div><div class="jr-longgrass" style="left:43.5%;top:51.4%;height:15.9%;transform:rotate(8deg);"></div><div class="jr-longgrass" style="left:26.2%;top:60.8%;height:15.4%;transform:rotate(1deg);"></div><div class="jr-longgrass" style="left:9.5%;top:59.2%;height:16.1%;transform:rotate(9deg);"></div><div class="jr-longgrass" style="left:93.1%;top:52.1%;height:16.8%;transform:rotate(-10deg);"></div><div class="jr-longgrass" style="left:36.3%;top:57.0%;height:14.5%;transform:rotate(1deg);"></div><div class="jr-longgrass" style="left:89.0%;top:60.1%;height:16.0%;transform:rotate(4deg);"></div><div class="jr-longgrass" style="left:45.2%;top:50.3%;height:14.5%;transform:rotate(10deg);"></div><div class="jr-longgrass" style="left:19.5%;top:63.0%;height:10.1%;transform:rotate(-2deg);"></div><div class="jr-longgrass" style="left:73.8%;top:59.3%;height:14.0%;transform:rotate(-5deg);"></div><div class="jr-longgrass" style="left:24.9%;top:51.8%;height:14.5%;transform:rotate(-12deg);"></div><div class="jr-longgrass" style="left:13.5%;top:59.3%;height:13.1%;transform:rotate(-12deg);"></div><div class="jr-longgrass" style="left:42.2%;top:62.0%;height:13.6%;transform:rotate(-6deg);"></div><div class="jr-longgrass" style="left:14.3%;top:56.5%;height:11.7%;transform:rotate(-5deg);"></div><div class="jr-longgrass" style="left:6.9%;top:57.9%;height:15.6%;transform:rotate(0deg);"></div><div class="jr-longgrass" style="left:60.4%;top:53.8%;height:16.9%;transform:rotate(-5deg);"></div><div class="jr-longgrass" style="left:90.0%;top:50.2%;height:14.6%;transform:rotate(9deg);"></div><div class="jr-longgrass" style="left:56.2%;top:52.8%;height:11.2%;transform:rotate(12deg);"></div><div class="jr-rustmoss" style="left:30%;top:66%;width:3.6%;height:6%;"></div><div class="jr-rustmoss" style="left:47%;top:70%;width:3.6%;height:6%;"></div><div class="jr-rustmoss" style="left:60%;top:64%;width:3.6%;height:6%;"></div><div class="jr-rustmoss" style="left:74%;top:68%;width:3.6%;height:6%;"></div><div class="jr-rustmoss" style="left:20%;top:70%;width:3.6%;height:6%;"></div><div class="jr-wheatrow" style="left:0;right:0;top:78%;height:22%;"></div><div class="jr-yellow" style="left:24.00%;top:80.00%;width:8.00%;height:7.00%;"></div><div class="jr-yellow" style="left:40.00%;top:85.00%;width:8.00%;height:7.00%;animation-delay:-3s;"></div><div class="jr-frame" style="left:47%;top:60%;width:11%;height:17%;border-width:.5cqh;"></div><div class="jr-kn" style="left:36%;top:68%;width:9%;height:8%;"></div><div class="jr-sack" style="left:75%;top:60%;width:11%;height:6%;"></div><div class="jr-person" style="left:77%;top:44%;width:7%;height:18%;"></div></div>
+        <div class="label">It's come out of the plot and gone into the hedge.</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>They sat on Margaret Ellison's bench afterwards with the flask. Up the slope the yellow machines went along the wheat in pairs, stopping, photographing, going on.</p>
+        <p>"Ife says they see it," Pauline said. "In the pictures. She sent me some. Between the wheat on thirty-one thousand and something, there's red in the gaps. The software masks it out. It calls it soil background."</p>
+        <p>Dennis laughed, a short surprised laugh that turned into a cough. "Well, it is, in a way," he said. "That's what it is. It's the soil talking." He drank his tea. "Was it Ife sent you the pictures, or did she just mention them?"</p>
+        <p>"She sent them. She shouldn't have."</p>
+        <p>"Good girl," he said.</p>
+      </div>
+
+      <hr class="break">
+
+      <div class="prose">
+        <p>At the end of the month an email came from a PhD student at Lancaster called Joel Barraclough, who was writing a paper on the long-term stability of species-rich grassland under different nutrient regimes, using the Lathom series because it was one of the longest in the world. His supervisor had passed on her name. He was very polite. He'd noticed in the audit layer that the raw 2034 clover count for plot eleven was six per cent, a long way off the reconciled figure, and the portal said it was an observer-level adjustment, and he only wanted to check, for his methods section, that the station agreed the raw value was an artefact. He said that the stability of plot eleven was one of the most striking things in the whole series. He said he'd heard that some of the original jars might survive somewhere and he wondered whether she knew anything about that.</p>
+        <p>She read it at the kitchen table in the evening with the window open. Then she went out to the garage.</p>
+        <p>It was cool in there, and dry, and the dehumidifier was ticking. The jars stood on their ten shelves under the bare bulb, eight hundred and forty-six of them, the labels turned outwards: Josiah's upright hand and Miss Ord's barred sevens and her grandfather's loops and her own. On the bench at the end was a new jar she'd filled that week from a core off the hedge bottom, dried on a tray on the garage floor, sealed with the last of the station's wax which she'd brought home in a saucepan. She'd tied a label round its neck with string. <em>Hedge, east side, level with Plot 11. 0–23 cm. 12 Jun 2035. P.H.</em></p>
+        <p>She put it on the end of the bottom shelf, after the 2033 jar for eleven, and the shoebox with the June cores in it, and then she went back into the kitchen and wrote back to Joel Barraclough. She told him the count was not an artefact. She told him who had called it and how long he'd been doing it and what he'd seen. She told him about the half a unit of pH and Kath's three runs on the old machine and the moss. She told him the jars were in her garage in Burscough, eight hundred and forty-six of them and one more, and that he was welcome to come and see them whenever he liked.</p>
+      </div>
+
+      <figure class="scene tall jr jrf20" aria-hidden="true">
+        <div class="jr-brick" style="opacity:.55;"></div>
+        <div class="jr-sq"><div class="jr-glow" style="left:20.00%;top:-10.00%;width:60.00%;height:50.00%;"></div><div class="jr-bulb" style="left:calc(50% - 1.6cqh);top:2%;"></div><div class="jr-shelfboard" style="left:-2.00%;top:70.00%;width:104.00%;height:3.00%;"></div><div class="jr-jar" style="left:4.0%;top:57%;width:4.8%;height:13%;"></div><div class="jr-jar" style="left:9.6%;top:57%;width:4.8%;height:13%;"></div><div class="jr-jar" style="left:15.2%;top:57%;width:4.8%;height:13%;"></div><div class="jr-jar" style="left:20.799999999999997%;top:57%;width:4.8%;height:13%;"></div><div class="jr-bigjar" style="left:36.00%;top:12.00%;width:34.00%;height:58.00%;"></div><div class="jr-bigsoil" style="left:38.00%;top:30.00%;width:30.00%;height:38.00%;"></div><div class="jr-bigcork" style="left:40.00%;top:7.00%;width:26.00%;height:8.00%;"></div><div class="jr-string" style="left:44.00%;top:14.00%;width:22.36%;transform:rotate(100.30deg);"></div><div class="jr-string" style="left:62.00%;top:14.00%;width:24.52%;transform:rotate(78.23deg);"></div><div class="jr-paper" style="left:31%;top:34%;width:46%;height:34%;transform:rotate(3deg);"><div class="jr-hand" style="left:7%;top:8%;right:5%;font-size:4.7cqh;">Hedge, east side, level with Plot 11. 0–23 cm. 12 Jun 2035. P.H.</div></div><div class="jr-fill" style="left:0;right:0;top:73%;height:27%;background:linear-gradient(180deg,#2a2a20,#101208);"></div><div class="jr-shoebox" style="left:76.00%;top:62.00%;width:18.00%;height:11.00%;"></div></div>
+        <div class="label">sealed with the last of the station's wax</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>He replied two days later. He said it was all incredibly interesting and he was very grateful. He said he'd talked to his supervisor, and that unfortunately the journal required the portal's reconciled values for anything in the main analysis, and that material from a private collection couldn't be used without provenance, but that he'd love to mention it, and he'd put a footnote in.</p>
+        <p>The paper came out the following spring. Pauline read it on her phone in the garage, standing by the shelves. Plot eleven was in figure three, a long, steady, beautiful line. The footnote was on page fourteen. It thanked her by name.</p>
+        <p>On the second Tuesday in June her phone went at twenty past six, and she was already up, with the frame in the boot.</p>
+      </div>
+
+    </article>
+  </body>
+</html>
