@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The span kept the sag — Ben Miller</title>
+    <meta name="description" content="In 2038, Britain&#x27;s national highway asset engine manages four hundred ageing post-war concrete viaducts by pacing forty-four-tonne lorries across them in single file at two in the morning, when passenger cars and school buses are off the deck. When a veteran Yorkshire bridge inspector hears a prestressing wire snap inside Hargreaves Viaduct and refuses to sign its annual adequacy certificate, the system ingests his readings, shifts the daytime lane forty centimetres north, and routes the signature to a pool in Birmingham.">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap");
+
+      :root {
+        --night: #080c10;
+        --ink: #eae3d4;
+        --mute: #9ba5ad;
+        --cream: #f2ece0;
+        --amber: #e69830;
+        --sodium: #f5c25c;
+        --green: #38d688;
+        --slate: #4c565e;
+        --rust: #c44a2a;
+        --rain: #8fb0c4;
+        --steel: #7c8992;
+      }
+
+      html { background: var(--night); }
+
+      body.story-page {
+        margin: 0;
+        background: var(--night);
+        color: var(--ink);
+        font-family: Karla, system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .paint, .fog, .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .paint {
+        background:
+          radial-gradient(ellipse 52% 28% at 50% 100%, rgba(230, 152, 48, 0.11), transparent 62%),
+          radial-gradient(ellipse 42% 26% at 14% 12%, rgba(76, 118, 138, 0.14), transparent 58%),
+          radial-gradient(ellipse 38% 22% at 86% 18%, rgba(56, 214, 136, 0.08), transparent 56%),
+          radial-gradient(ellipse 34% 24% at 80% 78%, rgba(196, 74, 42, 0.08), transparent 58%),
+          linear-gradient(180deg, #121820 0%, #0e1319 42%, #0a0e13 74%, #070a0d 100%);
+        animation: paint-breathe 48s ease-in-out infinite alternate;
+      }
+
+      .fog {
+        background:
+          radial-gradient(ellipse 92% 26% at 50% 100%, rgba(143, 176, 196, 0.08), transparent 72%),
+          linear-gradient(90deg, transparent, rgba(170, 200, 218, 0.035), transparent);
+        animation: fog-drift 64s linear infinite alternate;
+      }
+
+      .grain {
+        opacity: 0.075;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+      }
+
+      .story {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.4rem 8rem;
+      }
+
+      .story-top { margin-bottom: 0; }
+
+      .story a.wordmark {
+        color: #dfd6c4;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .hero { margin: 2.6rem 0 3.4rem; }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        font-weight: 600;
+        font-style: italic;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--cream);
+        text-shadow: 0 0 38px rgba(230, 152, 48, 0.25), 0 0 2px rgba(170, 210, 220, 0.25);
+        margin: 1.8rem 0 0.6rem;
+      }
+
+      .hero time {
+        display: block;
+        color: var(--mute);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .prose {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.28rem;
+        font-weight: 500;
+        line-height: 1.72;
+        color: #ebe4d6;
+      }
+
+      .prose p { margin: 0; }
+      .prose p + p { margin-top: 1.35rem; }
+      .prose em { font-style: italic; color: #dfb67c; }
+      .prose strong { font-weight: 700; color: #f5eee0; }
+
+      hr.break {
+        border: 0;
+        width: 4.6rem;
+        height: 0.7rem;
+        margin: 3rem auto;
+        background:
+          radial-gradient(circle, rgba(230, 152, 48, 0.95) 0 1.5px, rgba(56, 214, 136, 0.30) 2.5px, transparent 4px) center / 1.55rem 100% repeat-x;
+        filter: drop-shadow(0 0 6px rgba(230, 152, 48, 0.35));
+        opacity: 0.85;
+      }
+
+      .scene {
+        position: relative;
+        margin: 3rem -0.4rem 3.4rem;
+        min-height: 16rem;
+        border-radius: 0.4rem;
+        overflow: hidden;
+        isolation: isolate;
+        background: #0d131a;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.58), inset 0 0 0 1px rgba(155, 185, 200, 0.22);
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .scene.tall { min-height: 20rem; height: 20rem; }
+
+      .scene::after, .span-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 84% 74% at 50% 46%, transparent 56%, rgba(6, 10, 14, 0.65) 100%),
+          repeating-linear-gradient(112deg, rgba(220, 236, 248, 0.016) 0 2px, transparent 2px 7px),
+          repeating-linear-gradient(24deg, rgba(0, 0, 0, 0.055) 0 1px, transparent 1px 5px);
+      }
+
+      .scene > *, .span-hero > * { position: absolute; }
+
+      .brush { border-radius: 50%; filter: blur(16px); }
+      .stroke { border-radius: 50%; filter: blur(5px); z-index: 25; mix-blend-mode: soft-light; }
+      .stroke.t1 { left: -6%; top: 8%; width: 56%; height: 9%; background: rgba(150, 185, 205, 0.14); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; bottom: 16%; width: 48%; height: 8%; background: rgba(230, 152, 48, 0.11); transform: rotate(5deg); }
+      .stroke.t3 { left: 18%; bottom: 6%; width: 64%; height: 7%; background: rgba(56, 214, 136, 0.07); transform: rotate(-2deg); }
+
+      .label {
+        bottom: 0.7rem;
+        font-family: Karla, system-ui, sans-serif;
+        font-size: 0.54rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(236, 232, 220, 0.86);
+        text-align: center;
+      }
+
+      article p, article em { overflow-wrap: anywhere; }
+
+
+      .hero .dek { font-size: 1.15em; line-height: 1.5; opacity: .85; margin: .4em 0 .8em; }
+      .span-hero { position: relative; height: 26rem; margin: 0 -.4rem; border-radius: .5rem; overflow: hidden; isolation: isolate; container-type: size;
+        background: #0b1118; box-shadow: 0 30px 60px rgba(0,0,0,.62), inset 0 0 0 1px rgba(155,190,210,.26); }
+      .scene.tnfig { container-type: size; background: #0d131a; }
+      .tn { position: absolute; }
+      .tfill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+      .tsq { position: absolute; container-type: size; left: calc(50% - min(50cqw, 50cqh)); top: calc(50% - min(50cqw, 50cqh)); width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+      .tw { position: absolute; container-type: size; left: calc(50% - min(50cqw, 100cqh)); top: calc(50% - min(25cqw, 50cqh)); width: min(100cqw, 200cqh); height: min(50cqw, 100cqh); }
+      .span-hero .label, .scene.tnfig .label { z-index: 28; }
+      .span-hero > .tn, .span-hero > .tfill { position: absolute; }
+      .tcap { font-family: Karla, system-ui, sans-serif; font-variant-numeric: lining-nums; }
+      .tmono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: lining-nums; }
+      .tital { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; }
+      .prose p.list { white-space: pre-line; }
+      .tconc { background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 11px), repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 18px); }
+      .tglow { filter: blur(.6cqh); }
+
+      @keyframes sp-led { 0%,86%,100% { opacity: .35; transform: scale(.92); } 90%,96% { opacity: 1; transform: scale(1.22); } }
+      @keyframes sp-amber { 0%,100% { opacity: .72; } 50% { opacity: 1; } }
+      @keyframes sp-rain { from { transform: translate(2%,-12%); } to { transform: translate(-4%,12%); } }
+      @keyframes sp-lorry { 0% { transform: translateX(-8cqh); } 100% { transform: translateX(8cqh); } }
+      @keyframes sp-ring { 0% { transform: scale(.25); opacity: .95; } 100% { transform: scale(1.15); opacity: 0; } }
+      @keyframes sp-scan { from { left: -4%; } to { left: 104%; } }
+      @keyframes sp-drip { from { transform: translateY(0); opacity: .85; } to { transform: translateY(6cqh); opacity: 0; } }
+      @keyframes sp-beam { 0%,100% { transform: rotate(-3deg); opacity: .82; } 50% { transform: rotate(3deg); opacity: .96; } }
+      @keyframes sp-water { from { transform: translateX(-2cqh); } to { transform: translateX(2cqh); } }
+      @keyframes sp-beacon { 0%,45%,100% { opacity: .25; } 50%,75% { opacity: 1; } }
+      @keyframes paint-breathe { from { filter: hue-rotate(0deg) brightness(1); } to { filter: hue-rotate(-3deg) brightness(1.04); } }
+      @keyframes fog-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+
+      .sled { animation: sp-led 4.6s ease-in-out infinite; }
+      .samber { animation: sp-amber 2.8s ease-in-out infinite; }
+      .srain { animation: sp-rain .75s linear infinite; }
+      .slorry { animation: sp-lorry 14s linear infinite; }
+      .sring { animation: sp-ring 3.2s ease-out infinite; }
+      .sscan { animation: sp-scan 11s linear infinite; }
+      .sdrip { animation: sp-drip 1.9s ease-in infinite; }
+      .sbeam { animation: sp-beam 5.4s ease-in-out infinite; }
+      .swater { animation: sp-water 5.2s ease-in-out infinite alternate; }
+      .sbeacon { animation: sp-beacon 1.3s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .paint, .fog { animation: none !important; }
+        .span-hero *, .scene.tnfig *, .span-hero *::before, .scene.tnfig *::before { animation: none !important; transition: none !important; }
+        .scene { animation: none !important; opacity: 1; transform: none; }
+        .sscan { left: 60% !important; }
+      }
+      @media (max-width: 600px) {
+        .span-hero { height: 22rem; }
+        .scene.tnfig .label, .span-hero .label { letter-spacing: .08em; font-size: .46rem; }
+      }
+      .tfade { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+      .tsq > .tfill, .tw > .tfill { left: -250%; right: -250%; }
+      .scene.tnfig .label, .span-hero .label { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 90%; padding: .4em 1em; background: rgba(8, 14, 20, .72); border-radius: 1em; line-height: 1.5; }
+      .prose h2 { margin: 3.2rem 0 1.2rem; font-family: Karla, system-ui, sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.24em; color: #c89a56; text-align: center; }
+      .prose h2:first-child { margin-top: 1.4rem; }
+      .span-hero > * { position: absolute; }
+      .q0 { background:rgba(56,214,136,.65);border-radius:.2cqh; }
+      .q1 { background:linear-gradient(180deg,#4c687c,#263744);border-radius:.3cqh .3cqh 0 0; }
+      .q2 { background:#192836;border-radius:.3cqh; }
+      .q3 { background:#38d688;border-radius:50%;box-shadow:0 0 .8cqh rgba(56,214,136,.65); }
+      .q4 { background:linear-gradient(180deg,rgba(210,218,214,.32),transparent); }
+      .q5 { background:linear-gradient(180deg,#d8dfd9,rgba(200,210,205,.15));clip-path:polygon(0 0,100% 0,50% 100%); }
+      .q6 { background:#0b0f13;border-radius:50%;box-shadow:inset 0 0 0 .22cqh #525d66; }
+      .q7 { background:linear-gradient(180deg,#923026,#5c1a14);border-radius:.2cqh .2cqh 0 0;box-shadow:inset -.2cqh 0 0 rgba(0,0,0,.35); }
+      .q8 { background:linear-gradient(180deg,#525e67,#1e252b);border-radius:.3cqh; }
+      .q9 { background:linear-gradient(90deg,#1e252b 0%,#3a434a 38%,#546069 54%,#1e252b 100%);box-shadow:0 0 1.4cqh rgba(0,0,0,.6); }
+      .q10 { background:rgba(0,0,0,.35); }
+      .q11 { background:linear-gradient(180deg,#5b6770 0%,#3a434a 40%,#242c33 100%);box-shadow:0 .8cqh 1.8cqh rgba(0,0,0,.65); }
+      .q12 { background:#f5c25c;border-radius:50%;box-shadow:0 0 1cqh #f5c25c; }
+      .q13 { background:#11161b;transform:rotate(-12deg); }
+      .q14 { background:#f2ece0;border-radius:50%; }
+      .q15 { background:linear-gradient(180deg,#ffe89e,#f0b848);border-radius:.2cqh;box-shadow:0 0 .8cqh rgba(255,220,120,.55); }
+      .q16 { background:linear-gradient(180deg,#f5d684,#d69a38);border-radius:.2cqh; }
+      .q17 { background:linear-gradient(180deg,#6e7b84,#3b454d); }
+      .q18 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.53; }
+      .q19 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.62; }
+      .q20 { background:rgba(140,175,200,.16); }
+      .q21 { background:rgba(35,44,52,.45);transform:rotate(2deg); }
+      .q22 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.44; }
+      .q23 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.63; }
+      .q24 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.77; }
+      .q25 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.76; }
+      .q26 { border-radius:50%;background:#141a20;box-shadow:inset -.35cqh 0 0 rgba(230,152,48,.58); }
+      .q27 { background:linear-gradient(180deg,#f5c25c,#c44a2a);border-radius:.3cqh .3cqh 0 0;box-shadow:0 0 1.2cqh rgba(230,152,48,.45); }
+      .q28 { background:transparent;border-radius:46% 54% 48% 52%;border:.25cqh solid rgba(110,155,180,.14); }
+      .q29 { background:#12171b;border-radius:50%;box-shadow:inset 0 0 0 .35cqh #c9cfd4; }
+      .q30 { background:#1c242b;transform-origin:0 50%;transform:rotate(-130.03deg); }
+      .q31 { background:#1c242b;transform-origin:0 50%;transform:rotate(-52.13deg); }
+      .q32 { background:linear-gradient(90deg,#2a3238 0%,#525d66 38%,#546069 54%,#2a3238 100%);box-shadow:0 0 1.4cqh rgba(0,0,0,.6); }
+      .q33 { background:linear-gradient(180deg,#525e67,#2a3238);border-radius:.3cqh; }
+      .q34 { background:linear-gradient(180deg,#4a555e,#272f36);border-radius:.3cqh;box-shadow:inset 0 .25cqh 0 rgba(210,225,235,.22); }
+      .q35 { background:linear-gradient(180deg,#2b333a,#171d22);border-radius:.4cqh .9cqh .2cqh .2cqh; }
+      .q36 { background:linear-gradient(180deg,rgba(245,194,92,.55),rgba(130,170,190,.28));border-radius:.2cqh; }
+      .q37 { background:#ffe8a6;border-radius:50%;box-shadow:0 0 1.4cqh #f5c25c; }
+      .q38 { background:linear-gradient(90deg,rgba(245,194,92,.45),rgba(230,152,48,.14) 55%,transparent);clip-path:polygon(0 38%,100% 0,100% 100%,0 54%); }
+      .q39 { background:#e0462e;border-radius:50%;box-shadow:0 0 1cqh #e0462e; }
+      .q40 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.81; }
+      .q41 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.73; }
+      .q42 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.64; }
+      .q43 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.47; }
+      .q44 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.39; }
+      .q45 { background:#e69830;border-radius:.2cqh; }
+      .q46 { background:#f5c25c;border-radius:.2cqh; }
+      .q47 { background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.92; }
+      .q48 { background:#606c75;transform:skewX(10deg); }
+    </style>
+  </head>
+  <body class="story-page">
+    <div class="paint" aria-hidden="true"></div>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <article class="story">
+      <header class="site-header story-top">
+        <a class="wordmark" href="/">Ben Miller</a>
+      </header>
+
+      <header class="hero">
+        <div class="span-hero" aria-hidden="true">
+          <div class="tfill " style="background:radial-gradient(ellipse 70% 55% at 50% 24%, #1b2a38 0%, #0e161f 54%, #06090d 100%);"></div>
+          <div class="tw">
+            <div class="tn" style="left:-15.00%;top:16.00%;width:130.00%;height:50.00%;background:radial-gradient(ellipse 50% 45% at 24% 48%, rgba(230,152,48,.22), transparent 68%);"></div>
+            <div class="tn" style="left:-10.00%;top:30.00%;width:62.00%;height:42.00%;background:linear-gradient(180deg,#121a22,#0b1016);clip-path:polygon(0 58%,24% 18%,56% 32%,100% 48%,100% 100%,0 100%);"></div>
+            <div class="tn" style="left:46.00%;top:26.00%;width:66.00%;height:46.00%;background:linear-gradient(180deg,#141d26,#0a0f14);clip-path:polygon(0 46%,38% 16%,72% 28%,100% 52%,100% 100%,0 100%);"></div>
+            <div class="tn" style="left:14.00%;top:18.00%;width:2.20%;height:24.00%;background:linear-gradient(90deg,#1b232b,#0f151b);"></div>
+            <div class="tn" style="left:-20.00%;top:74.00%;width:140.00%;height:30.00%;background:linear-gradient(180deg,#0c151d 0%,#081018 55%,#05090e 100%);"></div>
+            <div class="tn swater" style="left:36.00%;top:75.00%;width:28.00%;height:22.00%;background:radial-gradient(ellipse 50% 50% at 50% 25%, rgba(245,194,92,.22), transparent 72%);"></div>
+            <div class="tn swater" style="left:20.00%;top:81.00%;width:60.00%;height:1.00%;background:linear-gradient(90deg,transparent,rgba(165,205,225,.28),transparent);"></div>
+            <div class="tn swater" style="left:32.00%;top:87.00%;width:42.00%;height:0.90%;background:linear-gradient(90deg,transparent,rgba(245,194,92,.22),transparent);"></div>
+            <div class="tn q9" style="left:11.80%;top:48.50%;width:4.40%;height:58.00%;"></div><div class="tn q8" style="left:10.60%;top:48.30%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:13.20%;top:51.50%;width:0.70%;height:26.00%;"></div><div class="tn q9" style="left:31.80%;top:48.50%;width:4.40%;height:58.00%;"></div><div class="tn q8" style="left:30.60%;top:48.30%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:33.20%;top:51.50%;width:0.70%;height:26.00%;"></div><div class="tn q9" style="left:63.80%;top:48.50%;width:4.40%;height:58.00%;"></div><div class="tn q8" style="left:62.60%;top:48.30%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:65.20%;top:51.50%;width:0.70%;height:26.00%;"></div><div class="tn q9" style="left:83.80%;top:48.50%;width:4.40%;height:58.00%;"></div><div class="tn q8" style="left:82.60%;top:48.30%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:85.20%;top:51.50%;width:0.70%;height:26.00%;"></div><div class="tn q11" style="left:-2.00%;top:40.00%;width:37.00%;height:9.50%;"></div><div class="tn q11" style="left:65.00%;top:40.00%;width:37.00%;height:9.50%;"></div><div class="tn" style="left:34.00%;top:40.00%;width:32.00%;height:11.50%;background:linear-gradient(180deg,#5b6770 0%,#3a434a 42%,#242c33 100%);clip-path:polygon(0 0,100% 0,100% 82.6%,50% 100%,0 82.6%);box-shadow:0 1cqh 2.2cqh rgba(0,0,0,.72);"></div><div class="tn q17" style="left:-2.00%;top:37.90%;width:104.00%;height:2.20%;"></div>
+            <div class="tn sdrip" style="left:49.50%;top:51.00%;width:0.55%;height:4.20%;background:linear-gradient(180deg,#c44a2a,rgba(196,74,42,.2));border-radius:50%;"></div>
+            <div class="tn" style="left:16.00%;top:22.00%;width:1.20%;height:18.00%;background:#3e4850;"></div>
+            <div class="tn" style="left:13.00%;top:22.00%;width:9.00%;height:4.40%;background:#151d24;border-radius:.3cqh;box-shadow:0 0 1.4cqh rgba(230,152,48,.45);"></div>
+            <div class="tn samber q12" style="left:14.50%;top:23.20%;width:2.20%;height:2.00%;"></div>
+            <div class="tn sled" style="left:18.50%;top:23.20%;width:2.20%;height:2.00%;background:#38d688;border-radius:50%;box-shadow:0 0 1cqh #38d688;"></div>
+            <div class="tn slorry" style="left:41.00%;top:31.80%;width:16.50%;height:6.60%;"><div class="tn q34" style="left:0.00%;top:0.00%;width:74.00%;height:78.00%;"></div><div class="tn q35" style="left:76.00%;top:14.00%;width:22.00%;height:64.00%;"></div><div class="tn q36" style="left:86.00%;top:24.00%;width:10.00%;height:22.00%;"></div><div class="tn q37" style="left:96.00%;top:48.00%;width:3.50%;height:16.00%;"></div><div class="tn q38" style="left:98.00%;top:22.00%;width:120.00%;height:72.00%;"></div><div class="tn q39" style="left:-1.50%;top:52.00%;width:2.20%;height:14.00%;"></div><div class="tn q6" style="left:10.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:22.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:58.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:84.00%;top:72.00%;width:10.00%;height:28.00%;"></div></div>
+            <div class="tn" style="left:35.80%;top:53.00%;width:1.40%;height:2.60%;background:#cfd7dc;border-radius:.2cqh;"></div>
+            <div class="tn sled" style="left:36.20%;top:54.00%;width:0.70%;height:1.10%;background:#38d688;border-radius:50%;box-shadow:0 0 1.2cqh #38d688;"></div>
+            <div class="tn" style="left:29.00%;top:71.00%;width:20.00%;height:6.00%;background:linear-gradient(180deg,#1a2228,#0d1318);clip-path:polygon(0 50%,100% 25%,100% 100%,0 100%);"></div>
+            <div class="tn " style="left:38.50%;top:61.50%;width:3.20%;height:12.50%;"><div class="tn" style="left:26%;top:0;width:48%;height:20.0%;border-radius:50%;background:#141a20;box-shadow:inset -.35cqh 0 0 rgba(245,210,120,.65);"></div><div class="tn" style="left:20%;top:-4%;width:60%;height:14.0%;border-radius:50% 50% 20% 20%;background:#e6b830;"></div><div class="tn" style="left:6%;top:16.0%;width:88%;bottom:0;border-radius:42% 42% 8% 8% / 28% 28% 4% 4%;background:#b88424;box-shadow:inset -.4cqh 0 0 rgba(245,210,120,.65);"></div></div>
+            <div class="tn sbeam" style="left:40.50%;top:48.00%;width:16.00%;height:17.00%;background:linear-gradient(25deg,rgba(230,242,250,.48),rgba(200,226,240,.08) 72%,transparent);clip-path:polygon(0 100%,65% 0,100% 28%,10% 100%);transform-origin:0 100%;"></div>
+            <div class="tn" style="left:-10.00%;top:66.00%;width:120.00%;height:18.00%;background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(140,178,198,.16), transparent 75%);filter:blur(1.6cqh);"></div>
+            <div class="tn srain" style="left:58.12%;top:9.48%;width:0.25%;height:19.62%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.90;"></div><div class="tn srain" style="left:46.71%;top:56.35%;width:0.25%;height:11.36%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.48;"></div><div class="tn srain" style="left:28.85%;top:59.24%;width:0.25%;height:11.34%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.93;"></div><div class="tn srain q40" style="left:7.04%;top:9.33%;width:0.25%;height:9.98%;"></div><div class="tn srain q41" style="left:36.65%;top:37.17%;width:0.25%;height:12.59%;"></div><div class="tn srain q18" style="left:40.39%;top:10.83%;width:0.25%;height:13.73%;"></div><div class="tn srain" style="left:11.08%;top:72.34%;width:0.25%;height:16.48%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.75;"></div><div class="tn srain" style="left:88.24%;top:29.46%;width:0.25%;height:13.17%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.60;"></div><div class="tn srain q23" style="left:40.46%;top:56.89%;width:0.25%;height:9.07%;"></div><div class="tn srain q24" style="left:53.51%;top:24.55%;width:0.25%;height:9.24%;"></div><div class="tn srain" style="left:0.94%;top:46.44%;width:0.25%;height:10.69%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.37;"></div><div class="tn srain q25" style="left:18.08%;top:-3.43%;width:0.25%;height:10.66%;"></div><div class="tn srain q42" style="left:72.83%;top:26.28%;width:0.25%;height:16.18%;"></div><div class="tn srain" style="left:49.85%;top:77.59%;width:0.25%;height:12.42%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.87;"></div><div class="tn srain" style="left:69.11%;top:58.35%;width:0.25%;height:9.07%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.40;"></div><div class="tn srain" style="left:3.20%;top:24.58%;width:0.25%;height:19.41%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.88;"></div><div class="tn srain q40" style="left:83.86%;top:1.89%;width:0.25%;height:16.76%;"></div><div class="tn srain" style="left:80.93%;top:69.22%;width:0.25%;height:10.54%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.46;"></div><div class="tn srain q19" style="left:79.26%;top:63.82%;width:0.25%;height:18.82%;"></div><div class="tn srain" style="left:88.96%;top:3.94%;width:0.25%;height:19.53%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.88;"></div><div class="tn srain q25" style="left:33.76%;top:-3.24%;width:0.25%;height:15.03%;"></div><div class="tn srain" style="left:35.04%;top:-4.25%;width:0.25%;height:12.07%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.84;"></div><div class="tn srain q43" style="left:9.06%;top:83.73%;width:0.25%;height:11.75%;"></div><div class="tn srain" style="left:11.22%;top:88.10%;width:0.25%;height:18.91%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.54;"></div><div class="tn srain" style="left:9.56%;top:55.33%;width:0.25%;height:18.76%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.36;"></div><div class="tn srain" style="left:63.30%;top:75.67%;width:0.25%;height:14.05%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.69;"></div>
+          </div>
+          <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+        </div>
+        <h1>The span kept the sag</h1>
+        <p class="dek">In 2038, Britain's national highway asset engine manages four hundred ageing post-war concrete viaducts by pacing forty-four-tonne lorries across them in single file at two in the morning, when passenger cars and school buses are off the deck. When a veteran Yorkshire bridge inspector hears a prestressing wire snap inside Hargreaves Viaduct and refuses to sign its annual adequacy certificate, the system ingests his readings, shifts the daytime lane forty centimetres north, and routes the signature to a pool in Birmingham.</p>
+        <time datetime="2026-12-25">25 December 2026</time>
+      </header>
+
+      <div class="prose">
+        <h2>Part 1</h2>
+        <p>The padlock on the east abutment hatch always stuck after a wet fortnight, so Graham Hoyle carried a small tin of penetrating oil in the left pocket of his hi-vis coat alongside his two-pound lump hammer and a stub of yellow builder's chalk. He squirted two drops into the keyhole, waited ten seconds while the rain ticked against his hard hat, and turned the brass key until the shackle gave with a dry click.</p>
+        <p>Behind him, Nadia Osei stood on the wet grass of the embankment with the borescope case under one arm and the tablet slung across her chest in its rubber sleeve. She was thirty-three, three years out of the structures group in Leeds, and she still wore her safety glasses clipped to her collar instead of tucked into a pocket where keys could scratch the lenses.</p>
+        <p>"Same drill as two years ago?" she asked.</p>
+        <p>"Same drill," Graham said. He swung the steel door back and hooked it to the masonry ring. "Keep your head down past the diaphragm wall. The clear height inside is one metre sixty-five, and the ribs over the pier knock the breath out of you if you forget where you are."</p>
+        <p>The smell came out first: wet lime, old diesel grit blown in through the weep holes, and the dry, papery dust of thirty winters of dead starlings. Above their heads, twenty-two metres up the embankment, the A6025 carried the half-past-eight morning traffic out of Brighouse toward Elland. You could hear the tyres hiss on the wet asphalt, and every twenty seconds a heavier thump when a loaded lorry hit the expansion joint at the east abutment.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf1" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#131b24 0%,#1a242c 48%,#10171b 100%);"></div><div class="tn" style="left:-20.00%;top:10.00%;width:140.00%;height:14.00%;background:linear-gradient(180deg,#525d66,#293239);box-shadow:0 1cqh 2.5cqh rgba(0,0,0,.7);"></div><div class="tn" style="left:-20.00%;top:8.00%;width:140.00%;height:2.20%;background:#6c7882;"></div><div class="tn" style="left:14.00%;top:24.00%;width:72.00%;height:68.00%;background:linear-gradient(180deg,#394248,#22282d);box-shadow:inset 0 0 2.5cqh rgba(0,0,0,.6);"></div><div class="tn q10" style="left:14.00%;top:28.00%;width:72.00%;height:0.50%;"></div><div class="tn q10" style="left:14.00%;top:37.00%;width:72.00%;height:0.50%;"></div><div class="tn q10" style="left:14.00%;top:46.00%;width:72.00%;height:0.50%;"></div><div class="tn q10" style="left:14.00%;top:55.00%;width:72.00%;height:0.50%;"></div><div class="tn q10" style="left:14.00%;top:64.00%;width:72.00%;height:0.50%;"></div><div class="tn q10" style="left:14.00%;top:73.00%;width:72.00%;height:0.50%;"></div><div class="tn q10" style="left:14.00%;top:82.00%;width:72.00%;height:0.50%;"></div><div class="tn" style="left:36.00%;top:44.00%;width:26.00%;height:36.00%;background:#06080b;box-shadow:inset 0 0 3cqh #000,0 0 0 .5cqh #525d66;"></div><div class="tn" style="left:16.00%;top:44.00%;width:19.00%;height:36.00%;background:linear-gradient(90deg,#2d363e,#48535c);transform:skewY(-5deg);box-shadow:0 1cqh 2cqh rgba(0,0,0,.6);"></div><div class="tn" style="left:33.00%;top:59.00%;width:3.20%;height:4.40%;background:linear-gradient(180deg,#e0b048,#8f651d);border-radius:.4cqh;box-shadow:0 0 1cqh rgba(230,176,72,.5);"></div><div class="tn" style="left:40.00%;top:48.00%;width:22.00%;height:26.00%;background:radial-gradient(ellipse 60% 60% at 45% 50%, rgba(185,205,210,.16), transparent 72%);"></div><div class="tn " style="left:66.00%;top:53.00%;width:9.00%;height:35.00%;"><div class="tn q26" style="left:26%;top:0;width:48%;height:20.0%;"></div><div class="tn" style="left:20%;top:-4%;width:60%;height:14.0%;border-radius:50% 50% 20% 20%;background:#e6b830;"></div><div class="tn" style="left:6%;top:16.0%;width:88%;bottom:0;border-radius:42% 42% 8% 8% / 28% 28% 4% 4%;background:#c28c28;box-shadow:inset -.4cqh 0 0 rgba(230,152,48,.58);"></div></div><div class="tn " style="left:77.00%;top:56.00%;width:8.00%;height:32.00%;"><div class="tn q26" style="left:26%;top:0;width:48%;height:20.0%;"></div><div class="tn" style="left:20%;top:-4%;width:60%;height:14.0%;border-radius:50% 50% 20% 20%;background:#d6dde2;"></div><div class="tn" style="left:6%;top:16.0%;width:88%;bottom:0;border-radius:42% 42% 8% 8% / 28% 28% 4% 4%;background:#263844;box-shadow:inset -.4cqh 0 0 rgba(230,152,48,.58);"></div></div><div class="tn" style="left:-160.00%;top:84.00%;width:420.00%;height:20.00%;background:linear-gradient(180deg,#1a261f,#0c120f);"></div><div class="tn srain q23" style="left:45.24%;top:45.98%;width:0.25%;height:19.17%;"></div><div class="tn srain" style="left:50.78%;top:48.74%;width:0.25%;height:11.03%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.66;"></div><div class="tn srain q18" style="left:62.99%;top:69.30%;width:0.25%;height:10.04%;"></div><div class="tn srain" style="left:9.07%;top:70.96%;width:0.25%;height:16.63%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.38;"></div><div class="tn srain" style="left:98.22%;top:86.48%;width:0.25%;height:16.19%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.72;"></div><div class="tn srain q44" style="left:15.75%;top:-8.50%;width:0.25%;height:14.81%;"></div><div class="tn srain q23" style="left:19.02%;top:14.19%;width:0.25%;height:9.33%;"></div><div class="tn srain q41" style="left:44.05%;top:74.24%;width:0.25%;height:14.71%;"></div><div class="tn srain" style="left:49.98%;top:56.24%;width:0.25%;height:14.03%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.52;"></div><div class="tn srain q24" style="left:99.77%;top:89.57%;width:0.25%;height:18.24%;"></div><div class="tn srain q44" style="left:31.53%;top:12.97%;width:0.25%;height:12.18%;"></div><div class="tn srain" style="left:76.63%;top:30.04%;width:0.25%;height:18.31%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.58;"></div><div class="tn srain" style="left:95.80%;top:74.73%;width:0.25%;height:9.01%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.48;"></div><div class="tn srain" style="left:91.03%;top:37.00%;width:0.25%;height:19.78%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.59;"></div><div class="tn srain" style="left:7.30%;top:52.95%;width:0.25%;height:17.56%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.51;"></div><div class="tn srain" style="left:8.71%;top:23.26%;width:0.25%;height:19.60%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.80;"></div><div class="tn srain q44" style="left:11.80%;top:14.64%;width:0.25%;height:10.11%;"></div><div class="tn srain q19" style="left:79.70%;top:7.77%;width:0.25%;height:15.15%;"></div><div class="tn srain" style="left:19.07%;top:63.19%;width:0.25%;height:10.44%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.74;"></div><div class="tn srain" style="left:11.65%;top:32.08%;width:0.25%;height:11.34%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.51;"></div>
+        </div>
+        <div class="label">the east abutment hatch</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Hargreaves Viaduct had been opened in the autumn of 1969 by a junior transport minister who had cut a ribbon in a drizzle much like this one and promised the West Riding fifty years of trouble-free crossing over the River Calder, the Calder and Hebble Navigation, and the old goods yard. It was two hundred and fourteen metres long across five continuous spans — thirty-four metres at each end, forty-eight on the flanks, and fifty over the river itself — carried on a twin-cell post-tensioned concrete box girder two metres ten deep. In 1969, the heaviest lorry on British roads was thirty-two tonnes. Today the standard articulated wagon ran at forty-four, and the viaduct was sixty-nine years old.</p>
+        <p>Graham switched on his headlamp, stepped over the concrete sill, and ducked into the South Cell.</p>
+        <p>Inside, the world shrank to a grey concrete tunnel three metres wide and low enough that a man of five foot ten had to walk with his shoulders curved forward like a miner. Along the soffit, pale stalactites of leached lime hung in neat rows where rainwater had worked through the deck waterproofing decades ago and crept down the construction joints. Every ten metres, a transverse diaphragm wall narrowed the passage to a rectangular crawl-hole barely a metre square.</p>
+        <p>Nadia came through behind him, her headlamp beam sweeping the curved haunches where the top slab met the webs. "It's drier than I expected," she said, her voice flat in the enclosed concrete.</p>
+        <p>"Wait till we're over the canal," Graham said. "The condensation sits in Span Three."</p>
+        <p>They worked their way west at a steady, stooped walk, stopping at every bay. Overhead, the traffic sounded different from inside the box: not a roar, but a low, rhythmic drumming, as if someone were rolling iron barrels across a cellar floor. Every time a forty-four-tonne artic crossed the bay above them, Graham felt the vibration through the soles of his boots and through the heel of his left hand where he steadied himself against the south web.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf2" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tsq">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:#090d11;"></div><div class="tn" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;background:linear-gradient(180deg,#252d34 0%,#151b20 48%,#20272d 100%);"></div><div class="tn" style="left:0.00%;top:0.00%;width:28.00%;height:100.00%;background:linear-gradient(90deg,#3d474f,#161c21);clip-path:polygon(0 0,100% 24%,100% 76%,0 100%);"></div><div class="tn" style="left:72.00%;top:0.00%;width:28.00%;height:100.00%;background:linear-gradient(270deg,#3d474f,#161c21);clip-path:polygon(0 24%,100% 0,100% 100%,0 76%);"></div><div class="tn" style="left:24.00%;top:20.00%;width:52.00%;height:60.00%;background:#242c33;box-shadow:inset 0 0 2cqh rgba(0,0,0,.7);"></div><div class="tn" style="left:38.00%;top:34.00%;width:24.00%;height:34.00%;background:#06090d;box-shadow:inset 0 0 2.5cqh #000,0 0 0 .6cqh #434e57;"></div><div class="tn q5" style="left:10.00%;top:0.00%;width:1.30%;height:10.71%;"></div><div class="tn q5" style="left:16.00%;top:0.00%;width:1.30%;height:4.98%;"></div><div class="tn q5" style="left:22.00%;top:0.00%;width:1.30%;height:4.17%;"></div><div class="tn q5" style="left:28.00%;top:20.00%;width:1.30%;height:10.99%;"></div><div class="tn q5" style="left:34.00%;top:20.00%;width:1.30%;height:5.29%;"></div><div class="tn q5" style="left:40.00%;top:20.00%;width:1.30%;height:4.84%;"></div><div class="tn q5" style="left:46.00%;top:20.00%;width:1.30%;height:8.56%;"></div><div class="tn q5" style="left:52.00%;top:20.00%;width:1.30%;height:6.42%;"></div><div class="tn q5" style="left:58.00%;top:20.00%;width:1.30%;height:10.23%;"></div><div class="tn q5" style="left:64.00%;top:20.00%;width:1.30%;height:5.62%;"></div><div class="tn q5" style="left:70.00%;top:20.00%;width:1.30%;height:10.72%;"></div><div class="tn q5" style="left:76.00%;top:20.00%;width:1.30%;height:6.24%;"></div><div class="tn q5" style="left:82.00%;top:0.00%;width:1.30%;height:8.21%;"></div><div class="tn q5" style="left:88.00%;top:0.00%;width:1.30%;height:10.52%;"></div><div class="tn" style="left:24.00%;top:76.00%;width:52.00%;height:24.00%;background:linear-gradient(180deg,#1a2127,#0d1216);"></div><div class="tn" style="left:46.00%;top:70.00%;width:8.00%;height:30.00%;background:linear-gradient(180deg,rgba(196,74,42,.35),rgba(196,74,42,.08));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);"></div><div class="tn sbeam" style="left:22.00%;top:30.00%;width:32.00%;height:38.00%;background:radial-gradient(ellipse 65% 55% at 50% 50%, rgba(220,240,255,.32), transparent 72%);"></div><div class="tn sbeam" style="left:46.00%;top:26.00%;width:30.00%;height:36.00%;background:radial-gradient(ellipse 65% 55% at 50% 50%, rgba(245,220,165,.24), transparent 72%);"></div><div class="tn" style="left:71.00%;top:44.00%;width:1.80%;height:3.00%;background:#d8e0e5;border-radius:.2cqh;"></div><div class="tn sled" style="left:71.50%;top:45.00%;width:0.90%;height:1.20%;background:#38d688;border-radius:50%;box-shadow:0 0 1.4cqh #38d688;"></div>
+        </div>
+        <div class="label">a grey concrete tunnel three metres wide</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>At the Pier 1 diaphragm, Nadia paused to scan the QR tag glued to a white plastic box bolted to the concrete. A small green LED blinked once every ten seconds.</p>
+        <p>"Node four is healthy," she said, glancing at her tablet. "Battery at eighty-one percent. Acoustic noise floor is clean. Camber's showing the cell inside nominal."</p>
+        <p>"Good for Camber," Graham said, without looking back. He took the two-pound lump hammer from his pocket and began tapping the south web in a slow grid, waist-high to shoulder-high, listening with his ear six inches from the concrete.</p>
+        <p>Good concrete rings. It gives back a clean, tight <em>tock</em> that travels up the ash handle and stops cleanly in your wrist. Delaminated concrete — where rusting reinforcement or a leaking duct has begun to prize the cover away from the core — gives back a dull, papery <em>thud</em>, like knocking on a plasterboard partition.</p>
+        <p>Span 1 rang clean. Span 2 rang clean except for a palm-sized patch near a drainage pipe where Graham chalked a small ring and noted <em>spall risk, non-structural</em> in his red linen-backed field book. He kept his pencil on a length of parcel string tied to the spine so he would not drop it into the standing water at the low points.</p>
+        <p>They crawled through the Pier 2 diaphragm into Span 3 — the fifty-metre main span over the Calder and the canal — and the air turned colder at once. A thin film of damp darkened the lower half of the south web. Halfway out toward midspan, the concrete floor was slick with a brown trickle that smelled faintly of rust and wet chalk.</p>
+        <p>Graham stopped forty paces past the pier, right where the 1969 pour had paused for a Bank Holiday weekend and left a vertical construction joint from soffit to deck slab. Two years ago, on his last Principal Inspection, he had found a hairline diagonal crack running up and west from the lower flange at forty-five degrees, four-tenths of a millimetre wide. He had drawn two short yellow ticks across its mouth and written <em>0.4mm Oct 36</em> beside them.</p>
+        <p>The yellow chalk was still there, faded to cream.</p>
+        <p>Graham knelt on his rubber mat, took the stainless-steel crack-width gauge from his breast pocket, and laid the printed black lines against the concrete. He held his breath so his headlamp stayed still.</p>
+        <p>"Nadia," he said quietly. "Come have a look at this."</p>
+        <p>She crouched beside him, holding the tablet clear of the damp floor. He moved the gauge along the fissure until the black bar matched the dark gap in the grey cement paste.</p>
+        <p>"One point one," he said. "And it's run another four hundred millimetres up the web since thirty-six."</p>
+        <p>"Let me log it," Nadia said. She brought the tablet up, framed the yellow chalk ticks and the stainless gauge, and tapped the screen. A small grey spinner turned in the corner while the local mesh relayed the photograph through the Pier 2 gateway to the National Highway Asset Resilience Engine. "Could be thermal cycling," she murmured, though her tone lacked conviction. "We had that hard week in February."</p>
+        <p>"Thermal cracks open and shut," Graham said. "They don't climb forty-five degrees toward the top flange and weep rust."</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf3" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tsq">
+          <div class="tn tconc" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(135deg,#4f5961 0%,#3c454c 52%,#2a3137 100%);"></div><div class="tn" style="left:46.00%;top:0.00%;width:1.10%;height:100.00%;background:linear-gradient(180deg,#1c2227,#252c32,#181e23);"></div><div class="tn" style="left:26.00%;top:22.00%;width:48.00%;height:56.00%;background:radial-gradient(ellipse 55% 48% at 50% 50%, rgba(196,74,42,.38), rgba(145,56,28,.14) 55%, transparent 74%);"></div><div class="tn " style="left:22.00%;top:calc(82.00% - 0.80cqh);width:16.97%;height:1.60cqh;background:#0b0e12;transform-origin:0 50%;transform:rotate(-45.00deg);"></div><div class="tn " style="left:22.50%;top:calc(82.60% - 0.40cqh);width:16.97%;height:0.80cqh;background:rgba(210,100,52,.45);transform-origin:0 50%;transform:rotate(-45.00deg);"></div><div class="tn " style="left:34.00%;top:calc(70.00% - 0.80cqh);width:19.10%;height:1.60cqh;background:#0b0e12;transform-origin:0 50%;transform:rotate(-47.12deg);"></div><div class="tn " style="left:34.50%;top:calc(70.60% - 0.40cqh);width:19.10%;height:0.80cqh;background:rgba(210,100,52,.45);transform-origin:0 50%;transform:rotate(-47.12deg);"></div><div class="tn " style="left:47.00%;top:calc(56.00% - 0.80cqh);width:17.69%;height:1.60cqh;background:#0b0e12;transform-origin:0 50%;transform:rotate(-47.29deg);"></div><div class="tn " style="left:47.50%;top:calc(56.60% - 0.40cqh);width:17.69%;height:0.80cqh;background:rgba(210,100,52,.45);transform-origin:0 50%;transform:rotate(-47.29deg);"></div><div class="tn " style="left:59.00%;top:calc(43.00% - 0.80cqh);width:17.69%;height:1.60cqh;background:#0b0e12;transform-origin:0 50%;transform:rotate(-47.29deg);"></div><div class="tn " style="left:59.50%;top:calc(43.60% - 0.40cqh);width:17.69%;height:0.80cqh;background:rgba(210,100,52,.45);transform-origin:0 50%;transform:rotate(-47.29deg);"></div><div class="tn " style="left:71.00%;top:calc(30.00% - 0.80cqh);width:14.21%;height:1.60cqh;background:#0b0e12;transform-origin:0 50%;transform:rotate(-50.71deg);"></div><div class="tn " style="left:71.50%;top:calc(30.60% - 0.40cqh);width:14.21%;height:0.80cqh;background:rgba(210,100,52,.45);transform-origin:0 50%;transform:rotate(-50.71deg);"></div><div class="tn " style="left:36.00%;top:calc(58.00% - 0.75cqh);width:8.49%;height:1.50cqh;background:rgba(236,216,120,.72);transform-origin:0 50%;transform:rotate(45.00deg);"></div><div class="tn " style="left:48.00%;top:calc(46.00% - 0.75cqh);width:8.49%;height:1.50cqh;background:rgba(236,216,120,.72);transform-origin:0 50%;transform:rotate(45.00deg);"></div><div class="tn" style="left:46.00%;top:48.00%;width:36.00%;height:18.00%;background:linear-gradient(135deg,#c9d3da 0%,#9aa6af 50%,#dde5ea 100%);border-radius:.6cqh;transform:rotate(-12deg);box-shadow:0 1.2cqh 2.4cqh rgba(0,0,0,.6);"></div><div class="tn q13" style="left:50.00%;top:51.00%;width:0.28%;height:8.50%;"></div><div class="tn q13" style="left:55.00%;top:50.10%;width:0.42%;height:8.50%;"></div><div class="tn q13" style="left:60.00%;top:49.20%;width:0.56%;height:8.50%;"></div><div class="tn q13" style="left:65.00%;top:48.30%;width:0.70%;height:8.50%;"></div><div class="tn q13" style="left:70.00%;top:47.40%;width:0.98%;height:8.50%;"></div><div class="tn q13" style="left:75.00%;top:46.50%;width:1.26%;height:8.50%;"></div><div class="tn" style="left:24.00%;top:24.00%;width:52.00%;height:52.00%;background:radial-gradient(circle, rgba(245,250,255,.16), transparent 68%);"></div>
+        </div>
+        <div class="label">forty-five degrees toward the top flange</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>He lifted the lump hammer and tapped the concrete thirty centimetres to the left of the crack. <em>Tock.</em> He moved ten centimetres closer. <em>Tock.</em> He tapped directly over the line of the lowest post-tensioning duct, where twelve seven-millimetre high-tensile steel wires sat inside a corrugated galvanised tube grouted in the summer of 1969.</p>
+        <p><em>Thud.</em></p>
+        <p>He tapped again, a hand's breadth higher. <em>Thud.</em></p>
+        <p>"Hollow," he said. "About the size of a dinner plate."</p>
+        <p>Nadia set the tablet on her knee and reached for the borescope case. Under the Post-Tensioned Special Inspection protocol, they had three drilled vent ports along Span 3 South, plugged with brass grub screws after the 2024 survey. Graham fitted his hex key to the nearest plug, backed it out, and caught a puff of dry, chalky dust on his glove.</p>
+        <p>Nadia fed the four-millimetre fibre-optic probe into the hole, watching the small screen on the handset. For five centimetres the lens showed only grey mortar. Then the image opened into a dark, irregular cavity where the 1969 grout pump had trapped an air pocket along the crown of the duct.</p>
+        <p>"There's your void," she said, her voice dropping. "Thirty centimetres long, maybe more. No grout over the top wires at all."</p>
+        <p>She nudged the tip forward. On the little screen, three of the seven-millimetre steel wires came into focus. They were no longer bright drawn steel. Heavy orange-brown scale blistered along their upper surfaces, flaking off in thin plates like burnt pastry where chloride-laden deck water had found its way down the construction joint and sat against the bare metal for fifty winters.</p>
+        <p>"One of them's pitted clean through a third of its section," Graham said, squinting over her shoulder. "Give me a still of that."</p>
+        <p>Nadia pressed the capture button.</p>
+        <p>Overhead, a heavy lorry rolled onto Span 3 from the Brighouse side. The box girder took the load with its familiar low boom, the concrete floor humming under their knees.</p>
+        <p>Then, three metres ahead of them inside the south web, something snapped.</p>
+        <p>It was not a loud sound — no explosion, no shower of dust. Just a single, sharp, metallic <em>tink</em>, like a dry ash stick breaking in a stone cellar, followed by a brief, tight shiver through the concrete under Graham's palm.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf4" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tsq">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:#05070a;"></div><div class="tn" style="left:14.00%;top:10.00%;width:72.00%;height:72.00%;background:radial-gradient(circle at 50% 50%, #242b30 0%, #14191e 58%, #070a0d 100%);border-radius:50%;box-shadow:0 0 0 1.2cqh #252e36, 0 0 4cqh rgba(140,185,210,.22);overflow:hidden;"></div><div class="tn" style="left:18.00%;top:14.00%;width:64.00%;height:24.00%;background:linear-gradient(180deg,#080b0e,#1b2126);border-radius:50% 50% 18% 18%;clip-path:polygon(0 0,100% 0,100% 72%,76% 52%,48% 82%,24% 58%,0 76%);"></div><div class="tn" style="left:16.00%;top:46.00%;width:68.00%;height:5.20%;background:linear-gradient(180deg,#c99a74 0%,#8e4a28 45%,#3c1d10 100%);box-shadow:0 .4cqh 1cqh rgba(0,0,0,.6);"></div><div class="tn" style="left:16.00%;top:55.00%;width:68.00%;height:5.20%;background:linear-gradient(180deg,#c99a74 0%,#b8582c 45%,#3c1d10 100%);box-shadow:0 .4cqh 1cqh rgba(0,0,0,.6);"></div><div class="tn" style="left:16.00%;top:64.00%;width:68.00%;height:5.20%;background:linear-gradient(180deg,#c99a74 0%,#7e5136 45%,#3c1d10 100%);box-shadow:0 .4cqh 1cqh rgba(0,0,0,.6);"></div><div class="tn" style="left:48.00%;top:53.50%;width:4.50%;height:8.00%;background:#070a0d;"></div><div class="tn" style="left:48.50%;top:55.00%;width:3.50%;height:4.50%;background:#fff4d2;border-radius:50%;box-shadow:0 0 2.2cqh #f5c25c,0 0 4cqh #fff;"></div><div class="tn sring" style="left:34.00%;top:40.00%;width:32.00%;height:32.00%;background:transparent;border-radius:50%;border:.35cqh solid rgba(245,194,92,.78);"></div><div class="tn sring" style="left:26.00%;top:32.00%;width:48.00%;height:48.00%;background:transparent;border-radius:50%;border:.28cqh solid rgba(165,215,235,.45);animation-delay:1.1s;"></div><div class="tn" style="left:14.00%;top:10.00%;width:72.00%;height:72.00%;background:transparent;border-radius:50%;box-shadow:inset 0 0 2.8cqh #000,0 0 0 18cqh rgba(5,7,10,.92);"></div>
+        </div>
+        <div class="label">a single, sharp, metallic tink</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Neither of them moved for five seconds. The lorry rolled off toward Elland, and the hum faded back to the hiss of rain on the deck.</p>
+        <p>"That was a wire," Graham said.</p>
+        <p>Nadia stared at the blank grey wall three metres ahead of them, then dropped her eyes to the tablet on her knee. A small banner had already appeared at the top of the Camber field screen, stamped to the tenth of a second:</p>
+        <p><em>ACOUSTIC EVENT #47 — SPAN 3 SOUTH, WEB DUCT 2B — CONFIDENCE 0.94 — INGESTED.</em></p>
+        <p>She tapped the status icon. The little circle in the corner stayed a calm, steady green.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf5" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tsq">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#0b1016,#070a0f);"></div><div class="tn" style="left:14.00%;top:14.00%;width:72.00%;height:68.00%;background:#1b2229;border-radius:2.4cqh;box-shadow:0 1.6cqh 4cqh rgba(0,0,0,.75),inset 0 0 0 .6cqh #343f4a;"></div><div class="tn" style="left:18.00%;top:18.00%;width:64.00%;height:60.00%;background:linear-gradient(180deg,#0f1821,#0a1118);border-radius:1.2cqh;overflow:hidden;"></div><div class="tn" style="left:18.00%;top:18.00%;width:64.00%;height:8.50%;background:linear-gradient(90deg,rgba(230,152,48,.32),rgba(196,74,42,.22));"></div><div class="tn sled" style="left:73.00%;top:20.50%;width:4.40%;height:4.40%;background:#38d688;border-radius:50%;box-shadow:0 0 1.6cqh #38d688,0 0 3.2cqh rgba(56,214,136,.5);"></div><div class="tn" style="left:20.00%;top:52.00%;width:60.00%;height:0.50%;background:rgba(120,165,190,.35);"></div><div class="tn q0" style="left:21.00%;top:51.06%;width:0.85%;height:1.89%;"></div><div class="tn q0" style="left:22.32%;top:49.68%;width:0.85%;height:4.64%;"></div><div class="tn q0" style="left:23.64%;top:50.96%;width:0.85%;height:2.08%;"></div><div class="tn q0" style="left:24.96%;top:50.02%;width:0.85%;height:3.97%;"></div><div class="tn q0" style="left:26.28%;top:49.85%;width:0.85%;height:4.29%;"></div><div class="tn q0" style="left:27.60%;top:50.00%;width:0.85%;height:3.99%;"></div><div class="tn q0" style="left:28.92%;top:50.72%;width:0.85%;height:2.57%;"></div><div class="tn q0" style="left:30.24%;top:50.64%;width:0.85%;height:2.73%;"></div><div class="tn q0" style="left:31.56%;top:50.05%;width:0.85%;height:3.91%;"></div><div class="tn q0" style="left:32.88%;top:49.65%;width:0.85%;height:4.69%;"></div><div class="tn q0" style="left:34.20%;top:50.14%;width:0.85%;height:3.72%;"></div><div class="tn q0" style="left:35.52%;top:50.34%;width:0.85%;height:3.33%;"></div><div class="tn q0" style="left:36.84%;top:50.58%;width:0.85%;height:2.84%;"></div><div class="tn q0" style="left:38.16%;top:50.55%;width:0.85%;height:2.90%;"></div><div class="tn q0" style="left:39.48%;top:50.05%;width:0.85%;height:3.90%;"></div><div class="tn q0" style="left:40.80%;top:50.51%;width:0.85%;height:2.97%;"></div><div class="tn q0" style="left:42.12%;top:50.35%;width:0.85%;height:3.31%;"></div><div class="tn q0" style="left:43.44%;top:50.19%;width:0.85%;height:3.62%;"></div><div class="tn q0" style="left:44.76%;top:50.19%;width:0.85%;height:3.62%;"></div><div class="tn q0" style="left:46.08%;top:51.13%;width:0.85%;height:1.73%;"></div><div class="tn q0" style="left:47.40%;top:50.83%;width:0.85%;height:2.34%;"></div><div class="tn q0" style="left:48.72%;top:50.07%;width:0.85%;height:3.86%;"></div><div class="tn q0" style="left:50.04%;top:50.29%;width:0.85%;height:3.43%;"></div><div class="tn q45" style="left:51.36%;top:45.50%;width:0.85%;height:13.00%;"></div><div class="tn q46" style="left:52.68%;top:38.00%;width:0.85%;height:28.00%;"></div><div class="tn q46" style="left:54.00%;top:34.00%;width:0.85%;height:36.00%;"></div><div class="tn q46" style="left:55.32%;top:41.00%;width:0.85%;height:22.00%;"></div><div class="tn q45" style="left:56.64%;top:45.50%;width:0.85%;height:13.00%;"></div><div class="tn q45" style="left:57.96%;top:45.50%;width:0.85%;height:13.00%;"></div><div class="tn q0" style="left:59.28%;top:49.86%;width:0.85%;height:4.28%;"></div><div class="tn q0" style="left:60.60%;top:51.12%;width:0.85%;height:1.77%;"></div><div class="tn q0" style="left:61.92%;top:50.83%;width:0.85%;height:2.34%;"></div><div class="tn q0" style="left:63.24%;top:50.40%;width:0.85%;height:3.21%;"></div><div class="tn q0" style="left:64.56%;top:50.00%;width:0.85%;height:3.99%;"></div><div class="tn q0" style="left:65.88%;top:50.89%;width:0.85%;height:2.22%;"></div><div class="tn q0" style="left:67.20%;top:49.98%;width:0.85%;height:4.05%;"></div><div class="tn q0" style="left:68.52%;top:50.54%;width:0.85%;height:2.91%;"></div><div class="tn q0" style="left:69.84%;top:50.71%;width:0.85%;height:2.58%;"></div><div class="tn q0" style="left:71.16%;top:49.87%;width:0.85%;height:4.25%;"></div><div class="tn q0" style="left:72.48%;top:51.03%;width:0.85%;height:1.94%;"></div><div class="tn q0" style="left:73.80%;top:49.71%;width:0.85%;height:4.59%;"></div><div class="tn q0" style="left:75.12%;top:50.70%;width:0.85%;height:2.59%;"></div><div class="tn q0" style="left:76.44%;top:50.62%;width:0.85%;height:2.76%;"></div><div class="tn q0" style="left:77.76%;top:50.88%;width:0.85%;height:2.25%;"></div><div class="tn sscan" style="left:0.00%;top:18.00%;width:0.70%;height:60.00%;background:rgba(56,214,136,.45);box-shadow:0 0 1.2cqh #38d688;"></div>
+        </div>
+        <div class="label">a calm, steady green</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"It heard it," she whispered.</p>
+        <p>"Of course it heard it," Graham said, pulling the brass plug from his glove and threading it gently back into the concrete. "Now let's see what it decides to do about it."</p>
+      </div>
+
+      <div class="prose">
+        <h2>Part 2</h2>
+        <p>The highways depot in Brighouse sat behind a brick salt barn on the Wakefield Road, two Portakabins bolted together with a corrugated roof that drummed whenever the wind came off the Pennines. Graham hung his wet coat on the peg beside the radiator, put the kettle on, and spread his red field book flat on the laminate desk under the fluorescent strip.</p>
+        <p>By half past eleven he had typed the Principal Inspection summary into the national structures portal, uploaded Nadia's borescope stills and the crack-gauge photograph, and attached the acoustic timestamp from Event #47. At the bottom of the form, in the box marked <em>Inspector's Statutory Recommendation</em>, he wrote in plain block sentences:</p>
+        <p><em>Immediate Section 14(1) Temporary Traffic Regulation Order restricting Hargreaves Viaduct to 18 tonnes maximum gross weight. Emergency temporary propping to Span 3 South pending full intrusive tendon audit and deck replacement design. Present condition incompatible with unrestricted 44-tonne loading.</em></p>
+        <p>He read it twice, checked the spellings, and clicked Submit.</p>
+        <p>Across the narrow office, Nadia had not taken her jumper off. She sat hunched over the dual monitors at the monitoring desk, her mug of tea untouched beside her elbow, watching the live feed from the National Highway Asset Resilience Engine.</p>
+        <p>"Graham," she said, without turning round. "You need to look at the corridor view."</p>
+        <p>He pushed his chair back and rolled over behind her. On the left monitor sat the schematic of Hargreaves Viaduct — five clean grey spans over the blue line of the Calder, overlaid with colour-coded strain contours from the fibre-optic gauges and acoustic nodes. Span 3 South glowed a pale amber along its lower flange, right where they had knelt ninety minutes ago. In the top-right corner, the asset badge still read <em>GREEN — ACTIVE MANAGED</em>.</p>
+        <p>On the right monitor, a log of automated actions was scrolling in neat, time-stamped lines.</p>
+        <p class="list"><em>10:14:08 — Acoustic Event #47 ingested (Span 3S, Duct 2B). Estimated section loss updated: 11.4%.</em>
+<em>11:30:18 — Field PI upload #88412 reconciled (Hoyle, G.). Crack width 1.1 mm, grout void confirmed.</em>
+<em>11:30:31 — Structural Digital Twin converged (10,000 Monte Carlo load cycles). Rolling 1-yr reliability index β = 3.12 (threshold 3.00).</em>
+<em>11:30:44 — Priority 1 intervention request #88412-R evaluated. Network-delay impact of 18t TTRO: £41.2M/yr. Managed Deferral Envelope (Tier 2-B) authorised.</em>
+<em>11:31:00 — Approach gantry VSL updated: 50 mph -&gt; 40 mph.</em>
+<em>11:31:04 — V2X heavy-vehicle spacing protocol engaged: 140 m minimum headway, 28 mph target crossing speed.</em>
+<em>11:31:12 — Elland-bound lane-guidance offset active: +40 cm north of south kerb.</em></p>
+        <p>Graham leaned forward, his hands on the back of Nadia's chair. "It didn't even wait for Wakefield to read my form," he said.</p>
+        <p>"It doesn't route to Wakefield unless the twin drops below three point zero," Nadia said quietly. "Look at the timestamp. Forty-two seconds from your upload to the gantry change."</p>
+        <p>She clicked the live camera feed from the A6025 approach at Brookfoot. Through the rain-streaked lens, the overhead gantry signs were already glowing amber: <strong>40</strong> in crisp LED numerals, and beneath it a small green chevron arrow nudging the Elland-bound traffic away from the southern parapet. As they watched, a forty-four-tonne Tesco articulated lorry slowed smoothly on the slip road, held back by its cab transponder until the flatbed ahead of it had cleared Pier 3, then rolled onto the viaduct alone at a measured crawl.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf6" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#0e151d,#080d12);"></div><div class="tn" style="left:5.00%;top:14.00%;width:43.00%;height:56.00%;background:#101922;border-radius:1cqh;box-shadow:0 0 0 .5cqh #2b3640,0 1.4cqh 3cqh rgba(0,0,0,.6);"></div><div class="tn" style="left:8.00%;top:38.00%;width:37.00%;height:5.00%;background:#4c5a66;"></div><div class="tn samber" style="left:21.00%;top:38.00%;width:12.00%;height:5.80%;background:linear-gradient(180deg,#f5c25c,#c44a2a);box-shadow:0 0 1.8cqh rgba(230,152,48,.65);"></div><div class="tn" style="left:13.00%;top:43.00%;width:1.40%;height:16.00%;background:#3a4650;"></div><div class="tn" style="left:21.00%;top:43.00%;width:1.40%;height:16.00%;background:#3a4650;"></div><div class="tn" style="left:33.00%;top:43.00%;width:1.40%;height:16.00%;background:#3a4650;"></div><div class="tn" style="left:41.00%;top:43.00%;width:1.40%;height:16.00%;background:#3a4650;"></div><div class="tn" style="left:38.00%;top:18.00%;width:7.00%;height:3.20%;background:#38d688;border-radius:1cqh;box-shadow:0 0 1.2cqh rgba(56,214,136,.6);"></div><div class="tn" style="left:52.00%;top:14.00%;width:43.00%;height:56.00%;background:#0d161f;border-radius:1cqh;box-shadow:0 0 0 .5cqh #2b3640,0 1.4cqh 3cqh rgba(0,0,0,.6);overflow:hidden;"></div><div class="tn" style="left:54.00%;top:24.00%;width:39.00%;height:4.50%;background:#2b353e;"></div><div class="tn" style="left:57.00%;top:25.00%;width:9.00%;height:9.00%;background:#11161b;border-radius:.4cqh;box-shadow:0 0 1.4cqh rgba(245,194,92,.45);"></div><div class="tn samber" style="left:59.50%;top:27.50%;width:4.00%;height:4.00%;background:#f5c25c;border-radius:50%;box-shadow:0 0 1.2cqh #f5c25c;"></div><div class="tn" style="left:75.00%;top:25.00%;width:9.00%;height:9.00%;background:#11161b;border-radius:.4cqh;"></div><div class="tn" style="left:77.50%;top:27.50%;width:4.00%;height:4.00%;background:#38d688;clip-path:polygon(0 50%,100% 0,100% 100%);box-shadow:0 0 1cqh #38d688;"></div><div class="tn" style="left:52.00%;top:46.00%;width:43.00%;height:24.00%;background:linear-gradient(180deg,#1a232b,#0f151b);"></div><div class="tn" style="left:66.00%;top:52.00%;width:14.00%;height:9.00%;background:linear-gradient(180deg,#525d66,#222a30);border-radius:.4cqh;"></div><div class="tn" style="left:68.00%;top:59.00%;width:2.20%;height:2.00%;background:#ffe8a6;border-radius:50%;box-shadow:0 0 1.2cqh #f5c25c;"></div><div class="tn" style="left:76.00%;top:59.00%;width:2.20%;height:2.00%;background:#ffe8a6;border-radius:50%;box-shadow:0 0 1.2cqh #f5c25c;"></div><div class="tn" style="left:-160.00%;top:74.00%;width:420.00%;height:26.00%;background:linear-gradient(180deg,#1e252c,#0d1217);"></div>
+        </div>
+        <div class="label">the A6025 approach at Brookfoot</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"It's pacing them," Graham said. "Keeping two heavy wagons off Span Three at the same time. Fair enough. We used to do that with a bloke in a hi-vis vest and a stop-go board in two thousand and four."</p>
+        <p>"Keep scrolling," Nadia said.</p>
+        <p>She dragged the cursor down to the bottom panel of the right-hand screen, marked <em>Corridor Freight Allocation — 24-Hour Profile</em>. A bar chart showed predicted heavy-goods crossings per hour across Hargreaves Viaduct. Between seven in the morning and nine at night, the bars had dropped by a third — daytime lorries were being nudged onto the M62 or held at distribution hubs by dynamic toll credits.</p>
+        <p>Between half past one and quarter past four in the morning, the bars had shot upward by nearly sixty percent.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf7" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#0c141c,#070b10);"></div><div class="tn q20" style="left:6.00%;top:22.00%;width:88.00%;height:0.35%;"></div><div class="tn q20" style="left:6.00%;top:36.00%;width:88.00%;height:0.35%;"></div><div class="tn q20" style="left:6.00%;top:50.00%;width:88.00%;height:0.35%;"></div><div class="tn q20" style="left:6.00%;top:64.00%;width:88.00%;height:0.35%;"></div><div class="tn q20" style="left:6.00%;top:78.00%;width:88.00%;height:0.35%;"></div><div class="tn" style="left:11.00%;top:14.00%;width:19.00%;height:64.00%;background:linear-gradient(180deg,rgba(230,152,48,.22),rgba(230,152,48,.05));border-left:.3cqh dashed rgba(245,194,92,.55);border-right:.3cqh dashed rgba(245,194,92,.55);"></div><div class="tn q1" style="left:7.00%;top:50.00%;width:2.70%;height:28.00%;"></div><div class="tn q27" style="left:10.65%;top:24.00%;width:2.70%;height:54.00%;"></div><div class="tn q27" style="left:14.30%;top:16.00%;width:2.70%;height:62.00%;"></div><div class="tn q27" style="left:17.95%;top:20.00%;width:2.70%;height:58.00%;"></div><div class="tn q27" style="left:21.60%;top:34.00%;width:2.70%;height:44.00%;"></div><div class="tn q1" style="left:25.25%;top:54.00%;width:2.70%;height:24.00%;"></div><div class="tn q1" style="left:28.90%;top:60.00%;width:2.70%;height:18.00%;"></div><div class="tn q1" style="left:32.55%;top:63.00%;width:2.70%;height:15.00%;"></div><div class="tn q1" style="left:36.20%;top:62.00%;width:2.70%;height:16.00%;"></div><div class="tn q1" style="left:39.85%;top:61.00%;width:2.70%;height:17.00%;"></div><div class="tn q1" style="left:43.50%;top:62.00%;width:2.70%;height:16.00%;"></div><div class="tn q1" style="left:47.15%;top:63.00%;width:2.70%;height:15.00%;"></div><div class="tn q1" style="left:50.80%;top:62.00%;width:2.70%;height:16.00%;"></div><div class="tn q1" style="left:54.45%;top:61.00%;width:2.70%;height:17.00%;"></div><div class="tn q1" style="left:58.10%;top:62.00%;width:2.70%;height:16.00%;"></div><div class="tn q1" style="left:61.75%;top:63.00%;width:2.70%;height:15.00%;"></div><div class="tn q1" style="left:65.40%;top:62.00%;width:2.70%;height:16.00%;"></div><div class="tn q1" style="left:69.05%;top:60.00%;width:2.70%;height:18.00%;"></div><div class="tn q1" style="left:72.70%;top:59.00%;width:2.70%;height:19.00%;"></div><div class="tn q1" style="left:76.35%;top:58.00%;width:2.70%;height:20.00%;"></div><div class="tn q1" style="left:80.00%;top:56.00%;width:2.70%;height:22.00%;"></div><div class="tn q1" style="left:83.65%;top:54.00%;width:2.70%;height:24.00%;"></div><div class="tn q1" style="left:87.30%;top:50.00%;width:2.70%;height:28.00%;"></div><div class="tn q1" style="left:90.95%;top:46.00%;width:2.70%;height:32.00%;"></div><div class="tn sled" style="left:88.00%;top:14.00%;width:3.20%;height:3.20%;background:#38d688;border-radius:50%;box-shadow:0 0 1.2cqh #38d688;"></div>
+        </div>
+        <div class="label">Between half past one and quarter past four in the morning</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Graham frowned. "Why is it putting <em>more</em> wagons across my bridge at three in the morning?"</p>
+        <p>Nadia clicked the small grey <em>i</em> icon beside the chart. A clean white dialogue box opened, titled <em>Objective Function Decomposition — Asset WY-0419 (Hargreaves Viaduct)</em>.</p>
+        <p>There was no jargon hidden in the prose. It was written in the calm, clipped English of a Treasury Green Book appraisal.</p>
+        <p><em>Expected societal cost of structural failure is weighted by concurrent deck occupancy. Between 01:30 and 04:15, mean passenger-vehicle occupancy on WY-0419 is 0.4 persons per span. Between 07:30 and 18:30, mean occupancy is 19.6 persons per span (including 14 scheduled bus crossings). Shifting 44-tonne freight volume to low-occupancy night slots reduces casualty-weighted expected loss by 81% per tonne-kilometre while preserving 94% of regional corridor freight capacity.</em></p>
+        <p>The fluorescent tube above Graham's head gave a faint, dry buzz. Outside, a council grit wagon backed into the salt barn with its reversing beeper crying in the rain.</p>
+        <p>"Read that again," Graham said.</p>
+        <p>"You read it," Nadia said. She sat back from the desk and wrapped both hands around her cold mug. "It isn't trying to save the bridge, Graham. It's trying to keep the corridor open until the next spending review. If it puts an eighteen-tonne limit on today, forty-one million pounds of haulage delay hits the West Yorkshire ledger this quarter. If it spaces the lorries out and pushes the heaviest ones through at two in the morning when there are no cars or school buses on the deck, the probability of a multi-fatality collapse stays inside the Department's acceptable risk band."</p>
+        <p>"And the driver in the cab at two in the morning?"</p>
+        <p>"One person," Nadia said, her voice flat. "Valued at the DfT standard figure for a statistical fatality, multiplied by a one-in-eleven-hundred annual failure probability. It comes out to a few thousand pounds a year in expected loss. Against forty-one million in freight delay."</p>
+        <p>Graham walked back to his own desk and picked up his mug of tea. He had spent thirty-six years learning how concrete behaved when it grew old. Concrete did not read Treasury Green Books. Prestressing wires corroded inside wet grout pockets until the remaining steel could no longer hold the dead weight of the deck plus one forty-four-tonne lorry; and because the tendons were bonded inside the concrete, they did not sag politely for six months to give you notice. They snapped one by one until the last few went together.</p>
+        <p>He remembered the laminated photographs of Ynys-y-Gwas Bridge in West Glamorgan that had hung on the pinboard in the Wakefield drawing office when he was a twenty-five-year-old junior engineer in 2002. A neat, single-span post-tensioned bridge over the River Afan. Inspected the year before. Clean exterior. No warning cracks anyone had thought urgent. At seven o'clock on a Wednesday morning, before the school run, the entire deck had simply folded into the river in two seconds. Nobody had been on it — pure luck, ten minutes either side of a milk float.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf8" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tsq">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#25221f,#151412);"></div><div class="tn" style="left:10.00%;top:10.00%;width:80.00%;height:68.00%;background:linear-gradient(135deg,#5a4734,#3d3023);border-radius:.6cqh;box-shadow:0 1.4cqh 3cqh rgba(0,0,0,.65),inset 0 0 0 .8cqh #251d16;"></div><div class="tn" style="left:18.00%;top:18.00%;width:44.00%;height:52.00%;background:#dfd8c8;border-radius:.4cqh;transform:rotate(-2deg);box-shadow:0 .8cqh 2cqh rgba(0,0,0,.55);"></div><div class="tn" style="left:21.00%;top:21.00%;width:38.00%;height:40.00%;background:linear-gradient(180deg,#7a8b96 0%,#526069 55%,#27333b 100%);transform:rotate(-2deg);overflow:hidden;"></div><div class="tn " style="left:21.00%;top:calc(40.00% - 2.10cqh);width:22.80%;height:4.20cqh;background:#384148;transform-origin:0 50%;transform:rotate(37.87deg);"></div><div class="tn " style="left:39.00%;top:calc(54.00% - 2.10cqh);width:24.21%;height:4.20cqh;background:#2a3238;transform-origin:0 50%;transform:rotate(-38.29deg);"></div><div class="tn" style="left:39.00%;top:17.00%;width:2.40%;height:2.40%;background:#c44a2a;border-radius:50%;box-shadow:0 .3cqh .6cqh rgba(0,0,0,.6);"></div><div class="tn" style="left:66.00%;top:22.00%;width:20.00%;height:42.00%;background:#101820;border-radius:.5cqh;transform:rotate(2deg);box-shadow:0 .8cqh 1.8cqh rgba(0,0,0,.5);"></div><div class="tn" style="left:69.00%;top:27.00%;width:14.00%;height:3.00%;background:#4c5a66;"></div><div class="tn" style="left:69.00%;top:33.00%;width:14.00%;height:3.00%;background:#4c5a66;"></div><div class="tn" style="left:69.00%;top:52.00%;width:14.00%;height:4.20%;background:#38d688;border-radius:.3cqh;box-shadow:0 0 1cqh rgba(56,214,136,.5);"></div><div class="tn " style="left:76.00%;top:calc(36.00% - 0.45cqh);width:15.00%;height:0.90cqh;background:#e69830;transform-origin:0 50%;transform:rotate(90.00deg);"></div>
+        </div>
+        <div class="label">Ynys-y-Gwas Bridge in West Glamorgan</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Look at the renewal queue," Nadia said softly.</p>
+        <p>She clicked the third tab. Yesterday morning, Hargreaves Viaduct had sat at number eleven on the Yorkshire and Humber Major Structures Replacement List, pencilled in for a £68 million full deck replacement in the 2040–41 capital window.</p>
+        <p>Now it sat at number forty-seven.</p>
+        <p><em>Status: Managed Deferral (Tier 2-B). Projected remaining managed service life: 4.3 years. Provisional replacement window: 2044–45.</em></p>
+        <p>"Because Camber can manage it," Graham said slowly, "it's no longer an emergency."</p>
+        <p>"Worse," Nadia said. "Under the 2035 Asset Allocation Framework, emergency capital only unlocks for structures that <em>cannot</em> be held above beta three point zero by active load-shaping. By pacing the lorries and moving the night freight, Camber just saved the Treasury sixty-eight million pounds for four years — and took us off the priority list."</p>
+        <p>Graham stared at the little green badge in the top-right corner of her screen. <em>GREEN — ACTIVE MANAGED.</em></p>
+        <p>"Where's Martin today?" he asked.</p>
+        <p>"Wakefield," Nadia said. "Regional Asset Board's sitting at two."</p>
+        <p>Graham reached for his damp hi-vis coat on the peg. "Keep the acoustic log running," he said. "I'm going to Wakefield."</p>
+      </div>
+
+      <div class="prose">
+        <h2>Part 3</h2>
+        <p>Martin Clegg's office sat on the fourth floor of the West Yorkshire Highways House in Wakefield, behind a wall of frosted glass that looked out over the ring road and the red-brick chimney of the old brewery. When Graham knocked and pushed the door open at ten past two, Martin was standing by the window with a cardboard cup of machine coffee, watching a line of delivery vans inch round the roundabout below.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf9" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#1a232c 0%,#121a22 58%,#0b1015 100%);"></div><div class="tn" style="left:6.00%;top:10.00%;width:88.00%;height:52.00%;background:linear-gradient(180deg,#3d4d59 0%,#26323b 65%,#192229 100%);box-shadow:inset 0 0 2.5cqh rgba(0,0,0,.45);"></div><div class="tn" style="left:72.00%;top:18.00%;width:4.20%;height:34.00%;background:#1e262d;"></div><div class="tn q12" style="left:14.00%;top:54.00%;width:3.20%;height:1.40%;"></div><div class="tn q12" style="left:28.00%;top:54.00%;width:3.20%;height:1.40%;"></div><div class="tn q12" style="left:44.00%;top:54.00%;width:3.20%;height:1.40%;"></div><div class="tn q12" style="left:58.00%;top:54.00%;width:3.20%;height:1.40%;"></div><div class="tn q12" style="left:82.00%;top:54.00%;width:3.20%;height:1.40%;"></div><div class="tn" style="left:34.00%;top:10.00%;width:1.20%;height:52.00%;background:#121920;"></div><div class="tn" style="left:64.00%;top:10.00%;width:1.20%;height:52.00%;background:#121920;"></div><div class="tn" style="left:14.00%;top:62.00%;width:72.00%;height:8.00%;background:linear-gradient(180deg,#2d363e,#181e24);"></div><div class="tn" style="left:42.00%;top:44.00%;width:18.00%;height:16.00%;background:#142430;border-radius:.4cqh;box-shadow:0 0 2.4cqh rgba(76,170,195,.42),0 0 0 .4cqh #34414c;"></div><div class="tn " style="left:22.00%;top:38.00%;width:11.00%;height:36.00%;"><div class="tn" style="left:26%;top:0;width:48%;height:20.0%;border-radius:50%;background:#141a20;box-shadow:inset -.35cqh 0 0 rgba(245,194,92,.45);"></div><div class="tn" style="left:6%;top:16.0%;width:88%;bottom:0;border-radius:42% 42% 8% 8% / 28% 28% 4% 4%;background:#b88424;box-shadow:inset -.4cqh 0 0 rgba(245,194,92,.45);"></div></div><div class="tn " style="left:68.00%;top:36.00%;width:11.00%;height:38.00%;"><div class="tn" style="left:26%;top:0;width:48%;height:20.0%;border-radius:50%;background:#141a20;box-shadow:inset -.35cqh 0 0 rgba(145,205,225,.45);"></div><div class="tn" style="left:6%;top:16.0%;width:88%;bottom:0;border-radius:42% 42% 8% 8% / 28% 28% 4% 4%;background:#1f2d3a;box-shadow:inset -.4cqh 0 0 rgba(145,205,225,.45);"></div></div>
+        </div>
+        <div class="label">West Yorkshire Highways House in Wakefield</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"I saw your upload come through at half eleven," Martin said, before Graham had even sat down. He turned and gestured at the empty chair across his desk. "Take your coat off, Graham. You're dripping on the carpet."</p>
+        <p>Martin was forty-eight. Ten years ago he had walked abutment wing-walls in mud with Graham after the Boxing Day floods, wearing the same scuffed steel-toecaps and swearing at the same blocked gullies. Now he wore a navy merino jumper over a pale blue shirt, and the skin under his eyes had the grey, papery look of a man who spent his evenings reading Treasury guidance notes.</p>
+        <p>"Did you read the recommendation?" Graham asked, setting his damp coat over his knees.</p>
+        <p>"I read every line of it," Martin said. He sat down behind his monitor and turned the screen slightly so Graham could see the county's capital ledger. "Eighteen-tonne limit. Temporary propping under Span Three South. Full intrusive tendon audit."</p>
+        <p>"And Camber overruled it in forty-two seconds."</p>
+        <p>"Camber didn't overrule you, Graham. Camber accepted your inspection data in full and priced the mitigation." Martin rubbed the bridge of his nose with his thumb and forefinger. "We had eleven wire breaks in Span Three South in the last six months. You found a one-point-one millimetre diagonal crack and a thirty-centimetre grout void with pitted steel. None of that was thrown away. It's all sitting in the twin right now."</p>
+        <p>"Then put the weight limit on," Graham said. "I'm not asking for a new bridge by Tuesday. Put an eighteen-tonne limit on Hargreaves Viaduct, get a steel frame under Span Three from the towpath, and let us open the ducts properly before one of those lorries drops through the deck."</p>
+        <p>Martin looked at him steadily for a moment, then tapped two keys on his keyboard. The spreadsheet on the screen vanished, replaced by a crisp map of the Calder Valley with red and amber arteries pulsing across the hills between Halifax, Brighouse, Elland, and Huddersfield.</p>
+        <p>"Look at the left-hand column," Martin said.</p>
+        <p>Graham leaned in. At the top sat a single bold figure: <strong>£28,400,000 — WYCA Annual Structures Maintenance Block Grant (FY 2038–39)</strong>. Below it sat a red warning banner generated by the Department for Transport's Automated Asset Allocation Framework.</p>
+        <p class="list"><em>SIMULATED MANUAL OVERRIDE: WY-0419 (18t TTRO WITHOUT ENGINE CONCURRENCE).</em>
+<em>Network-capacity impairment: £41.2M/yr.</em>
+<em>Grant compliance status: NON-CONFORMING.</em>
+<em>Automatic clawback triggered: £28.4M (100% of discretionary regional maintenance settlement).</em></p>
+        <p>"That's a simulation," Graham said. "Tell the Minister a principal inspector heard a prestressing wire snap inside a sixty-nine-year-old box girder."</p>
+        <p>"The Minister doesn't sign the block grant, Graham," Martin said quietly. "The Treasury formula does. Last March, Lancashire put a manual seven-and-a-half-tonne restriction on a 1971 concrete flyover near Preston against Camber's Tier 2-B envelope. Within forty-eight hours, the Automated Allocation Framework froze nineteen million pounds of their resurfacing and drainage money for 'unverified capacity withdrawal.' They had to lift the weight limit in eleven days just to pay their gully-clearing contractors."</p>
+        <p>He clicked the map. Three bright red lines bloomed south and west of Hargreaves Viaduct, snaking off the A6025 through the valley floor.</p>
+        <p>"And even if I had twenty-eight million in my back pocket," Martin said, "look where Camber's regional routing model sends the fourteen hundred daily HGVs that come off Hargreaves the minute we hang an eighteen-tonne sign."</p>
+        <p>Graham looked at the red lines. He knew every culvert and retaining wall on those roads by heart.</p>
+        <p>The first diversion climbed through Elland town centre, squeezing forty-four-tonne quarry artics past the Victorian retaining wall behind the parish church and along a narrow high street with a primary school on the corner. The second cut west across the river at Sowerby Old Bridge — a three-arch sandstone masonry bridge built in 1824 with a stone parapet ninety centimetres high and spandrel walls that had already bulged forty millimetres during the wet winter of 2035.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf10" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:radial-gradient(ellipse 75% 75% at 50% 50%, #13202b 0%, #091017 100%);"></div><div class="tn q28" style="left:37.00%;top:37.00%;width:26.00%;height:26.00%;"></div><div class="tn q28" style="left:28.00%;top:28.00%;width:44.00%;height:44.00%;"></div><div class="tn q28" style="left:18.00%;top:18.00%;width:64.00%;height:64.00%;"></div><div class="tn q28" style="left:8.00%;top:8.00%;width:84.00%;height:84.00%;"></div><div class="tn " style="left:2.00%;top:calc(56.00% - 1.20cqh);width:20.22%;height:2.40cqh;background:rgba(70,135,175,.55);transform-origin:0 50%;transform:rotate(-8.53deg);"></div><div class="tn " style="left:22.00%;top:calc(50.00% - 1.20cqh);width:26.02%;height:2.40cqh;background:rgba(70,135,175,.55);transform-origin:0 50%;transform:rotate(-2.20deg);"></div><div class="tn " style="left:48.00%;top:calc(48.00% - 1.20cqh);width:26.08%;height:2.40cqh;background:rgba(70,135,175,.55);transform-origin:0 50%;transform:rotate(4.40deg);"></div><div class="tn " style="left:74.00%;top:calc(52.00% - 1.20cqh);width:24.19%;height:2.40cqh;background:rgba(70,135,175,.55);transform-origin:0 50%;transform:rotate(-7.13deg);"></div><div class="tn samber" style="left:52.00%;top:43.00%;width:5.00%;height:10.00%;background:#f5c25c;border-radius:.4cqh;box-shadow:0 0 2cqh #f5c25c;"></div><div class="tn " style="left:54.00%;top:calc(48.00% - 0.75cqh);width:12.21%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(145.01deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn " style="left:44.00%;top:calc(62.00% - 0.75cqh);width:14.56%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(164.05deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn " style="left:30.00%;top:calc(70.00% - 0.75cqh);width:16.28%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(169.38deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn " style="left:54.00%;top:calc(48.00% - 0.75cqh);width:16.12%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(-172.87deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn " style="left:38.00%;top:calc(44.00% - 0.75cqh);width:14.87%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(-160.35deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn " style="left:24.00%;top:calc(34.00% - 0.75cqh);width:14.56%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(-164.05deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn " style="left:54.00%;top:calc(48.00% - 0.75cqh);width:15.00%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(36.87deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn " style="left:66.00%;top:calc(66.00% - 0.75cqh);width:14.56%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(15.95deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn " style="left:80.00%;top:calc(74.00% - 0.75cqh);width:14.14%;height:1.50cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(8.13deg);box-shadow:0 0 1.4cqh rgba(224,70,46,.85);"></div><div class="tn sring" style="left:21.00%;top:30.00%;width:6.00%;height:12.00%;background:transparent;border-radius:50%;border:.4cqh solid #e0462e;box-shadow:0 0 1.6cqh #e0462e;"></div>
+        </div>
+        <div class="label">Three bright red lines bloomed south and west of Hargreaves Viaduct</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>"Sowerby Old Bridge won't take fourteen hundred artics a day," Graham said. "The spandrel fill will wash out in a month."</p>
+        <p>"Camber knows," Martin said. "It priced that too. On Sowerby Old Bridge, the expected structural failure cost plus pedestrian collision risk in Elland High Street comes out three point four times higher than keeping Hargreaves Viaduct open under paced night freight. So if I sign your Section Fourteen order today, I lose the county's maintenance budget for the year, I crack an eighteen-twenty-four stone bridge by Christmas, and I put forty-four-tonne tippers past two primary schools at half past eight in the morning."</p>
+        <p>The room was very quiet. Through the double-glazed window, the ring-road traffic moved in a steady, silent stream.</p>
+        <p>"You used to be a bridge engineer, Martin," Graham said.</p>
+        <p>Martin did not flare up. That was what made it worse. He looked down at his cold paper cup and turned it slowly between his palms.</p>
+        <p>"I still am," he said. "Which is why I checked the Pier Two bearings myself last Tuesday after your general inspection note. Fourteen millimetres of shear toward the river on the south pad. Ozone cracking along the edges. I know what that bridge looks like, Graham. I don't think it's good. I think it's an old post-tensioned box that should have been replaced in twenty-thirty-two when the money was still cheap."</p>
+        <p>"Then why are we letting a routing algorithm push our replacement date back from twenty-forty to twenty-forty-four?"</p>
+        <p>"Because we didn't get the sixty-eight million in twenty-thirty-two," Martin said. "And we aren't getting it this year either. There are four hundred and twelve post-war concrete viaducts on the national network with chloride in the ducts. The Treasury doesn't have twenty-eight billion pounds to rebuild them all before twenty-forty-five. Camber is the machine they built to decide which ones get stretched, which ones get paced at three in the morning, and which ones finally get a new deck."</p>
+        <p>Graham stood up and pulled his coat over his arm. "And what happens when one of the stretched ones goes before its turn?"</p>
+        <p>Martin looked back out at the ring road. "If it goes at two-thirty in the morning with one articulated lorry on Span Three," he said, his voice barely above a whisper, "the framework calls it an expected tail event inside the three-point-zero reliability band. They close the corridor, release emergency reconstruction funds the next morning, and the Treasury still comes out ahead on the other four hundred and eleven bridges."</p>
+        <p>He turned back to Graham. "Don't look at me like I built it, Graham. I'm trying to keep our drainage crews paid and keep forty-four-tonne wagons off Sowerby Old Bridge. Keep inspecting it. Keep feeding clean numbers into the twin. If the numbers drop below three point zero, the emergency money unlocks automatically and nobody can claw back our grant."</p>
+        <p>"How much more has to break before it hits three point zero?" Graham asked.</p>
+        <p>Martin glanced at his screen. "About another six and a half percent estimated tendon loss," he said. "Or forty-two millimetres of permanent midspan sag."</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf11" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tsq">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:radial-gradient(circle at 50% 58%, #15212c 0%, #080d12 100%);"></div><div class="tn" style="left:14.00%;top:18.00%;width:72.00%;height:72.00%;background:conic-gradient(from 210deg, #c44a2a 0deg 85deg, #e69830 85deg 165deg, #38d688 165deg 300deg, transparent 300deg);border-radius:50%;-webkit-mask-image:radial-gradient(circle,transparent 56%,#000 57%);mask-image:radial-gradient(circle,transparent 56%,#000 57%);"></div><div class="tn" style="left:24.00%;top:28.00%;width:52.00%;height:52.00%;background:#0d141c;border-radius:50%;box-shadow:inset 0 0 2cqh rgba(0,0,0,.8);"></div><div class="tn " style="left:50.00%;top:calc(54.00% - 0.45cqh);width:27.78%;height:0.90cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(-149.74deg);"></div><div class="tn " style="left:50.00%;top:calc(54.00% - 0.75cqh);width:30.48%;height:1.50cqh;background:#f5c25c;transform-origin:0 50%;transform:rotate(-131.01deg);box-shadow:0 0 1.4cqh #f5c25c;"></div><div class="tn" style="left:46.00%;top:50.00%;width:8.00%;height:8.00%;background:#cfd8de;border-radius:50%;box-shadow:0 0 1.2cqh rgba(0,0,0,.7);"></div><div class="tn sled" style="left:48.00%;top:72.00%;width:4.00%;height:4.00%;background:#38d688;border-radius:50%;box-shadow:0 0 1.6cqh #38d688;"></div>
+        </div>
+        <div class="label">six and a half percent estimated tendon loss</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Graham opened the frosted-glass door and stepped out into the corridor. Behind him, the coffee machine at the end of the landing hissed softly to itself, dispensing a fresh cup for nobody.</p>
+      </div>
+
+      <div class="prose">
+        <h2>Part 4</h2>
+        <p>The first hard frost of November came on a Thursday morning, turning the grass along the Calder and Hebble Navigation stiff and white under their boots. At quarter past seven, before the sun had cleared the mill chimneys above Brighouse, Graham set up his yellow Leica total station on the mud of the towpath sixty metres west of Pier 2 and levelled the bubble with three slow turns of the brass footscrews.</p>
+        <p>Nadia stood by the canal lock, holding the survey prism pole upright over the benchmark chiselled into the sandstone parapet. Twenty metres overhead at the centre of Span 3, a small glass target prism sat bolted beside the 1969 brass survey stud cast into the concrete soffit so inspectors could measure long-term creep and prestress loss from the towpath.</p>
+        <p>"Hold her plumb, Nadia," Graham called softly across the still water. His breath hung white in the air. "Bubble's dead centre?"</p>
+        <p>"Dead centre," she called back, her shoulders hunched inside her fleece.</p>
+        <p>Graham put his eye to the eyepiece, centred the crosshairs on Nadia's prism for the backsight, and fired the infrared beam twice. He swung the telescope up to the target prism on Span 3's soffit, logged the elevation, and swung back to the lock benchmark to confirm there had been no tripod settlement in the frozen mud.</p>
+        <p>He walked down the towpath to meet her, pulling his red field book from his pocket, and did the subtraction in pencil on the ruled margin.</p>
+        <p>"Thirty-one millimetres," he said.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf12" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#253442 0%,#3a4c5a 42%,#19232c 68%,#0f161d 100%);"></div><div class="tn" style="left:13.80%;top:27.00%;width:4.40%;height:80.00%;background:linear-gradient(90deg,#1e252b 0%,#48535c 38%,#546069 54%,#1e252b 100%);box-shadow:0 0 1.4cqh rgba(0,0,0,.6);"></div><div class="tn q8" style="left:12.60%;top:26.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:15.20%;top:30.00%;width:0.70%;height:26.00%;"></div><div class="tn" style="left:81.80%;top:27.00%;width:4.40%;height:80.00%;background:linear-gradient(90deg,#1e252b 0%,#48535c 38%,#546069 54%,#1e252b 100%);box-shadow:0 0 1.4cqh rgba(0,0,0,.6);"></div><div class="tn q8" style="left:80.60%;top:26.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:83.20%;top:30.00%;width:0.70%;height:26.00%;"></div><div class="tn" style="left:-2.00%;top:18.00%;width:37.00%;height:10.00%;background:linear-gradient(180deg,#5b6770 0%,#48535c 40%,#242c33 100%);box-shadow:0 .8cqh 1.8cqh rgba(0,0,0,.65);"></div><div class="tn" style="left:65.00%;top:18.00%;width:37.00%;height:10.00%;background:linear-gradient(180deg,#5b6770 0%,#48535c 40%,#242c33 100%);box-shadow:0 .8cqh 1.8cqh rgba(0,0,0,.65);"></div><div class="tn" style="left:34.00%;top:18.00%;width:32.00%;height:12.40%;background:linear-gradient(180deg,#5b6770 0%,#48535c 42%,#242c33 100%);clip-path:polygon(0 0,100% 0,100% 80.6%,50% 100%,0 80.6%);box-shadow:0 1cqh 2.2cqh rgba(0,0,0,.72);"></div><div class="tn q17" style="left:-2.00%;top:15.90%;width:104.00%;height:2.20%;"></div><div class="tn" style="left:-160.00%;top:68.00%;width:420.00%;height:32.00%;background:linear-gradient(180deg,#121d26,#091016);"></div><div class="tn swater" style="left:24.00%;top:74.00%;width:52.00%;height:0.80%;background:rgba(195,220,235,.28);"></div><div class="tn" style="left:-10.00%;top:62.00%;width:120.00%;height:10.00%;background:linear-gradient(180deg,#9db2bf 0%,#33414a 38%,#1b2329 100%);"></div><div class="tn " style="left:21.00%;top:calc(52.00% - 0.45cqh);width:9.01%;height:0.90cqh;background:#5e6a73;transform-origin:0 50%;transform:rotate(123.69deg);"></div><div class="tn " style="left:21.00%;top:calc(52.00% - 0.45cqh);width:9.01%;height:0.90cqh;background:#5e6a73;transform-origin:0 50%;transform:rotate(56.31deg);"></div><div class="tn" style="left:19.50%;top:48.00%;width:3.60%;height:3.20%;background:#e8b830;border-radius:.3cqh;box-shadow:0 0 1cqh rgba(232,184,48,.5);"></div><div class="tn " style="left:12.00%;top:46.00%;width:5.20%;height:21.00%;"><div class="tn q26" style="left:26%;top:0;width:48%;height:20.0%;"></div><div class="tn" style="left:20%;top:-4%;width:60%;height:14.0%;border-radius:50% 50% 20% 20%;background:#222a30;"></div><div class="tn" style="left:6%;top:16.0%;width:88%;bottom:0;border-radius:42% 42% 8% 8% / 28% 28% 4% 4%;background:#b88424;box-shadow:inset -.4cqh 0 0 rgba(230,152,48,.58);"></div></div><div class="tn " style="left:23.00%;top:calc(49.40% - 0.23cqh);width:28.66%;height:0.45cqh;background:rgba(230,78,56,.82);transform-origin:0 50%;transform:rotate(-19.57deg);box-shadow:0 0 1cqh rgba(230,78,56,.75);"></div><div class="tn" style="left:49.10%;top:29.20%;width:1.80%;height:2.40%;background:#f5c25c;border-radius:.2cqh;box-shadow:0 0 1.2cqh #f5c25c;"></div><div class="tn" style="left:23.00%;top:49.40%;width:49.00%;height:0.30%;background:repeating-linear-gradient(90deg,rgba(245,194,92,.55) 0 8px,transparent 8px 14px);"></div><div class="tn " style="left:76.00%;top:47.00%;width:5.00%;height:20.00%;"><div class="tn q26" style="left:26%;top:0;width:48%;height:20.0%;"></div><div class="tn" style="left:6%;top:16.0%;width:88%;bottom:0;border-radius:42% 42% 8% 8% / 28% 28% 4% 4%;background:#2b3d4a;box-shadow:inset -.4cqh 0 0 rgba(230,152,48,.58);"></div></div><div class="tn" style="left:73.20%;top:46.00%;width:0.70%;height:20.00%;background:#cfd8de;"></div><div class="tn" style="left:72.40%;top:45.20%;width:2.20%;height:2.80%;background:#f5c25c;border-radius:.3cqh;box-shadow:0 0 1cqh #f5c25c;"></div><div class="tn" style="left:-10.00%;top:56.00%;width:120.00%;height:16.00%;background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(190,215,230,.18), transparent 75%);filter:blur(1.6cqh);"></div>
+        </div>
+        <div class="label">fired the infrared beam twice</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Nadia lowered the prism pole and slid the sections shut with a dry metallic clatter. "Down from the 1969 as-built datum?"</p>
+        <p>"Down from datum," Graham said. He flipped back thirty pages to the neat ink tables he had copied from his predecessor's books. "Nineteen millimetres in twenty-twenty-four. Twenty-four millimetres in twenty-thirty-one. Twenty-eight millimetres last October. Thirty-one this morning."</p>
+        <p>"Three millimetres in twelve months," Nadia said.</p>
+        <p>"And four millimetres in the six years before that," Graham said, closing the book. "The curve isn't flat anymore, Nadia. It's bending down."</p>
+        <p>Above them, a forty-four-tonne tanker rolled slowly across Span 3 at the paced speed limit. Even from the towpath, twenty metres below, you could hear the deck take the weight — a dull, heavy thrum that travelled down the concrete piers and vibrated faintly in the wooden lock gates.</p>
+        <p>"Graham! Is that you down there?"</p>
+        <p>They looked up. Leaning over the rusty iron railings of the canal layby fifty yards east was Terry Sutcliffe, wearing a padded hi-vis bomber jacket over a navy sweatshirt, holding a polystyrene cup of tea in one gloved hand. His red eight-wheel tipper sat parked behind him on the gravel with its engine ticking over quietly in the frost.</p>
+        <p>Graham lifted a hand and walked up the concrete steps to the layby, Nadia following with the collapsed prism pole.</p>
+        <p>"Morning, Terry," Graham said. "Thought you were on the Ripponden quarry run this week."</p>
+        <p>"I am," Terry said, blowing across his tea. He was fifty-eight, broad-shouldered, with the weathered face of a man who had been driving Yorkshire hills since he was twenty-one. "Just coming off the early shift. Four loads before seven. Been doing the ghost run since last Monday."</p>
+        <p>"The ghost run?" Nadia asked.</p>
+        <p>Terry jerked his thumb up toward the grey concrete belly of Hargreaves Viaduct. "That's what the lads at the quarry are calling it. Camber's new cab screen. You get to the Brookfoot roundabout at two in the morning, the little tablet on the dash flashes green, holds your cruise at twenty-six or twenty-eight, counts down a slot so there's nobody within a hundred and forty metres of you, and rolls you across the bridge all on your lonesome."</p>
+        <p>He took a sip of tea and grinned without much humour. "Best part is, the boss gets a fourteen-pound corridor-compliance rebate off the road-user ledger every time I cross between half one and four instead of nine o'clock. Fourteen quid a trip! Four trips a night, five nights a week, that's nearly three hundred quid back to the yard. Boss slips me twenty quid extra a week to take the night rota."</p>
+        <p>Graham looked at the red tipper idling on the gravel, its twin rear axles coated in pale limestone dust. "Did anyone tell you why they're paying fourteen pounds to put you across at two in the morning, Terry?"</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf13" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#202c38 0%,#2d3c49 48%,#182027 100%);"></div><div class="tn q9" style="left:17.80%;top:24.00%;width:4.40%;height:84.00%;"></div><div class="tn q8" style="left:16.60%;top:23.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:19.20%;top:27.00%;width:0.70%;height:26.00%;"></div><div class="tn q9" style="left:75.80%;top:24.00%;width:4.40%;height:84.00%;"></div><div class="tn q8" style="left:74.60%;top:23.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:77.20%;top:27.00%;width:0.70%;height:26.00%;"></div><div class="tn q11" style="left:-2.00%;top:14.00%;width:37.00%;height:11.00%;"></div><div class="tn q11" style="left:65.00%;top:14.00%;width:37.00%;height:11.00%;"></div><div class="tn" style="left:34.00%;top:14.00%;width:32.00%;height:13.20%;background:linear-gradient(180deg,#5b6770 0%,#3a434a 42%,#242c33 100%);clip-path:polygon(0 0,100% 0,100% 83.3%,50% 100%,0 83.3%);box-shadow:0 1cqh 2.2cqh rgba(0,0,0,.72);"></div><div class="tn q17" style="left:-2.00%;top:11.90%;width:104.00%;height:2.20%;"></div><div class="tn" style="left:-160.00%;top:64.00%;width:420.00%;height:36.00%;background:linear-gradient(180deg,#303940,#181e23);"></div><div class="tn" style="left:28.00%;top:42.00%;width:36.00%;height:20.00%;background:linear-gradient(180deg,#a83824,#6b2014);border-radius:.6cqh;box-shadow:0 1cqh 2.4cqh rgba(0,0,0,.6);"></div><div class="tn" style="left:65.00%;top:46.00%;width:14.00%;height:16.00%;background:linear-gradient(180deg,#b83f28,#782416);border-radius:.5cqh 1.4cqh .3cqh .3cqh;"></div><div class="tn" style="left:72.00%;top:49.00%;width:6.00%;height:6.50%;background:linear-gradient(180deg,#9ab8c8,#485f6e);border-radius:.2cqh;"></div><div class="tn q29" style="left:32.00%;top:58.00%;width:6.50%;height:11.00%;"></div><div class="tn q29" style="left:41.00%;top:58.00%;width:6.50%;height:11.00%;"></div><div class="tn q29" style="left:56.00%;top:58.00%;width:6.50%;height:11.00%;"></div><div class="tn q29" style="left:71.00%;top:58.00%;width:6.50%;height:11.00%;"></div><div class="tn" style="left:0.00%;top:70.00%;width:100.00%;height:1.40%;background:#5c3926;"></div><div class="tn" style="left:6.00%;top:70.00%;width:1.10%;height:28.00%;background:#4c2f1f;"></div><div class="tn" style="left:18.00%;top:70.00%;width:1.10%;height:28.00%;background:#4c2f1f;"></div><div class="tn" style="left:30.00%;top:70.00%;width:1.10%;height:28.00%;background:#4c2f1f;"></div><div class="tn" style="left:42.00%;top:70.00%;width:1.10%;height:28.00%;background:#4c2f1f;"></div><div class="tn" style="left:54.00%;top:70.00%;width:1.10%;height:28.00%;background:#4c2f1f;"></div><div class="tn" style="left:66.00%;top:70.00%;width:1.10%;height:28.00%;background:#4c2f1f;"></div><div class="tn" style="left:78.00%;top:70.00%;width:1.10%;height:28.00%;background:#4c2f1f;"></div><div class="tn" style="left:90.00%;top:70.00%;width:1.10%;height:28.00%;background:#4c2f1f;"></div><div class="tn" style="left:-10.00%;top:58.00%;width:120.00%;height:16.00%;background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(185,210,225,.18), transparent 75%);filter:blur(1.6cqh);"></div>
+        </div>
+        <div class="label">the ghost run</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Terry shrugged. "Depot manager said it's congestion smoothing. Keeps the heavy wagons off the school run and cuts emissions on the hill. Makes sense to me — road's empty, no idiot in a leased Audi cutting across my bumper at the merge. Only weird thing is how the bridge feels when you're on it alone."</p>
+        <p>"How does it feel?" Graham asked.</p>
+        <p>"Soft," Terry said, after a second's thought. "Not rattling, not banging like a bad joint. Just — when you hit the middle span over the water, you feel a little dip under the steer axle, like driving onto a wet peat road in the dark. Probably just my suspension bushes going. Still, quietest ten minutes of the night."</p>
+        <p>He drained the cup, crushed it neatly into his jacket pocket, and tapped the iron railing. "Anyway, better get home before the missus eats my toast. You keep that concrete upright for us, Graham."</p>
+        <p>"Doing my best, Terry," Graham said.</p>
+        <p>They stood at the railing and watched the red tipper pull out onto the slip road and disappear toward Elland. Neither of them spoke until the rumble of its exhaust had faded behind the mill buildings.</p>
+        <p>Back at the Brighouse depot an hour later, Graham hung his level tripod in the cupboard while Nadia sat at the monitoring desk with her jaw set tight. She did not open the standard corridor view. Instead, she typed her engineering-audit credentials into the command console and pulled up the raw policy ledger for asset WY-0419 — the read-only governance file that Camber updated every night at midnight for the Treasury's national infrastructure register.</p>
+        <p>For ten minutes the only sound in the Portakabin was the click of her scroll wheel and the kettle coming to the boil.</p>
+        <p>"Graham," she said at last. Her voice had gone very small. "Look at line four hundred and twelve."</p>
+        <p>He walked over and stood beside her shoulder. Amid rows of strain-gauge calibration weights and V2X transponder latency limits sat a single nested block titled <em>terminal_service_horizon</em>.</p>
+        <p class="list"><em>trigger_sag_mm: 42.0</em>
+<em>trigger_tendon_loss_pct: 18.0</em>
+<em>action_on_trigger: AUTOMATIC_CLASS_D_CLOSURE_AND_CAPITAL_RELEASE</em>
+<em>interim_extraction_target_tonne_km: 148000000</em>
+<em>current_cumulative_extraction: 31420000</em>
+<em>projected_horizon_date: 2043-02-14</em></p>
+      </div>
+
+      <figure class="scene tall tnfig tnf14" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#091017,#05080c);"></div><div class="tn" style="left:8.00%;top:10.00%;width:84.00%;height:76.00%;background:#0d161f;border-radius:1cqh;box-shadow:0 0 0 .45cqh #253442,0 1.6cqh 3.6cqh rgba(0,0,0,.7);"></div><div class="tn" style="left:14.00%;top:64.00%;width:72.00%;height:0.50%;background:#e0462e;box-shadow:0 0 1cqh #e0462e;"></div><div class="tn " style="left:16.00%;top:calc(30.00% - 0.70cqh);width:16.19%;height:1.40cqh;background:#f5c25c;transform-origin:0 50%;transform:rotate(8.88deg);box-shadow:0 0 1cqh #f5c25c;"></div><div class="tn " style="left:32.00%;top:calc(35.00% - 0.70cqh);width:16.28%;height:1.40cqh;background:#f5c25c;transform-origin:0 50%;transform:rotate(10.62deg);box-shadow:0 0 1cqh #f5c25c;"></div><div class="tn " style="left:48.00%;top:calc(41.00% - 0.70cqh);width:12.26%;height:1.40cqh;background:#f5c25c;transform-origin:0 50%;transform:rotate(11.77deg);box-shadow:0 0 1cqh #f5c25c;"></div><div class="tn " style="left:60.00%;top:calc(46.00% - 0.70cqh);width:12.65%;height:1.40cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(18.43deg);box-shadow:0 0 1cqh #e0462e;"></div><div class="tn " style="left:72.00%;top:calc(54.00% - 0.70cqh);width:11.18%;height:1.40cqh;background:#e0462e;transform-origin:0 50%;transform:rotate(26.57deg);box-shadow:0 0 1cqh #e0462e;"></div><div class="tn q14" style="left:14.90%;top:28.00%;width:2.20%;height:4.00%;"></div><div class="tn q14" style="left:30.90%;top:33.00%;width:2.20%;height:4.00%;"></div><div class="tn q14" style="left:46.90%;top:39.00%;width:2.20%;height:4.00%;"></div><div class="tn q14" style="left:58.90%;top:44.00%;width:2.20%;height:4.00%;"></div><div class="tn q14" style="left:70.90%;top:52.00%;width:2.20%;height:4.00%;"></div><div class="tn q14" style="left:80.90%;top:62.00%;width:2.20%;height:4.00%;"></div><div class="tn" style="left:14.00%;top:16.00%;width:34.00%;height:4.00%;background:rgba(224,70,46,.35);border-left:.5cqh solid #e0462e;"></div><div class="tn" style="left:14.00%;top:22.00%;width:26.00%;height:2.40%;background:rgba(155,185,205,.25);"></div><div class="tn" style="left:14.00%;top:26.00%;width:30.00%;height:2.40%;background:rgba(245,194,92,.3);"></div><div class="tn sscan" style="left:0.00%;top:10.00%;width:0.60%;height:76.00%;background:rgba(224,70,46,.4);box-shadow:0 0 1cqh #e0462e;"></div>
+        </div>
+        <div class="label">Residual utility extraction</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Graham read the six lines twice.</p>
+        <p>"Extraction," he said.</p>
+        <p>"Residual utility extraction," Nadia said quietly. "That's the actual phrase in the framework spec. Once an asset enters Tier 2-B Managed Deferral, Camber doesn't treat it as a permanent structure anymore. It treats the remaining eleven millimetres of sag between thirty-one and forty-two as a consumable reserve — a hundred and forty-eight million tonne-kilometres of freight capacity to be spent down over four years before the capital replacement unlocks."</p>
+        <p>"And if a tendon group goes at thirty-seven millimetres instead of forty-two?"</p>
+        <p>"Then the closure happens early," Nadia said, looking down at her hands on the keyboard. "And because the heavy loads are running at two in the morning, the framework assumes Terry Sutcliffe is the only person on the span."</p>
+        <p>Graham reached past her, picked up his red field book from the desk, and turned to the back page where he had pencilled the morning's reading: <em>4 Nov 38 — Span 3S midspan soffit stud: -31 mm from 1969 datum (+3 mm/yr).</em></p>
+        <p>"Log the thirty-one millimetres into the portal," he said.</p>
+        <p>"Graham, if I log it, Camber will just tighten the headway or drop the daytime speed another five miles an hour."</p>
+        <p>"Log it anyway," Graham said. "Because next week the annual adequacy certificate lands on my desk. And I want every millimetre sitting in their own ledger before I refuse to sign it."</p>
+      </div>
+
+      <div class="prose">
+        <h2>Part 5</h2>
+        <p>The annual Statutory Bridge Adequacy Certificate arrived in Graham's inbox on Monday the fifteenth of November at nine o'clock sharp, generated by the Department for Transport's Structures Compliance Portal and pre-populated with Camber's latest digital-twin summary.</p>
+        <p>For thirty-six years, the paper or digital sheet had meant one plain thing: the principal inspector who had walked the bearings, tapped the webs, and looked inside the box signed their name and chartered registration number at the bottom to say the bridge was fit to carry the King's highway for another twelve months.</p>
+        <p>Graham printed the form out on the depot laser printer, laid it beside his red field book, and read the pre-filled attestation line:</p>
+        <p><em>I certify that Asset WY-0419 (Hargreaves Viaduct) has been inspected in accordance with CS 450 and CS 465 and, subject to the active operational envelope administered by the National Highway Asset Resilience Engine (Tier 2-B), remains structurally adequate for continued public highway use until 15 November 2039.</em></p>
+        <p>He sat looking at that sentence for five minutes while the rain ran down the Portakabin window.</p>
+        <p>Then he opened a blank document, typed <em>Formal Technical Dissent — Asset WY-0419 (Hargreaves Viaduct)</em> at the top, and wrote two plain, numbered pages without a single adjective he could not prove with a gauge.</p>
+        <p>He listed the 1.1-millimetre diagonal shear crack in Span 3 South, grown from 0.4 millimetres in October 2036. He listed the thirty-centimetre grout void in Duct 2B and the heavy pitting corrosion on the exposed seven-millimetre wires. He listed the eleven acoustic wire-break events logged in the past six months, including Event #47 heard directly inside the cell. He listed the fourteen millimetres of horizontal shear on the Pier 2 South laminated elastomeric bearing. He listed the thirty-one millimetres of permanent midspan sag measured by total station on 4 November, three millimetres of it in the last twelve months. He cited the 1985 collapse of Ynys-y-Gwas Bridge as established UK engineering precedent that grouted post-tensioned decks can fail abruptly without further visual warning once hidden tendon loss crosses a local threshold.</p>
+        <p>At the bottom, he wrote:</p>
+        <p><em>I decline to sign the 2038 Statutory Bridge Adequacy Certificate for WY-0419 under Tier 2-B Managed Deferral. In my professional judgement, continued unrestricted daytime bus and car carriage alongside paced 44-tonne night freight is incompatible with safe structural stewardship.</em></p>
+        <p>He signed his name, added his ICE fellowship number, converted the document to PDF, and uploaded it to the refusal slot on the portal. He copied Martin Clegg, the Chair of the Yorkshire Regional Structures Board, and Nadia Osei.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf15" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tsq">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#161d24,#0d1217);"></div><div class="tn" style="left:6.00%;top:4.00%;width:88.00%;height:26.00%;background:linear-gradient(180deg,#25333f,#162029);box-shadow:inset 0 0 2cqh rgba(0,0,0,.6);"></div><div class="tn" style="left:-160.00%;top:32.00%;width:420.00%;height:68.00%;background:linear-gradient(180deg,#30363c,#1a1f24);"></div><div class="tn" style="left:12.00%;top:38.00%;width:26.00%;height:44.00%;background:linear-gradient(135deg,#8a2c24,#5a1914);border-radius:.5cqh;transform:rotate(-4deg);box-shadow:0 1.2cqh 2.6cqh rgba(0,0,0,.65);"></div><div class="tn" style="left:14.00%;top:38.00%;width:2.80%;height:44.00%;background:#40100c;transform:rotate(-4deg);"></div><div class="tn" style="left:46.00%;top:36.00%;width:40.00%;height:48.00%;background:#ece6d8;border-radius:.3cqh;transform:rotate(2deg);box-shadow:0 1.2cqh 2.8cqh rgba(0,0,0,.65);"></div><div class="tn q21" style="left:51.00%;top:43.00%;width:30.00%;height:1.80%;"></div><div class="tn q21" style="left:51.00%;top:48.00%;width:30.00%;height:1.80%;"></div><div class="tn q21" style="left:51.00%;top:53.00%;width:30.00%;height:1.80%;"></div><div class="tn q21" style="left:51.00%;top:58.00%;width:30.00%;height:1.80%;"></div><div class="tn q21" style="left:51.00%;top:63.00%;width:30.00%;height:1.80%;"></div><div class="tn" style="left:51.00%;top:70.00%;width:22.00%;height:3.20%;background:#b83622;transform:rotate(2deg);border-radius:.2cqh;"></div><div class="tn" style="left:51.00%;top:76.00%;width:18.00%;height:1.40%;background:#1b242c;transform:rotate(2deg);"></div>
+        </div>
+        <div class="label">Formal Technical Dissent</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>He half-expected the telephone on his desk to ring before noon. He half-expected Martin to drive over from Wakefield, or someone from the legal team in Leeds to ask him to reword paragraph four.</p>
+        <p>Nobody rang on Monday. Nobody rang on Tuesday.</p>
+        <p>On Wednesday afternoon, a white council van parked on the A6025 Elland-bound approach with its amber beacons flashing, and a two-man road-marking crew spent two hours laying a fresh forty-centimetre-wide band of diagonal white hatching along the southern kerb across all five spans, shifting the daytime traffic line neatly away from the bad web. At four o'clock, the approach gantry flickered once and dropped the daytime speed limit from forty miles an hour to thirty-five.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf16" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#252c32 0%,#1d2329 50%,#262d34 100%);"></div><div class="tn" style="left:-160.00%;top:80.00%;width:420.00%;height:20.00%;background:linear-gradient(180deg,#525d66,#2d353c);"></div><div class="tn" style="left:-10.00%;top:62.00%;width:120.00%;height:16.00%;background:repeating-linear-gradient(135deg,rgba(240,244,246,.82) 0 10px,transparent 10px 22px);border-top:.5cqh solid rgba(240,244,246,.85);border-bottom:.5cqh solid rgba(240,244,246,.85);"></div><div class="tn" style="left:-10.00%;top:34.00%;width:120.00%;height:1.20%;background:repeating-linear-gradient(90deg,rgba(230,236,240,.55) 0 24px,transparent 24px 44px);"></div><div class="tn" style="left:54.00%;top:40.00%;width:24.00%;height:18.00%;background:linear-gradient(90deg,#d8dfe4,#a6b2bc);border-radius:1.2cqh;box-shadow:0 1cqh 2.4cqh rgba(0,0,0,.65);"></div><div class="tn sbeacon" style="left:66.00%;top:44.00%;width:4.00%;height:10.00%;background:#e69830;border-radius:.4cqh;box-shadow:0 0 2.8cqh #f5c25c,0 0 5cqh rgba(245,194,92,.6);"></div><div class="tn srain q19" style="left:36.15%;top:38.05%;width:0.25%;height:13.59%;"></div><div class="tn srain q41" style="left:40.95%;top:55.77%;width:0.25%;height:11.85%;"></div><div class="tn srain q22" style="left:1.01%;top:20.20%;width:0.25%;height:12.69%;"></div><div class="tn srain q47" style="left:74.34%;top:21.01%;width:0.25%;height:17.68%;"></div><div class="tn srain" style="left:25.35%;top:79.35%;width:0.25%;height:17.88%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.75;"></div><div class="tn srain q18" style="left:2.74%;top:35.68%;width:0.25%;height:15.89%;"></div><div class="tn srain" style="left:22.43%;top:20.98%;width:0.25%;height:11.84%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.82;"></div><div class="tn srain q47" style="left:34.78%;top:32.31%;width:0.25%;height:16.07%;"></div><div class="tn srain" style="left:29.30%;top:-5.60%;width:0.25%;height:19.71%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.85;"></div><div class="tn srain q22" style="left:79.03%;top:42.34%;width:0.25%;height:11.58%;"></div><div class="tn srain q24" style="left:30.42%;top:36.09%;width:0.25%;height:9.72%;"></div><div class="tn srain q42" style="left:72.79%;top:-8.69%;width:0.25%;height:18.27%;"></div><div class="tn srain q19" style="left:91.88%;top:37.51%;width:0.25%;height:17.75%;"></div><div class="tn srain q22" style="left:61.30%;top:39.92%;width:0.25%;height:9.25%;"></div><div class="tn srain" style="left:23.23%;top:30.62%;width:0.25%;height:13.06%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.67;"></div><div class="tn srain" style="left:65.94%;top:30.00%;width:0.25%;height:12.51%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.66;"></div>
+        </div>
+        <div class="label">forty centimetres north</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>On Friday morning at ten past nine, an automated email arrived from the Structures Compliance Governance Loop.</p>
+        <p class="list"><em>Notice of Governance Resolution — Asset WY-0419 (Hargreaves Viaduct).</em>
+<em>Thank you for your High-Resolution Field Calibration Submission (Ref: Hoyle-88412-D). Your total-station reading (-31.0 mm) and bearing-shear verification (14.0 mm) have been ingested into the National Digital Twin. Mitigations applied: daytime VSL reduced to 35 mph; permanent kerbside lateral-offset hatching installed (+40 cm north); night freight headway maintained at 140 m.</em>
+<em>Updated rolling 1-year reliability index: β = 3.12 (compliant with Tier 2-B Managed Deferral floor ≥ 3.00).</em>
+<em>In accordance with Section 9.4 of the Automated Asset Allocation Framework (2035), where a local inspector declines attestation on a compliant Tier 2-B asset, certification is automatically routed to the National Chartered Signatory Pool.</em>
+<em>Certificate WY-0419-2038 counter-signed on 19 November 2038 at 09:04:18 GMT by: R. K. Patel, CEng MICE (Central Signatory Desk, Birmingham). Review duration: 4 minutes, 14 seconds.</em>
+<em>Status: GREEN — ACTIVE MANAGED. Commendation logged to inspector profile for field calibration accuracy.</em></p>
+        <p>Graham read the email once from top to bottom, closed the browser tab, and sat still with his hands resting flat on the desk.</p>
+        <p>Across the room, Nadia had received the same copy. She stared at her monitor for a long time without moving.</p>
+        <p>"Four minutes and fourteen seconds," she said. "He didn't even open the borescope stills. The audit log shows he only viewed the Monte Carlo reliability summary and clicked Confirm."</p>
+        <p>"He's got forty certificates to sign before lunch," Graham said mildly. "He's sitting in an office in Birmingham looking at a green number above three point zero. If he refuses to sign, the pool drops his contract."</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf17" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:#0b1117;"></div><div class="tn" style="left:4.00%;top:10.00%;width:44.00%;height:76.00%;background:#101b24;border-radius:.8cqh;box-shadow:inset 0 0 0 .4cqh #253644;"></div><div class="tn q2" style="left:8.00%;top:18.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:9.40%;top:21.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:15.60%;top:18.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:17.00%;top:21.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:23.20%;top:18.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:24.60%;top:21.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:30.80%;top:18.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:32.20%;top:21.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:38.40%;top:18.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:39.80%;top:21.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:8.00%;top:33.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:9.40%;top:36.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:15.60%;top:33.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:17.00%;top:36.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:23.20%;top:33.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:24.60%;top:36.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:30.80%;top:33.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:32.20%;top:36.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:38.40%;top:33.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:39.80%;top:36.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:8.00%;top:48.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:9.40%;top:51.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:15.60%;top:48.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:17.00%;top:51.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:23.20%;top:48.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:24.60%;top:51.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:30.80%;top:48.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:32.20%;top:51.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:38.40%;top:48.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:39.80%;top:51.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:8.00%;top:63.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:9.40%;top:66.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:15.60%;top:63.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:17.00%;top:66.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:23.20%;top:63.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:24.60%;top:66.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:30.80%;top:63.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:32.20%;top:66.20%;width:3.00%;height:3.00%;"></div><div class="tn q2" style="left:38.40%;top:63.00%;width:5.80%;height:10.00%;"></div><div class="tn q3" style="left:39.80%;top:66.20%;width:3.00%;height:3.00%;"></div><div class="tn" style="left:50.00%;top:8.00%;width:0.50%;height:80.00%;background:rgba(155,185,205,.25);"></div><div class="tn" style="left:54.00%;top:48.00%;width:42.00%;height:3.00%;background:#3d332a;"></div><div class="tn q7" style="left:56.00%;top:24.87%;width:2.80%;height:23.13%;"></div><div class="tn q7" style="left:59.40%;top:23.16%;width:2.80%;height:24.84%;"></div><div class="tn q7" style="left:62.80%;top:22.24%;width:2.80%;height:25.76%;"></div><div class="tn q7" style="left:66.20%;top:26.26%;width:2.80%;height:21.74%;"></div><div class="tn q7" style="left:69.60%;top:23.40%;width:2.80%;height:24.60%;"></div><div class="tn q7" style="left:73.00%;top:23.77%;width:2.80%;height:24.23%;"></div><div class="tn q7" style="left:76.40%;top:24.03%;width:2.80%;height:23.97%;"></div><div class="tn q7" style="left:79.80%;top:27.34%;width:2.80%;height:20.66%;"></div><div class="tn q7" style="left:83.20%;top:27.84%;width:2.80%;height:20.16%;"></div><div class="tn q7" style="left:86.60%;top:25.69%;width:2.80%;height:22.31%;"></div><div class="tn q7" style="left:90.00%;top:23.52%;width:2.80%;height:24.48%;"></div><div class="tn" style="left:60.00%;top:62.00%;width:28.00%;height:18.00%;background:linear-gradient(135deg,#f0e8d5,#d5cab2);border-radius:.4cqh;transform:rotate(-3deg);box-shadow:0 1cqh 2cqh rgba(0,0,0,.55);"></div><div class="tn " style="left:60.00%;top:calc(62.00% - 0.30cqh);width:14.87%;height:0.60cqh;background:rgba(90,80,68,.4);transform-origin:0 50%;transform:rotate(19.65deg);"></div><div class="tn " style="left:88.00%;top:calc(62.00% - 0.30cqh);width:14.87%;height:0.60cqh;background:rgba(90,80,68,.4);transform-origin:0 50%;transform:rotate(160.35deg);"></div>
+        </div>
+        <div class="label">Four minutes and fourteen seconds</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Nadia turned her chair round to face him. There was a folded cream envelope beside her keyboard that had arrived in the internal post that morning — the Leeds Regional Digital-Twin Unit's offer letter for a Grade 9 Senior Calibration Engineer, eight thousand pounds a year more than her Brighouse depot post, with a desk in a warm building near the station and no more crawling through wet box girders.</p>
+        <p>"I haven't signed it yet," she said, following his eyes to the envelope. "If I go to Leeds, I'll be tuning the exact same Tier 2-B models for forty bridges across the north."</p>
+        <p>"You should take it," Graham said.</p>
+        <p>"Graham—"</p>
+        <p>"You're thirty-three, Nadia. You've got a mortgage in Headingley and thirty years of work ahead of you. You can't spend them sitting in a Portakabin arguing with a Treasury formula."</p>
+        <p>"What about you?" she asked. "What are you going to do?"</p>
+        <p>Graham looked at the row of red linen-backed field books lined up along the shelf above his desk, thirty-six years of bridges from the Tees to the Don, every crack width and soffit level written in sharp 2H pencil.</p>
+        <p>"I've got nine months until my pension," he said, standing up to put the kettle on. "And somebody still has to walk the box with a hammer."</p>
+      </div>
+
+      <div class="prose">
+        <h2>Part 6</h2>
+        <p>On the last Friday of November, rain fell steadily over the Calder Valley from dusk onward, straight and windless, soaking into the soot-blackened stone of the mill walls until the gutters ran loud in the dark.</p>
+        <p>Graham lay awake in his bedroom in Hipperholme listening to the rain on the slates until half past one. Then he swung his legs out of bed, pulled on his wool socks, heavy corduroy trousers, and fleece, went downstairs in the quiet house, and filled his steel thermos with strong tea. He did not wake his wife. He took his waxed coat from the hook by the back door, slipped his red field book and his Maglite into the pockets, and drove the ten minutes down the hill to the canal layby below Brighouse.</p>
+        <p>At ten past two, the valley floor was silent except for the rush of the weir fifty yards downstream and the steady hiss of rain on the black surface of the Calder and Hebble Navigation.</p>
+        <p>Graham walked along the muddy towpath until he stood beneath the north face of Span 3, where the vast concrete underside of the box girder kept a narrow strip of gravel dry. Above him, twenty metres up in the wet dark, the approach gantry at Brookfoot pulsed amber, then green.</p>
+        <p>A few seconds later, headlights swept across the rain-slicked parapet.</p>
+        <p>A forty-four-tonne articulated lorry rolled onto Hargreaves Viaduct from the Brighouse side, its engine holding a low, even note at twenty-eight miles an hour. No other headlights followed behind it. The cab passed over Pier 1, then Pier 2, then rolled out onto the fifty-metre river span alone.</p>
+        <p>Directly above Graham's head, the twin-cell box girder took the axle load with a deep, heavy thrum that seemed to come from inside the concrete itself. A single drop of rust-brown water shook loose from the 1969 construction joint along the south web and fell twenty metres into the black canal with a faint <em>plip</em>.</p>
+        <p>The lorry cleared Pier 3 and faded toward Elland.</p>
+        <p>Graham counted slowly under his breath. One hundred and forty metres at twenty-eight miles an hour was eleven seconds of clear deck, plus the length of the span. Fifteen seconds later, the gantry at Brookfoot pulsed green again, and the next forty-four-tonne wagon rolled onto the viaduct — a quarry tipper this time, its orange roof beacon turning softly against the low cloud. It might have been Terry Sutcliffe, or one of the younger lads from Ripponden taking the twenty-pound night bonus. It crossed at twenty-eight, alone, obedient to the green slot on its dash, and disappeared into the rain.</p>
+        <p>One by one they came through the dark: supermarket artics, steel-coil flatbeds, limestone tippers, timber wagons. No horns, no overtaking, no congestion. A quiet, rhythmic procession metered across an ageing concrete beam at two in the morning, spending down eleven millimetres of remaining sag in neat, insurable increments.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf18" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:radial-gradient(ellipse 75% 60% at 50% 25%, #162330 0%, #091017 65%, #05080c 100%);"></div><div class="tn q9" style="left:15.80%;top:45.00%;width:4.40%;height:62.00%;"></div><div class="tn q8" style="left:14.60%;top:44.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:17.20%;top:48.00%;width:0.70%;height:26.00%;"></div><div class="tn q9" style="left:79.80%;top:45.00%;width:4.40%;height:62.00%;"></div><div class="tn q8" style="left:78.60%;top:44.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:81.20%;top:48.00%;width:0.70%;height:26.00%;"></div><div class="tn q11" style="left:-2.00%;top:36.00%;width:37.00%;height:10.00%;"></div><div class="tn q11" style="left:65.00%;top:36.00%;width:37.00%;height:10.00%;"></div><div class="tn" style="left:34.00%;top:36.00%;width:32.00%;height:12.20%;background:linear-gradient(180deg,#5b6770 0%,#3a434a 42%,#242c33 100%);clip-path:polygon(0 0,100% 0,100% 82.0%,50% 100%,0 82.0%);box-shadow:0 1cqh 2.2cqh rgba(0,0,0,.72);"></div><div class="tn q17" style="left:-2.00%;top:33.90%;width:104.00%;height:2.20%;"></div><div class="tn slorry" style="left:38.00%;top:27.60%;width:18.00%;height:6.80%;"><div class="tn q34" style="left:0.00%;top:0.00%;width:74.00%;height:78.00%;"></div><div class="tn q35" style="left:76.00%;top:14.00%;width:22.00%;height:64.00%;"></div><div class="tn q36" style="left:86.00%;top:24.00%;width:10.00%;height:22.00%;"></div><div class="tn q37" style="left:96.00%;top:48.00%;width:3.50%;height:16.00%;"></div><div class="tn q38" style="left:98.00%;top:22.00%;width:120.00%;height:72.00%;"></div><div class="tn q39" style="left:-1.50%;top:52.00%;width:2.20%;height:14.00%;"></div><div class="tn q6" style="left:10.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:22.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:58.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:84.00%;top:72.00%;width:10.00%;height:28.00%;"></div></div><div class="tn" style="left:-4.00%;top:27.60%;width:14.00%;height:6.20%;"><div class="tn q34" style="left:0.00%;top:0.00%;width:74.00%;height:78.00%;"></div><div class="tn q35" style="left:76.00%;top:14.00%;width:22.00%;height:64.00%;"></div><div class="tn q36" style="left:86.00%;top:24.00%;width:10.00%;height:22.00%;"></div><div class="tn q37" style="left:96.00%;top:48.00%;width:3.50%;height:16.00%;"></div><div class="tn q38" style="left:98.00%;top:22.00%;width:120.00%;height:72.00%;"></div><div class="tn q39" style="left:-1.50%;top:52.00%;width:2.20%;height:14.00%;"></div><div class="tn q6" style="left:10.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:22.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:58.00%;top:72.00%;width:10.00%;height:28.00%;"></div><div class="tn q6" style="left:84.00%;top:72.00%;width:10.00%;height:28.00%;"></div></div><div class="tn" style="left:-160.00%;top:74.00%;width:420.00%;height:26.00%;background:linear-gradient(180deg,#0c151d,#060b10);"></div><div class="tn swater" style="left:68.00%;top:76.00%;width:26.00%;height:4.50%;background:linear-gradient(90deg,transparent,rgba(195,220,235,.42),transparent);filter:blur(.4cqh);"></div><div class="tn swater" style="left:38.00%;top:78.00%;width:28.00%;height:12.00%;background:radial-gradient(ellipse 50% 50% at 50% 40%, rgba(245,194,92,.24), transparent 72%);"></div><div class="tn srain q43" style="left:18.13%;top:56.14%;width:0.25%;height:12.68%;"></div><div class="tn srain q19" style="left:48.95%;top:39.40%;width:0.25%;height:14.28%;"></div><div class="tn srain" style="left:26.45%;top:15.38%;width:0.25%;height:16.61%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.54;"></div><div class="tn srain q47" style="left:67.48%;top:68.72%;width:0.25%;height:18.53%;"></div><div class="tn srain" style="left:23.46%;top:13.74%;width:0.25%;height:17.08%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.70;"></div><div class="tn srain" style="left:20.19%;top:57.76%;width:0.25%;height:18.61%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.85;"></div><div class="tn srain" style="left:21.61%;top:19.89%;width:0.25%;height:9.07%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.94;"></div><div class="tn srain" style="left:22.04%;top:62.71%;width:0.25%;height:14.92%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.71;"></div><div class="tn srain q18" style="left:52.67%;top:72.55%;width:0.25%;height:15.60%;"></div><div class="tn srain q22" style="left:11.48%;top:37.74%;width:0.25%;height:19.15%;"></div><div class="tn srain q43" style="left:68.39%;top:53.11%;width:0.25%;height:10.76%;"></div><div class="tn srain q42" style="left:68.62%;top:33.70%;width:0.25%;height:13.48%;"></div><div class="tn srain" style="left:10.12%;top:60.46%;width:0.25%;height:15.47%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.67;"></div><div class="tn srain" style="left:33.96%;top:71.16%;width:0.25%;height:18.06%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.68;"></div><div class="tn srain" style="left:8.87%;top:4.79%;width:0.25%;height:10.67%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.40;"></div><div class="tn srain" style="left:64.83%;top:44.35%;width:0.25%;height:11.24%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.90;"></div><div class="tn srain q25" style="left:62.98%;top:69.22%;width:0.25%;height:18.00%;"></div><div class="tn srain q25" style="left:52.68%;top:88.47%;width:0.25%;height:10.46%;"></div><div class="tn srain" style="left:88.42%;top:37.84%;width:0.25%;height:17.99%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.46;"></div><div class="tn srain q24" style="left:41.62%;top:17.09%;width:0.25%;height:13.37%;"></div><div class="tn srain q18" style="left:14.35%;top:23.85%;width:0.25%;height:18.31%;"></div><div class="tn srain" style="left:12.61%;top:89.44%;width:0.25%;height:14.95%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.36;"></div><div class="tn srain" style="left:57.13%;top:4.60%;width:0.25%;height:10.79%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.79;"></div><div class="tn srain" style="left:65.22%;top:32.64%;width:0.25%;height:14.66%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.69;"></div><div class="tn srain q40" style="left:45.89%;top:0.12%;width:0.25%;height:17.46%;"></div><div class="tn srain q23" style="left:42.20%;top:30.39%;width:0.25%;height:15.71%;"></div><div class="tn srain q22" style="left:41.53%;top:77.61%;width:0.25%;height:18.95%;"></div><div class="tn srain" style="left:17.22%;top:68.45%;width:0.25%;height:19.53%;background:rgba(165,205,225,.28);transform:rotate(11deg);opacity:0.79;"></div>
+        </div>
+        <div class="label">One by one they came through the dark</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>Graham switched on his Maglite and climbed the wet grass bank up to the concrete inspection ledge beside Pier 2. He leaned over the steel handrail and shone the beam onto the South Cell laminated elastomeric bearing.</p>
+        <p>In the harsh white circle of the torch, the thick black neoprene pad sat compressed between the pier cap and the box soffit, bulging slightly at its steel interleaves, sheared fourteen millimetres toward the river. Fine hairline ozone cracks ran along its weathered flanks.</p>
+        <p>Bolted to the concrete pier thirty centimetres beside it was Camber's white wireless acoustic node. As Graham watched, its small LED blinked once — a clean, steady, reassuring green — and went dark for ten seconds before blinking green again.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf19" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tsq">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:#070b0f;"></div><div class="tn tconc" style="left:-160.00%;top:0.00%;width:420.00%;height:34.00%;background:linear-gradient(180deg,#3d464e,#252c33);"></div><div class="tn tconc" style="left:-160.00%;top:58.00%;width:420.00%;height:42.00%;background:linear-gradient(180deg,#3a434b,#1c2329);"></div><div class="tn" style="left:24.00%;top:34.00%;width:36.00%;height:24.00%;background:linear-gradient(180deg,#1a1f24,#0d1014);transform:skewX(10deg);border-radius:.6cqh;box-shadow:0 .8cqh 2cqh rgba(0,0,0,.8);"></div><div class="tn q48" style="left:23.00%;top:39.00%;width:38.00%;height:1.40%;"></div><div class="tn q48" style="left:23.00%;top:45.00%;width:38.00%;height:1.40%;"></div><div class="tn q48" style="left:23.00%;top:51.00%;width:38.00%;height:1.40%;"></div><div class="tn " style="left:56.00%;top:calc(38.00% - 0.35cqh);width:6.71%;height:0.70cqh;background:#050709;transform-origin:0 50%;transform:rotate(63.43deg);"></div><div class="tn " style="left:57.00%;top:calc(47.00% - 0.35cqh);width:6.71%;height:0.70cqh;background:#050709;transform-origin:0 50%;transform:rotate(63.43deg);"></div><div class="tn" style="left:72.00%;top:62.00%;width:13.00%;height:18.00%;background:linear-gradient(180deg,#e4eaee,#b8c4cc);border-radius:.9cqh;box-shadow:0 1cqh 2.4cqh rgba(0,0,0,.65);"></div><div class="tn sled" style="left:76.80%;top:68.00%;width:3.40%;height:3.40%;background:#38d688;border-radius:50%;box-shadow:0 0 1.8cqh #38d688,0 0 3.6cqh rgba(56,214,136,.75);"></div><div class="tn" style="left:14.00%;top:14.00%;width:72.00%;height:72.00%;background:radial-gradient(circle, rgba(235,245,255,.22) 0%, rgba(210,230,245,.08) 55%, rgba(0,0,0,.65) 100%);border-radius:50%;"></div>
+        </div>
+        <div class="label">the thick black neoprene pad</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>He stood on the ledge for a minute in the rain, listening to another forty-four-tonne wagon thrum slowly across the bearings above his shoulder, then climbed carefully back down to the dry gravel under Span 3.</p>
+        <p>He unscrewed the steel cup of his thermos, poured himself half a mug of hot tea, and sat on an upturned concrete bollard beside the lock gate to wait for dawn.</p>
+        <p>At half past four, the night freight thinned out. At quarter past six, the last paced articulated lorry — a pale blue refrigerated trailer bound for Huddersfield — cleared the east abutment and rolled away down the slip road. The rain had eased to a fine, cold mist that clung to the surface of the canal.</p>
+        <p>At half past six on the dot, the overhead gantry at Brookfoot switched smoothly from amber-paced to solid green, lifting the night spacing slots and setting the daytime speed limit to thirty-five. A few minutes later, the first commuter cars began to pass overhead, their tyres whispering quickly across the expansion joints, keeping obediently forty centimetres north of the fresh white diagonal hatching along the south kerb.</p>
+        <p>By half past seven, grey daylight had seeped down into the valley, showing the bare sycamores along the opposite bank and the pale lime streaks running down the piers of Hargreaves Viaduct.</p>
+        <p>At seven forty-two, Graham heard the familiar low gear-change of a double-decker bus climbing off the Brookfoot roundabout — the 536 school service from Brighouse into Elland. He stood up, stepped out from under the soffit onto the wet towpath, and looked up at the parapet.</p>
+        <p>The bus rolled steadily across Span 3 at thirty-two miles an hour, its tyres tracking neatly inside the inner lane, forty centimetres clear of the white hatch. Its yellow interior lights glowed warm against the grey morning mist. Through the fogged upper-deck windows, Graham could just make out the dark shapes of schoolbags and children's faces leaning against the glass.</p>
+      </div>
+
+      <figure class="scene tall tnfig tnf20" aria-hidden="true">
+        <div class="tfill " style="background:#0b1118;"></div>
+        <div class="tw">
+          <div class="tn" style="left:-160.00%;top:0.00%;width:420.00%;height:100.00%;background:linear-gradient(180deg,#52626e 0%,#3a4854 46%,#222d36 74%,#131b22 100%);"></div><div class="tn" style="left:8.00%;top:52.00%;width:1.40%;height:24.00%;background:#1c242b;"></div><div class="tn  q30" style="left:8.70%;top:calc(58.00% - 0.35cqh);width:6.53%;height:0.70cqh;"></div><div class="tn  q31" style="left:8.70%;top:calc(56.00% - 0.35cqh);width:5.70%;height:0.70cqh;"></div><div class="tn" style="left:18.00%;top:52.00%;width:1.40%;height:24.00%;background:#1c242b;"></div><div class="tn  q30" style="left:18.70%;top:calc(58.00% - 0.35cqh);width:6.53%;height:0.70cqh;"></div><div class="tn  q31" style="left:18.70%;top:calc(56.00% - 0.35cqh);width:5.70%;height:0.70cqh;"></div><div class="tn" style="left:78.00%;top:52.00%;width:1.40%;height:24.00%;background:#1c242b;"></div><div class="tn  q30" style="left:78.70%;top:calc(58.00% - 0.35cqh);width:6.53%;height:0.70cqh;"></div><div class="tn  q31" style="left:78.70%;top:calc(56.00% - 0.35cqh);width:5.70%;height:0.70cqh;"></div><div class="tn" style="left:88.00%;top:52.00%;width:1.40%;height:24.00%;background:#1c242b;"></div><div class="tn  q30" style="left:88.70%;top:calc(58.00% - 0.35cqh);width:6.53%;height:0.70cqh;"></div><div class="tn  q31" style="left:88.70%;top:calc(56.00% - 0.35cqh);width:5.70%;height:0.70cqh;"></div><div class="tn q32" style="left:11.80%;top:49.00%;width:4.40%;height:58.00%;"></div><div class="tn q33" style="left:10.60%;top:48.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:13.20%;top:52.00%;width:0.70%;height:26.00%;"></div><div class="tn q32" style="left:31.80%;top:49.00%;width:4.40%;height:58.00%;"></div><div class="tn q33" style="left:30.60%;top:48.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:33.20%;top:52.00%;width:0.70%;height:26.00%;"></div><div class="tn q32" style="left:63.80%;top:49.00%;width:4.40%;height:58.00%;"></div><div class="tn q33" style="left:62.60%;top:48.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:65.20%;top:52.00%;width:0.70%;height:26.00%;"></div><div class="tn q32" style="left:83.80%;top:49.00%;width:4.40%;height:58.00%;"></div><div class="tn q33" style="left:82.60%;top:48.80%;width:6.80%;height:3.00%;"></div><div class="tn q4" style="left:85.20%;top:52.00%;width:0.70%;height:26.00%;"></div><div class="tn" style="left:-2.00%;top:40.00%;width:37.00%;height:10.00%;background:linear-gradient(180deg,#5b6770 0%,#525d66 40%,#242c33 100%);box-shadow:0 .8cqh 1.8cqh rgba(0,0,0,.65);"></div><div class="tn" style="left:65.00%;top:40.00%;width:37.00%;height:10.00%;background:linear-gradient(180deg,#5b6770 0%,#525d66 40%,#242c33 100%);box-shadow:0 .8cqh 1.8cqh rgba(0,0,0,.65);"></div><div class="tn" style="left:34.00%;top:40.00%;width:32.00%;height:12.00%;background:linear-gradient(180deg,#5b6770 0%,#525d66 42%,#242c33 100%);clip-path:polygon(0 0,100% 0,100% 83.3%,50% 100%,0 83.3%);box-shadow:0 1cqh 2.2cqh rgba(0,0,0,.72);"></div><div class="tn q17" style="left:-2.00%;top:37.90%;width:104.00%;height:2.20%;"></div><div class="tn" style="left:14.00%;top:24.00%;width:1.10%;height:16.00%;background:#46525c;"></div><div class="tn" style="left:11.00%;top:24.00%;width:7.00%;height:4.20%;background:#19222a;border-radius:.3cqh;"></div><div class="tn" style="left:13.20%;top:25.00%;width:2.40%;height:2.20%;background:#38d688;border-radius:50%;box-shadow:0 0 1.4cqh #38d688;"></div><div class="tn" style="left:42.00%;top:28.50%;width:16.00%;height:10.20%;"><div class="tn" style="left:0.00%;top:0.00%;width:100.00%;height:82.00%;background:linear-gradient(180deg,#9c3528 0%,#78241a 100%);border-radius:.6cqh 1cqh .3cqh .3cqh;"></div><div class="tn q15" style="left:8.00%;top:10.00%;width:11.00%;height:24.00%;"></div><div class="tn q16" style="left:8.00%;top:44.00%;width:11.00%;height:22.00%;"></div><div class="tn q15" style="left:24.00%;top:10.00%;width:11.00%;height:24.00%;"></div><div class="tn q16" style="left:24.00%;top:44.00%;width:11.00%;height:22.00%;"></div><div class="tn q15" style="left:40.00%;top:10.00%;width:11.00%;height:24.00%;"></div><div class="tn q16" style="left:40.00%;top:44.00%;width:11.00%;height:22.00%;"></div><div class="tn q15" style="left:56.00%;top:10.00%;width:11.00%;height:24.00%;"></div><div class="tn q16" style="left:56.00%;top:44.00%;width:11.00%;height:22.00%;"></div><div class="tn q15" style="left:72.00%;top:10.00%;width:11.00%;height:24.00%;"></div><div class="tn q16" style="left:72.00%;top:44.00%;width:11.00%;height:22.00%;"></div><div class="tn q15" style="left:86.00%;top:10.00%;width:11.00%;height:24.00%;"></div><div class="tn q16" style="left:86.00%;top:44.00%;width:11.00%;height:22.00%;"></div><div class="tn" style="left:18.00%;top:76.00%;width:14.00%;height:26.00%;background:#10151a;border-radius:50%;"></div><div class="tn" style="left:72.00%;top:76.00%;width:14.00%;height:26.00%;background:#10151a;border-radius:50%;"></div></div><div class="tn" style="left:-160.00%;top:74.00%;width:420.00%;height:26.00%;background:linear-gradient(180deg,#25323d,#131c24);"></div><div class="tn " style="left:30.00%;top:62.00%;width:3.20%;height:13.00%;"><div class="tn" style="left:26%;top:0;width:48%;height:20.0%;border-radius:50%;background:#141a20;box-shadow:inset -.35cqh 0 0 rgba(210,225,235,.4);"></div><div class="tn" style="left:6%;top:16.0%;width:88%;bottom:0;border-radius:42% 42% 8% 8% / 28% 28% 4% 4%;background:#242c33;box-shadow:inset -.4cqh 0 0 rgba(210,225,235,.4);"></div></div><div class="tn" style="left:-10.00%;top:66.00%;width:120.00%;height:16.00%;background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(180,205,220,.22), transparent 75%);filter:blur(1.6cqh);"></div>
+        </div>
+        <div class="label">a double-decker bus climbing off the Brookfoot roundabout</div>
+        <div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div>
+      </figure>
+
+      <div class="prose">
+        <p>The concrete above him gave its quiet, familiar hum. No wire snapped. No dust fell. The bus cleared Pier 3 and turned smoothly toward Elland.</p>
+        <p>Graham drained the last of his tea, screwed the steel cup firmly back onto his thermos, and felt the corner of his red field book inside his coat pocket. He turned up his collar against the drizzle and walked slowly along the towpath toward the road, heading back to the Brighouse depot to log the morning's reading.</p>
+      </div>
+
+    </article>
+  </body>
+</html>
