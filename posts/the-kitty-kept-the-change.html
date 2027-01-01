@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The kitty kept the change — Ben Miller</title>
+    <meta name="description" content="In a Merthyr credit union above a phone shop, a twenty-year-old volunteer&#x27;s small AI finds thirty-one million pounds of valley debt going up for sale at four and a half pence in the pound. The town has three days to raise the money, a pound at a time.">
+    <style>
+      :root {
+        --bg: #120e0b;
+        --paper: #1a1410;
+        --ink: #f1e6d4;
+        --muted: #c4b39c;
+        --dim: #8f7f6c;
+        --brass: #e2b25a;
+        --maroon: #8e2f3c;
+        --moor: #6f8a52;
+        --slate: #6d8294;
+        --rule: rgba(241, 230, 212, 0.12);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background:
+          radial-gradient(1100px 620px at 14% 0%, rgba(226, 178, 90, 0.13), transparent 62%),
+          radial-gradient(900px 520px at 88% 10%, rgba(142, 47, 60, 0.14), transparent 60%),
+          radial-gradient(1000px 700px at 50% 100%, rgba(111, 138, 82, 0.08), transparent 65%),
+          var(--bg);
+        color: var(--ink);
+        font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+        font-size: 18px;
+        line-height: 1.72;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.2rem 1.35rem 6rem;
+      }
+      .site-header {
+        margin-bottom: 1.8rem;
+      }
+      .wordmark {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: .92rem;
+        letter-spacing: .04em;
+      }
+      .wordmark:hover { color: var(--ink); }
+      article header {
+        margin-bottom: 2.4rem;
+      }
+      article h1 {
+        font-size: clamp(2rem, 5.2vw, 2.95rem);
+        line-height: 1.12;
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: -.012em;
+        margin: 1.45rem 0 .75rem;
+        color: #fbf3e4;
+      }
+      .dek {
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0 0 1.1rem;
+      }
+      article header time {
+        display: inline-block;
+        font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+        font-size: .72rem;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .prose h2 {
+        font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+        font-size: .76rem;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        color: var(--brass);
+        text-align: center;
+        margin: 3.1rem 0 1.7rem;
+        font-weight: 500;
+      }
+      .prose p {
+        margin: 0 0 1.25rem;
+        color: #ece1cf;
+        overflow-wrap: anywhere;
+      }
+      .prose em { font-style: italic; color: #f8efdf; overflow-wrap: anywhere; }
+      .prose strong { font-weight: 600; color: #fff8ec; }
+      hr.break {
+        border: 0;
+        height: 1px;
+        width: 4.5rem;
+        margin: 2.4rem auto;
+        background: linear-gradient(90deg, transparent, rgba(226, 178, 90, .6), transparent);
+      }
+      figure.scene {
+        position: relative;
+        margin: 2.2rem -.4rem;
+        aspect-ratio: 2 / 1;
+        border-radius: .5rem;
+        overflow: hidden;
+        isolation: isolate;
+        border: 1px solid rgba(241, 230, 212, 0.1);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 236, 200, 0.07);
+      }
+      .scene::after, .band-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 26;
+        background:
+          repeating-linear-gradient(118deg, rgba(255,240,210,0.022) 0 1px, transparent 1px 5px),
+          repeating-linear-gradient(24deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 4px),
+          radial-gradient(ellipse at center, transparent 54%, rgba(8, 5, 3, 0.6) 100%);
+      }
+      .stroke { position: absolute; border-radius: 50%; filter: blur(7px); z-index: 25; mix-blend-mode: soft-light; pointer-events: none; }
+      .stroke.t1 { left: -6%; top: 8%; width: 54%; height: 9%; background: rgba(255, 214, 140, 0.18); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; bottom: 16%; width: 48%; height: 8%; background: rgba(142, 47, 60, 0.16); transform: rotate(5deg); }
+      .stroke.t3 { left: 18%; bottom: 6%; width: 64%; height: 7%; background: rgba(120, 150, 90, 0.12); transform: rotate(-2deg); }
+      @media (max-width: 600px) {
+        .page { padding: 1.5rem 1.05rem 4.5rem; }
+        figure.scene { margin: 1.8rem 0; aspect-ratio: 16 / 10; }
+      }
+
+      article p, article em { overflow-wrap: anywhere; }
+
+      /* ===== The kitty kept the change: palette and shared art ===== */
+      .kitty-hero {
+        position: relative; height: 25rem; margin: 0 -.4rem; border-radius: .5rem;
+        overflow: hidden; isolation: isolate; container-type: size;
+        border: 1px solid rgba(214, 230, 240, 0.12);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(220, 240, 255, 0.09);
+        background: #0b1016;
+      }
+      .scene.tnfig { container-type: size; background: #0b1016; }
+      .kitty-hero > div, .scene.tnfig > div, .p > i, .p > div, .phone > div, .monitor > div { position: absolute; }
+      .tt { position: absolute; z-index: 20; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; line-height: 1.1; white-space: nowrap; color: #e4edf3; }
+      .tt.c { transform: translate(-50%, -50%); text-align: center; }
+      .kitty-hero .label, .scene.tnfig .label {
+        position: absolute; bottom: 4.5%; left: 50%; transform: translateX(-50%); z-index: 28;
+        width: max-content; max-width: 90%; padding: .38em .95em;
+        background: rgba(6, 10, 14, 0.82); border: 1px solid rgba(214, 230, 240, 0.16); border-radius: 1em;
+        font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .56rem; letter-spacing: .12em;
+        text-transform: uppercase; color: rgba(226, 238, 244, 0.92); line-height: 1.45; text-align: center;
+      }
+      .scene::after, .kitty-hero::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 26;
+        background:
+          radial-gradient(circle at 20% 30%, rgba(255,255,255,.05) 0 .08cqh, transparent .12cqh),
+          radial-gradient(circle at 70% 60%, rgba(0,0,0,.10) 0 .07cqh, transparent .12cqh),
+          radial-gradient(circle at 45% 85%, rgba(255,230,200,.04) 0 .1cqh, transparent .16cqh),
+          repeating-linear-gradient(118deg, rgba(220,240,255,0.02) 0 1px, transparent 1px 5px),
+          radial-gradient(ellipse at center, transparent 46%, rgba(2, 5, 8, 0.72) 100%);
+        background-size: .9cqh .9cqh, 1.3cqh 1.3cqh, 1.7cqh 1.7cqh, auto, auto;
+      }
+      .stroke { position: absolute; border-radius: 50%; filter: blur(7px); z-index: 25; mix-blend-mode: soft-light; pointer-events: none; }
+      .stroke.t1 { left: -6%; top: 8%; width: 54%; height: 9%; background: rgba(255, 190, 110, 0.18); transform: rotate(-6deg); }
+      .stroke.t2 { right: -8%; bottom: 16%; width: 48%; height: 8%; background: rgba(70, 200, 220, 0.14); transform: rotate(5deg); }
+      .stroke.t3 { left: 18%; bottom: 6%; width: 64%; height: 7%; background: rgba(120, 170, 140, 0.12); transform: rotate(-2deg); }
+
+      /* atmosphere */
+      .atm, .hatch, .fg { position: absolute; pointer-events: none; }
+      .atm { border-radius: 50%; filter: blur(3cqh); mix-blend-mode: screen; z-index: 14; }
+      .atm.a1 { left: -12%; top: -18%; width: 62%; height: 70%; background: radial-gradient(ellipse, rgba(150,185,215,.30), transparent 68%); }
+      .atm.a2 { right: -14%; top: 4%; width: 58%; height: 64%; background: radial-gradient(ellipse, rgba(255,160,70,.26), transparent 68%); }
+      .atm.a3 { left: 18%; bottom: -30%; width: 70%; height: 60%; background: radial-gradient(ellipse, rgba(80,170,170,.20), transparent 70%); mix-blend-mode: overlay; filter: blur(4cqh); }
+      .hatch { inset: 0; z-index: 15; mix-blend-mode: overlay; opacity: .55;
+        background:
+          repeating-linear-gradient(112deg, transparent 0 3.4cqh, rgba(255,240,220,.10) 3.4cqh 3.7cqh, transparent 3.7cqh 7cqh),
+          repeating-linear-gradient(112deg, transparent 0 9cqh, rgba(20,30,40,.16) 9cqh 9.5cqh, transparent 9.5cqh 17cqh);
+        -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 45%, transparent 70%); mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 45%, transparent 70%); }
+      .fg { left: -5%; right: -5%; bottom: -4%; height: 22%; z-index: 22;
+        background: linear-gradient(180deg, transparent, rgba(4,8,10,.55) 70%, rgba(2,4,6,.8)); filter: blur(.6cqh); }
+
+      /* skies */
+      .sky { inset: 0; z-index: 0; }
+      .dawn { background:
+          radial-gradient(ellipse 55% 35% at 74% 14%, rgba(255,190,140,.26), transparent 70%),
+          radial-gradient(ellipse 60% 40% at 18% 22%, rgba(170,195,220,.26), transparent 70%),
+          linear-gradient(180deg,#5d6f80 0%,#43535f 38%,#2a3742 66%,#17212a 100%); }
+      .night { background:
+          radial-gradient(ellipse 50% 40% at 50% 0%, rgba(120,160,210,.18), transparent 70%),
+          linear-gradient(180deg,#0e1722 0%,#0a111a 60%,#060a0e 100%); }
+      .grey { background:
+          radial-gradient(ellipse 60% 40% at 70% 18%, rgba(210,222,230,.26), transparent 70%),
+          linear-gradient(180deg,#7a8894 0%,#586672 40%,#36424c 70%,#202a32 100%); }
+      .june { background:
+          radial-gradient(ellipse 45% 40% at 78% 10%, rgba(255,230,160,.62), transparent 70%),
+          radial-gradient(ellipse 60% 40% at 20% 20%, rgba(200,225,240,.34), transparent 70%),
+          linear-gradient(180deg,#8fb4d0 0%,#a9c4d2 40%,#c9d3c4 75%,#8a9a86 100%); }
+
+      /* mountains, terraces */
+      .mtn { left: 0; right: 0; z-index: 1; }
+      .mtn.far { top: 14%; height: 40%;
+        clip-path: polygon(0 70%, 8% 52%, 16% 60%, 27% 30%, 36% 46%, 45% 22%, 55% 40%, 64% 18%, 74% 38%, 84% 28%, 92% 48%, 100% 40%, 100% 100%, 0 100%);
+        background: linear-gradient(180deg,#6d7f8e 0%,#46566480 60%,#2a3640 100%); opacity: .85; }
+      .mtn.near { top: 26%; height: 34%;
+        clip-path: polygon(0 60%, 10% 40%, 20% 52%, 32% 26%, 42% 44%, 54% 30%, 66% 48%, 78% 34%, 90% 50%, 100% 42%, 100% 100%, 0 100%);
+        background: linear-gradient(180deg,#3c4a54 0%,#26323a 70%,#18222a 100%); }
+      .mist { left: -5%; right: -5%; top: 36%; height: 22%; z-index: 2; filter: blur(2cqh);
+        background: linear-gradient(180deg, transparent, rgba(200,215,225,.28), transparent); }
+      .terr { z-index: 3; height: 30%; bottom: 30%;
+        background:
+          repeating-linear-gradient(90deg, rgba(255,196,110,.85) 0 1.6%, transparent 1.6% 9%),
+          repeating-linear-gradient(90deg, #4a5560 0 9%, #2c353d 9% 10%, #3e4852 10% 18%),
+          linear-gradient(180deg,#4a5560,#232b32); }
+      .terr.tl { left: -2%; width: 34%; clip-path: polygon(0 40%, 12% 34%, 12% 22%, 26% 16%, 26% 6%, 40% 0, 40% 12%, 56% 8%, 56% 20%, 72% 16%, 72% 28%, 88% 24%, 100% 30%, 100% 100%, 0 100%); }
+      .terr.tr { right: -2%; width: 32%; clip-path: polygon(0 30%, 14% 24%, 14% 14%, 30% 8%, 30% 18%, 46% 12%, 46% 2%, 60% 8%, 60% 18%, 76% 14%, 76% 26%, 100% 34%, 100% 100%, 0 100%);
+        transform: scaleX(-1); }
+
+      /* the building: phone shop below, credit union above */
+      .bldg { left: 36%; width: 28%; bottom: 22%; height: 56%; z-index: 5;
+        background:
+          repeating-linear-gradient(0deg, transparent 0 3cqh, rgba(0,0,0,.18) 3cqh 3.2cqh),
+          linear-gradient(100deg,#5a5148 0%,#3e3832 50%,#26221e 100%);
+        box-shadow: inset .4cqh 0 0 rgba(255,200,140,.18), 0 0 3cqh rgba(0,0,0,.5); }
+      .roof { left: 34%; width: 32%; bottom: 76%; height: 7%; z-index: 5;
+        clip-path: polygon(6% 100%, 50% 0, 94% 100%);
+        background: linear-gradient(180deg,#3a3f46,#1c2024); }
+      .upwin { bottom: 56%; width: 5.2%; height: 13%; z-index: 6; border-radius: .3cqh .3cqh 0 0;
+        background: radial-gradient(ellipse at 50% 40%, #ffe2a0, #f0a848 60%, #a8641c 100%);
+        box-shadow: 0 0 2.4cqh rgba(255,180,80,.85), 0 0 6cqh rgba(255,160,60,.4); }
+      .shop { z-index: 6; background:
+          linear-gradient(180deg, rgba(120,220,240,.22), rgba(40,80,110,.35)),
+          linear-gradient(100deg,#1c2a34,#0e161c);
+        border-top: .4cqh solid #2a3036; }
+      .neon { z-index: 7; border-radius: .4cqh;
+        background: linear-gradient(90deg,#ff4fa8,#ff7a3c 50%,#3fe0f0);
+        box-shadow: 0 0 1.6cqh rgba(255,90,170,.9), 0 0 4cqh rgba(60,220,240,.55), 0 0 8cqh rgba(255,120,60,.35); }
+      .door { z-index: 7; background: linear-gradient(180deg,#2a221c,#120e0b); border: .25cqh solid #5a4a3a; }
+      .street { left: 0; right: 0; bottom: 0; height: 24%; z-index: 4;
+        background:
+          radial-gradient(ellipse 30% 40% at 50% 20%, rgba(255,120,170,.22), transparent 70%),
+          radial-gradient(ellipse 20% 30% at 62% 30%, rgba(70,220,240,.2), transparent 70%),
+          repeating-linear-gradient(90deg, transparent 0 7cqh, rgba(255,255,255,.03) 7cqh 7.2cqh),
+          linear-gradient(180deg,#2c343c 0%,#1a2026 60%,#0c1014 100%); }
+      .refl { left: 30%; width: 40%; bottom: 0; height: 22%; z-index: 5; filter: blur(1.2cqh); mix-blend-mode: screen; opacity: .7;
+        background: linear-gradient(180deg, rgba(255,110,170,.45), rgba(60,210,235,.18) 50%, transparent); }
+      .rain { inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .6; z-index: 18;
+        background:
+          repeating-linear-gradient(102deg, transparent 0 1.8cqh, rgba(215,235,250,.26) 1.8cqh 1.95cqh, transparent 1.95cqh 4cqh),
+          repeating-linear-gradient(102deg, transparent 0 4.6cqh, rgba(215,235,250,.12) 4.6cqh 4.7cqh, transparent 4.7cqh 8cqh); }
+      .rain.light { opacity: .35; }
+      .lampglow, .cyanglow, .copglow, .winglow, .sunglow, .coldglow, .mascotglow { border-radius: 50%; mix-blend-mode: screen; filter: blur(2.4cqh); pointer-events: none; z-index: 3; }
+      .lampglow { background: radial-gradient(ellipse, rgba(255,184,90,.42), transparent 70%); }
+      .cyanglow { background: radial-gradient(ellipse, rgba(70,210,235,.36), transparent 70%); }
+      .copglow { background: radial-gradient(ellipse, rgba(240,170,70,.42), transparent 70%); }
+      .winglow { background: radial-gradient(ellipse, rgba(255,210,120,.5), transparent 70%); }
+      .sunglow { background: radial-gradient(ellipse, rgba(255,226,150,.55), transparent 70%); }
+
+      /* people: full-figure clip paths with head, shoulders, arms, legs */
+      .p { z-index: 9; background: linear-gradient(100deg,#232b31 0%,#10151a 50%,#06080a 100%);
+        clip-path: polygon(40% 0, 60% 0, 66% 5%, 64% 12%, 60% 15%, 74% 18%, 84% 24%, 88% 40%, 86% 56%, 80% 57%, 79% 40%, 76% 32%, 75% 62%, 77% 100%, 56% 100%, 54% 66%, 46% 66%, 44% 100%, 23% 100%, 25% 62%, 24% 32%, 21% 40%, 20% 57%, 14% 56%, 12% 40%, 16% 24%, 26% 18%, 40% 15%, 36% 12%, 34% 5%);
+        filter: drop-shadow(-.25cqh 0 0 rgba(255,190,110,.55)); }
+      .p .hd { display: none; }
+      .p.purple { background: linear-gradient(100deg,#9a62c8 0%,#6a3a96 45%,#34184e 100%);
+        clip-path: polygon(38% 0, 62% 0, 68% 6%, 66% 13%, 62% 16%, 78% 19%, 90% 26%, 94% 44%, 92% 64%, 84% 65%, 83% 42%, 80% 34%, 80% 70%, 78% 100%, 56% 100%, 54% 72%, 46% 72%, 44% 100%, 22% 100%, 20% 70%, 20% 34%, 17% 42%, 16% 65%, 8% 64%, 6% 44%, 10% 26%, 22% 19%, 38% 16%, 34% 13%, 32% 6%);
+        filter: drop-shadow(-.3cqh 0 0 rgba(255,200,140,.7)) drop-shadow(.25cqh 0 .6cqh rgba(180,120,240,.35)); }
+      .arm { background: inherit; z-index: 10; }
+      .p .arm { position: absolute; background: linear-gradient(180deg,#2a333a,#0a0d10); border-radius: 40%; }
+      .p.purple .arm { background: linear-gradient(180deg,#8a52b8,#3e1e5c); }
+      .p.red { background: linear-gradient(100deg,#d8403a 0%,#a8241f 50%,#5e100e 100%);
+        filter: drop-shadow(-.25cqh 0 0 rgba(255,200,140,.6)); }
+
+      /* interiors */
+      .room { inset: 0; z-index: 0; }
+      .office { background:
+          radial-gradient(ellipse 45% 55% at 26% 16%, rgba(255,184,90,.40), transparent 70%),
+          radial-gradient(ellipse 40% 40% at 82% 60%, rgba(90,140,170,.16), transparent 70%),
+          linear-gradient(180deg,#4a3524 0%,#2e2118 55%,#16100c 100%); }
+      .back { background:
+          radial-gradient(ellipse 40% 50% at 70% 14%, rgba(80,200,225,.22), transparent 70%),
+          radial-gradient(ellipse 45% 50% at 22% 20%, rgba(255,180,90,.30), transparent 70%),
+          linear-gradient(180deg,#2e2a2a 0%,#1e1a1a 55%,#0e0c0c 100%); }
+      .dark { background:
+          radial-gradient(ellipse 40% 50% at 50% 40%, rgba(240,180,60,.18), transparent 70%),
+          linear-gradient(180deg,#141a24 0%,#0c1018 60%,#06080c 100%); }
+      .night, .room.night { }
+      .room.night { background:
+          radial-gradient(ellipse 40% 50% at 50% 20%, rgba(70,190,220,.20), transparent 70%),
+          linear-gradient(180deg,#121a24 0%,#0c121a 60%,#06090d 100%); }
+      .room.night.warm, .night.warm { background:
+          radial-gradient(ellipse 50% 55% at 50% 30%, rgba(255,196,110,.34), transparent 70%),
+          radial-gradient(ellipse 40% 40% at 20% 20%, rgba(70,190,220,.16), transparent 70%),
+          linear-gradient(180deg,#2a241c 0%,#1a1612 60%,#0c0a08 100%); }
+      .june, .room.june { }
+      .room.june { background:
+          radial-gradient(ellipse 55% 55% at 76% 10%, rgba(255,226,150,.55), transparent 70%),
+          radial-gradient(ellipse 40% 40% at 18% 40%, rgba(255,200,120,.25), transparent 70%),
+          linear-gradient(180deg,#6a5840 0%,#4a3c2a 55%,#2a2218 100%); }
+      .floor { left: 0; right: 0; bottom: 0; height: 26%; z-index: 1;
+        background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 .3cqh, transparent .3cqh 9cqh),
+          linear-gradient(180deg,#3a2a1e,#1a120c); }
+
+      /* furniture and props */
+      .counter { z-index: 6; background: linear-gradient(180deg,#7a5a3a,#4a3422 60%,#2a1c12);
+        box-shadow: inset 0 .3cqh 0 rgba(255,220,170,.35), 0 1cqh 2cqh rgba(0,0,0,.5); }
+      .counter.top { left: 0; right: 0; bottom: 0; height: 62%; z-index: 4;
+        background:
+          repeating-linear-gradient(96deg, transparent 0 6cqh, rgba(0,0,0,.10) 6cqh 6.3cqh),
+          radial-gradient(ellipse 50% 50% at 40% 20%, rgba(255,200,130,.22), transparent 70%),
+          linear-gradient(180deg,#6e5034,#3e2c1c 70%,#241810); }
+      .glasspane { z-index: 7; background: linear-gradient(160deg, rgba(210,235,245,.22), rgba(160,200,220,.06));
+        border: .25cqh solid rgba(210,230,240,.35); box-shadow: inset 0 0 2cqh rgba(200,230,245,.12); }
+      .dresser { z-index: 5;
+        background:
+          repeating-linear-gradient(180deg, transparent 0 22%, rgba(20,10,6,.55) 22% 24%, transparent 24% 30%),
+          linear-gradient(100deg,#6a4528,#3e2816 60%,#24160c);
+        box-shadow: inset .3cqh 0 0 rgba(255,200,140,.25), 0 1cqh 2cqh rgba(0,0,0,.5); }
+      .dresser::before { content: ""; position: absolute; left: -6%; right: -6%; top: -4%; height: 6%; background: linear-gradient(180deg,#7a5230,#3a2414); border-radius: .3cqh; }
+      .shelf { z-index: 5; background: linear-gradient(180deg,#5a4636,#2a2018); }
+      .server { z-index: 6; border-radius: .4cqh;
+        background: linear-gradient(100deg,#8a9096 0%,#5a6168 40%,#343a40 100%);
+        box-shadow: inset 0 .25cqh 0 rgba(230,240,245,.4), 0 0 2cqh rgba(70,210,235,.25), 0 .8cqh 1.6cqh rgba(0,0,0,.6); }
+      .led { z-index: 7; border-radius: 50%; background: #4fe3a0; box-shadow: 0 0 1cqh rgba(80,240,170,.95); }
+      .postit { z-index: 8; background: linear-gradient(160deg,#fff08a,#e8cf3a); transform: rotate(-4deg);
+        box-shadow: .3cqh .4cqh .8cqh rgba(0,0,0,.5); }
+      .kettle { z-index: 6; border-radius: 40% 40% 30% 30% / 50% 50% 20% 20%;
+        background: linear-gradient(100deg,#d8dde0,#8a9298 50%,#4a5258); box-shadow: inset .3cqh 0 0 rgba(255,255,255,.5); }
+      .kettle::before { content: ""; position: absolute; right: -22%; top: 22%; width: 30%; height: 40%; border: .35cqh solid #8a9298; border-left: 0; border-radius: 0 50% 50% 0; }
+      .windowpane { z-index: 2; border: .5cqh solid #2a2018;
+        background: linear-gradient(180deg,#5d7080,#2c3a46 70%,#1a242c);
+        box-shadow: 0 0 3cqh rgba(150,190,220,.2); }
+      .env { z-index: 10; background: linear-gradient(160deg,#b88a58,#8a6238 60%,#5e4024);
+        box-shadow: .3cqh .5cqh 1cqh rgba(0,0,0,.5), inset 0 .2cqh 0 rgba(255,220,170,.3); }
+      .env::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 50% 55%, 100% 0);
+        background: linear-gradient(180deg, rgba(255,220,170,.25), rgba(0,0,0,.12)); }
+      .coin { z-index: 11; border-radius: 50%;
+        background: radial-gradient(circle at 36% 32%, #ffe6a0, #d8a23c 45%, #8a5e18 80%, #5a3c0c 100%);
+        box-shadow: 0 0 1cqh rgba(255,200,90,.5), .2cqh .3cqh .4cqh rgba(0,0,0,.5); }
+      .coin.gold { background: radial-gradient(circle at 36% 32%, #fff2b8, #f0c040 45%, #b07c14 80%, #6a4808 100%);
+        box-shadow: 0 0 3cqh rgba(255,210,80,.9), 0 0 8cqh rgba(255,190,60,.45); }
+      .fiver { z-index: 11; background: linear-gradient(120deg,#7fc8c0,#4a9a98 60%,#2e6a6c); transform: rotate(-6deg);
+        box-shadow: .3cqh .4cqh .8cqh rgba(0,0,0,.5); border: .15cqh solid rgba(220,255,250,.4); }
+      .passbook { z-index: 10; background:
+          repeating-linear-gradient(180deg, transparent 0 18%, rgba(80,110,150,.35) 18% 19.5%),
+          linear-gradient(100deg,#f2ecdc,#ddd4be);
+        box-shadow: .4cqh .6cqh 1.2cqh rgba(0,0,0,.55), inset .5cqh 0 0 #2e4a7a; }
+      .pline { z-index: 12; height: .4cqh; border-radius: .2cqh; background: rgba(30,40,80,.65); }
+      .biro { z-index: 12; background: linear-gradient(90deg,#d8dde0 0 12%, #1e3a8a 12% 90%, #222 90%); border-radius: .3cqh; transform: rotate(-24deg); }
+      .phone { z-index: 8; border-radius: 2cqh; background: linear-gradient(160deg,#262c31,#080a0c);
+        box-shadow: 0 1.2cqh 2.6cqh rgba(0,0,0,.65), inset 0 .2cqh 0 rgba(210,225,235,.25), 0 0 3cqh rgba(240,190,70,.25); }
+      .phone .screen, .monitor .screen { position: absolute; overflow: hidden; border-radius: 1.2cqh; }
+      .phone .screen { inset: 1cqh; background: linear-gradient(180deg,#1a2230,#0c121c); }
+      .monitor { z-index: 8; border-radius: .8cqh; background: linear-gradient(160deg,#2a3238,#0c1014 70%);
+        box-shadow: 0 1.5cqh 3cqh rgba(0,0,0,.6), inset 0 .2cqh 0 rgba(200,220,230,.25), 0 0 3cqh rgba(70,200,225,.22); }
+      .monitor::after { content: ""; position: absolute; left: 44%; top: 100%; width: 12%; height: 14%; background: #1c2226; }
+      .monitor::before { content: ""; position: absolute; left: 34%; top: 112%; width: 32%; height: 3%; background: #2a3238; border-radius: .3cqh; z-index: 1; }
+      .monitor .screen { inset: 1.2cqh; background: linear-gradient(180deg,#0c2230 0%,#081620 100%); box-shadow: inset 0 0 2cqh rgba(60,190,220,.25); }
+      .monitor .screen.pale { background: linear-gradient(180deg,#e8eef2,#c8d4dc); }
+      .paper { z-index: 8; background: linear-gradient(100deg,#f6f1e4,#e2dac6); box-shadow: .4cqh .6cqh 1.2cqh rgba(0,0,0,.55); }
+      .pin { z-index: 12; border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #fff4a0, #f2c81e 50%, #b8860a 100%);
+        box-shadow: 0 0 1.2cqh rgba(255,220,80,.8), .2cqh .3cqh .4cqh rgba(0,0,0,.6); }
+      .pin::before { content: ""; position: absolute; left: -60%; top: 20%; width: 70%; height: 60%; border-radius: 50%; background: #f2c81e; }
+      .pin::after { content: ""; position: absolute; left: 90%; top: 20%; width: 70%; height: 60%; border-radius: 50%; background: #f2c81e; }
+      .letter { z-index: 7; background: linear-gradient(160deg,#e8e2d4,#c8c0ae); box-shadow: .3cqh .4cqh .8cqh rgba(0,0,0,.5); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .kitty-hero *, .scene.tnfig * { animation: none !important; }
+      }
+      @media (max-width: 600px) {
+        .kitty-hero { height: 19rem; margin: 0; }
+        .scene.tnfig .label, .kitty-hero .label { letter-spacing: .08em; font-size: .46rem; }
+      }
+
+      /* ===== hero: January dawn, High Street, phone shop below, lamp upstairs ===== */
+      .kitty-hero .bldg { left: 37%; width: 26%; bottom: 22%; height: 54%; }
+      .kitty-hero .roof { left: 35%; width: 30%; bottom: 74%; height: 8%; }
+      .kitty-hero .upwin { width: 4.6%; height: 12%; bottom: 55%; }
+      .kitty-hero .upwin.n0 { left: 40%; } .kitty-hero .upwin.n1 { left: 47.5%; } .kitty-hero .upwin.n2 { left: 55%; }
+      .kitty-hero .shop { left: 38%; width: 24%; bottom: 22%; height: 22%; }
+      .kitty-hero .neon { left: 40%; width: 20%; bottom: 40%; height: 3.2%; }
+      .kitty-hero .door { left: 47%; width: 5%; bottom: 22%; height: 15%; }
+      .kitty-hero .street { height: 23%; }
+      .kitty-hero .terr { bottom: 24%; height: 34%; }
+      .kitty-hero .elsie { left: 40%; bottom: 22%; width: 6.5%; height: 30%; }
+      .kitty-hero .carys { left: 60%; bottom: 20%; width: 6%; height: 36%; }
+      .kitty-hero .env.held { left: 41.2%; bottom: 33%; width: 4.2%; height: 6%; transform: rotate(-3deg); }
+      .kitty-hero .lampglow { left: 36%; top: 18%; width: 30%; height: 40%; }
+      .p .arm.hold { left: 18%; top: 34%; width: 64%; height: 12%; border-radius: 40%; transform: rotate(0deg); }
+      .p .arm.keys { left: 70%; top: 30%; width: 40%; height: 9%; transform: rotate(30deg); }
+
+      /* ===== f01 step ===== */
+      .f01 .facade { position: absolute; left: 0; right: 0; top: 0; height: 78%; z-index: 2;
+        background: repeating-linear-gradient(0deg, transparent 0 3.4cqh, rgba(0,0,0,.16) 3.4cqh 3.6cqh),
+          linear-gradient(100deg,#4e4740,#332e2a 55%,#1e1b18); }
+      .f01 .shop { left: 6%; width: 40%; top: 30%; height: 40%; }
+      .f01 .neon { left: 9%; width: 34%; top: 24%; height: 5%; }
+      .f01 .step { left: 52%; right: 0; z-index: 5; background: linear-gradient(180deg,#6a6e72,#3a3e42); box-shadow: inset 0 .3cqh 0 rgba(220,230,235,.3); }
+      .f01 .s1 { bottom: 14%; height: 6%; left: 50%; }
+      .f01 .s2 { bottom: 8%; height: 6%; left: 46%; background: linear-gradient(180deg,#5a5e62,#2e3236); }
+      .f01 .elsie { left: 62%; bottom: 20%; width: 13%; height: 56%; }
+      .f01 .env.held { left: 64.5%; bottom: 42%; width: 8%; height: 11%; }
+      .f01 .bus { position: absolute; right: 2%; top: 8%; width: 16%; height: 10%; z-index: 3; border-radius: .6cqh;
+        background: linear-gradient(180deg,#3a6a4a,#1e3a2a); box-shadow: 0 0 2cqh rgba(255,200,120,.3); }
+      .f01 .lampglow { left: 50%; top: 0; width: 46%; height: 50%; opacity: .6; }
+
+      /* ===== f02 office ===== */
+      .f02 .counter { left: 4%; width: 52%; bottom: 18%; height: 30%; }
+      .f02 .glasspane { left: 6%; width: 48%; bottom: 46%; height: 30%; }
+      .f02 .glasspane::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 0; height: 14%; background: rgba(10,8,6,.7); }
+      .f02 .dresser { right: 4%; width: 26%; bottom: 16%; height: 52%; }
+      .f02 .shelf { left: 62%; width: 16%; bottom: 52%; height: 2.5%; }
+      .f02 .server { left: 63%; width: 13%; bottom: 54%; height: 22%; }
+      .f02 .led { width: .8%; aspect-ratio: 1; bottom: 70%; }
+      .f02 .led.n0 { left: 65%; } .f02 .led.n1 { left: 67.5%; } .f02 .led.n2 { left: 70%; background: #4fd0e3; }
+      .f02 .postit { left: 66%; width: 8%; bottom: 58%; height: 9%; }
+      .f02 .pit { left: 70%; bottom: 62.5%; font-size: 1.7cqh; color: #2a2410; z-index: 21; font-weight: 700; }
+      .f02 .kettle { left: 40%; width: 5%; bottom: 48%; height: 10%; }
+      .f02 .windowpane { left: 8%; top: 8%; width: 22%; height: 30%; }
+      .f02 .lampglow { left: 10%; top: -10%; width: 50%; height: 60%; }
+      .f02 .rain { opacity: .25; }
+
+      /* ===== f03 coins ===== */
+      .f03 .env.open { left: 10%; top: 22%; width: 26%; height: 40%; transform: rotate(-8deg); }
+      .f03 .coin { width: 7%; aspect-ratio: 1; }
+      .f03 .coin.n0 { left: 40%; top: 30%; } .f03 .coin.n1 { left: 47%; top: 26%; }
+      .f03 .coin.n2 { left: 54%; top: 32%; } .f03 .coin.n3 { left: 43%; top: 44%; }
+      .f03 .coin.n4 { left: 51%; top: 46%; } .f03 .coin.n5 { left: 58%; top: 42%; }
+      .f03 .coin.n6 { left: 47%; top: 56%; width: 8%; }
+      .f03 .fiver { left: 20%; top: 40%; width: 18%; height: 16%; }
+      .f03 .passbook { right: 6%; top: 16%; width: 24%; height: 62%; transform: rotate(4deg); }
+      .f03 .pline { left: 72%; width: 14%; }
+      .f03 .pline.n0 { top: 30%; } .f03 .pline.n1 { top: 40%; width: 12%; } .f03 .pline.n2 { top: 50%; }
+      .f03 .pline.n3 { top: 60%; width: 9%; background: rgba(30,40,120,.8); }
+      .f03 .biro { left: 66%; top: 70%; width: 22%; height: 2.2%; }
+      .f03 .lampglow { left: 20%; top: -10%; width: 60%; height: 70%; }
+
+      /* ===== f04 Penny ===== */
+      .f04 .phone.big { left: 36%; top: 6%; width: 26%; height: 80%; }
+      .f04 .coin.gold { left: 50%; top: 22%; width: 34%; aspect-ratio: 1; transform: translateX(-50%); }
+      .f04 .notif { left: 12%; right: 12%; top: 62%; height: 16%; border-radius: .8cqh; background: rgba(255,255,255,.12); }
+      .f04 .letter { width: 18%; height: 12%; }
+      .f04 .letter.n0 { left: 6%; bottom: 16%; transform: rotate(-8deg); }
+      .f04 .letter.n1 { left: 10%; bottom: 22%; transform: rotate(4deg); background: linear-gradient(160deg,#d8c8b0,#a89070); }
+      .f04 .letter.n2 { right: 8%; bottom: 18%; transform: rotate(7deg); }
+      .f04 .letter.n3 { right: 12%; bottom: 26%; transform: rotate(-3deg); background: linear-gradient(160deg,#c8b8a0,#8a7860); }
+      .f04 .mascotglow { left: 34%; top: 10%; width: 32%; height: 60%; background: radial-gradient(ellipse, rgba(255,205,80,.45), transparent 70%); }
+      .f04 .coldglow { left: -10%; bottom: -10%; width: 50%; height: 60%; background: radial-gradient(ellipse, rgba(80,110,160,.3), transparent 70%); }
+
+      /* ===== f05 printout ===== */
+      .f05 .dresser.big { left: 8%; width: 40%; bottom: 8%; height: 70%; }
+      .f05 .paper.pinned { left: 40%; top: 12%; width: 40%; height: 62%; transform: rotate(2deg); }
+      .f05 .pline.d { left: 45%; width: 30%; background: rgba(40,50,70,.35); }
+      .f05 .pline.d.n0 { top: 56%; } .f05 .pline.d.n1 { top: 63%; width: 26%; } .f05 .pline.d.n2 { top: 70%; width: 20%; }
+      .f05 .rule { left: 60%; top: 36%; font-size: 2.6cqh; color: #1e2430; white-space: normal; width: 34%; line-height: 1.35; }
+      .f05 .pin { left: 58.5%; top: 13%; width: 3%; aspect-ratio: 1; }
+      .f05 .carys.back { right: 4%; bottom: 6%; width: 9%; height: 62%; }
+      .f05 .lampglow { left: 30%; top: -10%; width: 60%; height: 60%; }
+
+      /* ===== f06 list ===== */
+      .f06 .monitor.m1 { left: 22%; top: 8%; width: 50%; height: 66%; }
+      .f06 .lrow { left: 6%; height: 1.3cqh; border-radius: .3cqh; background: rgba(190,225,235,.5); }
+      .f06 .lbar { right: 6%; height: 1.6cqh; border-radius: .3cqh; background: linear-gradient(90deg,#3fc8b0,#1e7a70); }
+      .f06 .q0 { top: 10%; } .f06 .lrow.q0 { width: 40%; } .f06 .lbar.q0 { width: 30%; }
+      .f06 .q1 { top: 24%; } .f06 .lrow.q1 { width: 34%; } .f06 .lbar.q1 { width: 22%; }
+      .f06 .q2 { top: 38%; } .f06 .lrow.q2 { width: 44%; background: rgba(255,200,120,.85); } .f06 .lbar.q2 { width: 38%; background: linear-gradient(90deg,#f0a840,#a8641c); box-shadow: 0 0 1.2cqh rgba(240,170,60,.8); }
+      .f06 .q3 { top: 52%; } .f06 .lrow.q3 { width: 30%; } .f06 .lbar.q3 { width: 16%; }
+      .f06 .q4 { top: 66%; } .f06 .lrow.q4 { width: 36%; } .f06 .lbar.q4 { width: 12%; }
+      .f06 .q5 { top: 80%; } .f06 .lrow.q5 { width: 28%; } .f06 .lbar.q5 { width: 8%; }
+      .f06 .harrow { left: 40%; top: 36%; font-size: 2.6cqh; color: #ffe0a8; text-shadow: 0 0 1cqh rgba(255,170,70,.8); }
+      .f06 .owain { right: 8%; bottom: 8%; width: 8%; height: 62%; }
+      .f06 .owain .arm.pt { left: -60%; top: 26%; width: 80%; height: 7%; transform: rotate(-18deg); }
+      .f06 .carys.watch { left: 6%; bottom: 6%; width: 9%; height: 56%; }
+      .f06 .cyanglow { left: 24%; top: 0; width: 50%; height: 70%; }
+      .f06 .server.small { right: 2%; top: 8%; width: 8%; height: 16%; }
+      .f06 .led.s { width: .7%; aspect-ratio: 1; top: 12%; }
+      .f06 .led.s.n0 { right: 7%; } .f06 .led.s.n1 { right: 5%; }
+
+      /* ===== f07 portfolio ===== */
+      .f07 .monitor.m2 { left: 18%; top: 6%; width: 60%; height: 74%; }
+      .f07 .logo { left: 8%; top: 8%; width: 10%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(140deg,#2a5a8a,#14304e); }
+      .f07 .pline.x0 { left: 24%; top: 14%; width: 30%; background: rgba(40,60,90,.4); }
+      .f07 .pline.x1 { left: 8%; top: 66%; width: 50%; background: rgba(40,60,90,.35); }
+      .f07 .pline.x2 { left: 8%; top: 76%; width: 40%; background: rgba(40,60,90,.3); }
+      .f07 .pf { left: 50%; top: 30%; font-size: 3.2cqh; color: #1c3048; }
+      .f07 .fv { left: 50%; top: 46%; font-size: 4.2cqh; color: #8a4a08; font-weight: 700; }
+      .f07 .sb { left: 50%; top: 60%; font-size: 2.6cqh; color: #2a4058; }
+      .f07 .cyanglow { left: 20%; top: 0; width: 56%; height: 70%; }
+      .f07 .carys.sit { right: 4%; bottom: 4%; width: 10%; height: 40%;
+        clip-path: polygon(40% 0, 60% 0, 66% 6%, 64% 14%, 76% 20%, 86% 30%, 84% 60%, 96% 64%, 100% 76%, 70% 78%, 66% 100%, 54% 100%, 56% 78%, 30% 78%, 24% 100%, 12% 100%, 16% 60%, 14% 30%, 24% 20%, 36% 14%, 34% 6%); }
+
+      /* ===== f08 pot goes round ===== */
+      .f08 .ring { left: 30%; top: 8%; width: 40%; height: 76%; border-radius: 50%; border: .5cqh dashed rgba(240,190,90,.7);
+        box-shadow: 0 0 3cqh rgba(240,180,80,.3); z-index: 5; }
+      .f08 .ring.r2 { left: 36%; top: 18%; width: 28%; height: 56%; border-style: solid; border-color: rgba(80,210,230,.35); }
+      .f08 .pot { left: 43%; top: 32%; width: 14%; height: 30%; z-index: 7; border-radius: 10% 10% 40% 40%;
+        background: linear-gradient(100deg,#e0a850,#a86c20 55%,#5e3a0c);
+        box-shadow: inset .4cqh 0 0 rgba(255,230,170,.5), 0 0 2.4cqh rgba(240,180,70,.5); }
+      .f08 .pot::before { content: ""; position: absolute; left: -8%; right: -8%; top: -8%; height: 18%; border-radius: 50%; background: radial-gradient(ellipse at 40% 40%, #ffe0a0, #b07828); }
+      .f08 .coin.orbit { width: 4.5%; aspect-ratio: 1; z-index: 8; }
+      .f08 .coin.orbit.n0 { left: 48%; top: 6%; } .f08 .coin.orbit.n1 { left: 64%; top: 18%; }
+      .f08 .coin.orbit.n2 { left: 68%; top: 44%; } .f08 .coin.orbit.n3 { left: 60%; top: 70%; }
+      .f08 .coin.orbit.n4 { left: 46%; top: 80%; } .f08 .coin.orbit.n5 { left: 30%; top: 66%; }
+      .f08 .coin.orbit.n6 { left: 27%; top: 38%; } .f08 .coin.orbit.n7 { left: 34%; top: 14%; }
+      .f08 .card.debt { left: 4%; top: 26%; width: 20%; height: 36%; z-index: 8; border-radius: .6cqh; background: #1a2228; }
+      .f08 .card.debt .screen { inset: .6cqh; background: #0c1a22; }
+      .f08 .d2k { left: 14%; top: 44%; font-size: 3.6cqh; color: #d8e6ee; }
+      .f08 .d90 { left: 86%; top: 44%; font-size: 4.4cqh; color: #ffd27a; text-shadow: 0 0 1.2cqh rgba(255,190,80,.8); }
+      .f08 .arrow { left: 76%; top: 40%; width: 8%; height: 3%; z-index: 8; background: #ffd27a; clip-path: polygon(0 30%, 70% 30%, 70% 0, 100% 50%, 70% 100%, 70% 70%, 0 70%); }
+      .f08 .copglow { left: 30%; top: 10%; width: 42%; height: 76%; }
+      .f08 .cyanglow { left: 0; top: 20%; width: 26%; height: 50%; opacity: .6; }
+
+      /* ===== f09 board ===== */
+      .f09 .table { left: 16%; width: 66%; bottom: 16%; height: 16%; z-index: 7; border-radius: 50% / 30%;
+        background: radial-gradient(ellipse at 40% 30%, #7a5636, #3e2a1a 70%); box-shadow: 0 1cqh 2cqh rgba(0,0,0,.6); }
+      .f09 .mug { width: 3%; height: 6%; bottom: 30%; z-index: 8; border-radius: 10% 10% 30% 30%; background: linear-gradient(100deg,#e8e2d4,#9a9488); }
+      .f09 .mug.n0 { left: 26%; } .f09 .mug.n1 { left: 40%; } .f09 .mug.n2 { left: 54%; } .f09 .mug.n3 { left: 66%; }
+      .f09 .server.small { right: 4%; top: 8%; width: 9%; height: 16%; }
+      .f09 .mansel { left: 20%; bottom: 30%; width: 8%; height: 40%; }
+      .f09 .mansel::after { content: ""; position: absolute; left: 44%; top: 18%; width: 12%; height: 30%; background: #6a1e24; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+      .f09 .bethan { left: 34%; bottom: 30%; width: 8%; height: 38%; background: linear-gradient(100deg,#3a6a9a,#1e3a5a 60%,#0e1e30); }
+      .f09 .haydn { left: 52%; bottom: 28%; width: 9%; height: 42%; }
+      .f09 .stick { left: 104%; top: 30%; width: 8%; height: 70%; background: linear-gradient(90deg,#8a6238,#4a3018); border-radius: .3cqh; }
+      .f09 .carys.chair { left: 68%; bottom: 30%; width: 8%; height: 40%; }
+      .f09 .print.small { left: 40%; top: 8%; width: 12%; height: 18%; z-index: 6; background: #efe8d6; transform: rotate(-2deg); }
+      .f09 .print.small::after { content: ""; position: absolute; left: 44%; top: -6%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: #f2c81e; }
+      .f09 .doorway { left: 86%; top: 10%; width: 12%; height: 70%; z-index: 2; background: linear-gradient(180deg,#1a1410,#0a0806); border: .4cqh solid #3a2a1c; }
+      .f09 .owain.door { left: 88%; bottom: 16%; width: 7%; height: 56%; }
+      .f09 .lampglow { left: 20%; top: -10%; width: 60%; height: 60%; }
+
+      /* ===== f10 Redhouse ===== */
+      .f10 .redhouse { left: 18%; width: 64%; top: 4%; height: 62%; z-index: 3;
+        background: repeating-linear-gradient(0deg, transparent 0 2.2cqh, rgba(0,0,0,.14) 2.2cqh 2.4cqh),
+          linear-gradient(100deg,#a8482e,#7a2e1e 55%,#4a1a12);
+        box-shadow: inset 0 .4cqh 0 rgba(255,190,120,.25); }
+      .f10 .pediment { left: 30%; width: 40%; top: 0; height: 12%; z-index: 4; clip-path: polygon(0 100%, 50% 0, 100% 100%);
+        background: linear-gradient(180deg,#e0a060,#b86830); }
+      .f10 .rhwin { width: 6%; height: 16%; z-index: 4; top: 20%; border-radius: 40% 40% 0 0;
+        background: radial-gradient(ellipse at 50% 40%, #ffe2a0, #f0a040 70%); box-shadow: 0 0 2cqh rgba(255,180,80,.8); }
+      .f10 .rhwin.n0 { left: 24%; } .f10 .rhwin.n1 { left: 36%; } .f10 .rhwin.n2 { left: 58%; }
+      .f10 .rhwin.n3 { left: 70%; } .f10 .rhwin.n4 { left: 30%; top: 42%; height: 14%; } .f10 .rhwin.n5 { left: 64%; top: 42%; height: 14%; }
+      .f10 .rhdoor { left: 45%; width: 10%; top: 40%; height: 26%; z-index: 4; border-radius: 40% 40% 0 0;
+        background: radial-gradient(ellipse at 50% 60%, #ffe6b0, #e89838); box-shadow: 0 0 3cqh rgba(255,180,80,.9); }
+      .f10 .pavement { left: 0; right: 0; bottom: 0; height: 36%; z-index: 4;
+        background: radial-gradient(ellipse 30% 40% at 50% 0%, rgba(255,180,90,.25), transparent 70%), linear-gradient(180deg,#2a3036,#12161a); }
+      .f10 .crowd { bottom: 8%; width: 5%; height: 30%; z-index: 8; }
+      .f10 .crowd.n0 { left: 4%; height: 36%; } .f10 .crowd.n1 { left: 10%; height: 32%; bottom: 12%; }
+      .f10 .crowd.n2 { left: 16%; } .f10 .crowd.n3 { left: 22%; height: 34%; }
+      .f10 .crowd.n4 { left: 29%; bottom: 14%; } .f10 .crowd.n5 { left: 36%; height: 28%; }
+      .f10 .crowd.n6 { left: 58%; height: 30%; } .f10 .crowd.n7 { left: 64%; bottom: 13%; height: 34%; }
+      .f10 .crowd.n8 { left: 71%; } .f10 .crowd.n9 { left: 77%; height: 36%; }
+      .f10 .crowd.n10 { left: 84%; bottom: 12%; } .f10 .crowd.n11 { left: 90%; height: 32%; }
+      .f10 .crowd.n12 { left: 42%; bottom: 6%; height: 26%; } .f10 .crowd.n13 { left: 52%; bottom: 6%; height: 26%; }
+      .f10 .carys.front { left: 47%; bottom: 30%; width: 6%; height: 30%; z-index: 6; filter: drop-shadow(0 0 1cqh rgba(255,190,100,.8)); }
+      .f10 .breath { width: 3%; height: 8%; z-index: 10; border-radius: 50%; filter: blur(.6cqh); background: rgba(230,240,245,.45); }
+      .f10 .breath.n0 { left: 8%; bottom: 46%; } .f10 .breath.n1 { left: 20%; bottom: 42%; }
+      .f10 .breath.n2 { left: 74%; bottom: 46%; } .f10 .breath.n3 { left: 88%; bottom: 42%; } .f10 .breath.n4 { left: 36%; bottom: 44%; }
+      .f10 .lampglow { left: 34%; top: 20%; width: 32%; height: 50%; }
+
+      /* ===== f11 1831 ===== */
+      .f11 .coffin { left: 4%; width: 30%; top: 10%; height: 62%; z-index: 3;
+        background: linear-gradient(100deg,#4a4038,#2a2420 60%,#16120f); }
+      .f11 .cfwin { width: 6%; height: 14%; z-index: 4; background: radial-gradient(ellipse, #ffb050, #c8501a); box-shadow: 0 0 2cqh rgba(255,120,40,.8); }
+      .f11 .cfwin.n0 { left: 8%; top: 20%; } .f11 .cfwin.n1 { left: 20%; top: 20%; } .f11 .cfwin.n2 { left: 14%; top: 42%; }
+      .f11 .cobbles { left: 0; right: 0; bottom: 0; height: 30%; z-index: 2;
+        background: radial-gradient(ellipse 40% 60% at 52% 30%, rgba(255,120,40,.45), transparent 70%),
+          repeating-linear-gradient(90deg, transparent 0 3cqh, rgba(0,0,0,.2) 3cqh 3.2cqh),
+          linear-gradient(180deg,#3a2a22,#140e0c); }
+      .f11 .fire { left: 42%; bottom: 18%; width: 22%; height: 46%; z-index: 7;
+        clip-path: polygon(50% 0, 62% 22%, 74% 10%, 80% 36%, 96% 30%, 90% 60%, 100% 78%, 80% 100%, 20% 100%, 0 78%, 12% 56%, 6% 32%, 24% 40%, 30% 12%, 42% 26%);
+        background: radial-gradient(ellipse at 50% 90%, #fff0b0 0%, #ffb030 30%, #f0601a 60%, #a02010 100%);
+        filter: drop-shadow(0 0 3cqh rgba(255,120,30,.9)); }
+      .f11 .fire.f2 { left: 48%; bottom: 20%; width: 12%; height: 30%; z-index: 8;
+        background: radial-gradient(ellipse at 50% 90%, #fffbe0, #ffd060 50%, #ff8020 100%); }
+      .f11 .book { width: 7%; height: 5%; z-index: 9; background: linear-gradient(180deg,#e8dcc0,#8a7050); }
+      .f11 .book.n0 { left: 44%; bottom: 22%; transform: rotate(-20deg); }
+      .f11 .book.n1 { left: 54%; bottom: 20%; transform: rotate(12deg); }
+      .f11 .book.n2 { left: 48%; bottom: 34%; transform: rotate(30deg); background: #3a2418; }
+      .f11 .book.n3 { left: 60%; bottom: 26%; transform: rotate(-30deg); }
+      .f11 .book.n4 { left: 40%; bottom: 40%; transform: rotate(50deg); }
+      .f11 .riot { bottom: 8%; width: 6%; height: 36%; z-index: 8; }
+      .f11 .riot.n0 { left: 30%; } .f11 .riot.n1 { left: 36%; height: 32%; }
+      .f11 .riot.n2 { left: 66%; } .f11 .riot.n3 { left: 72%; height: 40%; }
+      .f11 .riot.n4 { left: 79%; height: 34%; } .f11 .riot.n5 { left: 86%; }
+      .f11 .riot.n6 { left: 24%; height: 30%; bottom: 12%; } .f11 .riot.n7 { left: 92%; height: 32%; }
+      .f11 .riot.n8 { left: 60%; height: 30%; bottom: 6%; }
+      .f11 .pole { left: 74%; bottom: 30%; width: .6%; height: 56%; z-index: 9; background: #6a5030; transform: rotate(8deg); }
+      .f11 .flag { left: 74.5%; bottom: 66%; width: 16%; height: 16%; z-index: 9;
+        clip-path: polygon(0 0, 100% 12%, 88% 50%, 100% 88%, 0 100%);
+        background: linear-gradient(100deg,#d8282a,#8e1418); box-shadow: 0 0 2cqh rgba(220,40,40,.5); }
+      .f11 .smoke { left: 40%; top: -10%; width: 30%; height: 50%; z-index: 6; filter: blur(3cqh); border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(80,60,60,.55), transparent 70%); }
+
+      /* ===== f12 queue ===== */
+      .f12 .shops { left: 0; right: 0; top: 0; height: 62%; z-index: 2;
+        background: repeating-linear-gradient(90deg, #4a4440 0 18%, #2e2a28 18% 19%), linear-gradient(180deg,#4a4440,#262220); }
+      .f12 .shop { left: 30%; width: 22%; top: 30%; height: 32%; }
+      .f12 .neon { left: 32%; width: 18%; top: 24%; height: 4.5%; }
+      .f12 .iceland { left: 4%; width: 18%; top: 32%; height: 28%; z-index: 3; background: linear-gradient(180deg,#c8282e,#7a1418);
+        box-shadow: 0 0 2cqh rgba(220,40,40,.4); }
+      .f12 .corner { right: 0; width: 14%; top: 0; bottom: 30%; z-index: 3; background: linear-gradient(90deg,#2a2624,#141210); transform: skewY(-8deg); }
+      .f12 .street { height: 40%; }
+      .f12 .queue { bottom: 10%; width: 5.5%; height: 34%; }
+      .f12 .queue.n0 { left: 30%; } .f12 .queue.n1 { left: 36%; height: 32%; }
+      .f12 .queue.n2 { left: 42%; } .f12 .queue.n3 { left: 48%; height: 36%; }
+      .f12 .queue.n4 { left: 54%; } .f12 .queue.n5 { left: 60%; height: 31%; }
+      .f12 .queue.n6 { left: 66%; } .f12 .queue.n7 { left: 72%; height: 35%; }
+      .f12 .queue.n8 { left: 78%; } .f12 .queue.n9 { left: 84%; height: 30%; bottom: 14%; }
+      .f12 .queue.n10 { left: 89%; bottom: 18%; height: 28%; } .f12 .queue.n11 { left: 93%; bottom: 22%; height: 24%; }
+      .f12 .elsie.front { left: 22%; bottom: 8%; width: 7%; height: 40%; }
+      .f12 .env.q { width: 3%; height: 4%; z-index: 10; }
+      .f12 .env.q.n0 { left: 37%; bottom: 26%; } .f12 .env.q.n1 { left: 49%; bottom: 28%; }
+      .f12 .env.q.n2 { left: 61%; bottom: 25%; } .f12 .env.q.n3 { left: 23.5%; bottom: 26%; }
+      .f12 .jar { left: 56%; bottom: 24%; width: 2.6%; height: 6%; z-index: 10; border-radius: 10% 10% 20% 20%;
+        background: linear-gradient(180deg, rgba(220,240,245,.5), rgba(180,210,220,.25)); border: .15cqh solid rgba(230,245,250,.6); }
+      .f12 .jar::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 5%; height: 60%; background: radial-gradient(circle, #e0b050 0 30%, transparent 32%) 0 0 / 40% 40%; }
+      .f12 .tin { left: 67%; bottom: 24%; width: 3.4%; height: 5%; z-index: 10; border-radius: .3cqh;
+        background: linear-gradient(140deg,#7a3a8a,#d8a030 50%,#2a6a8a); }
+
+      /* ===== f13 pot ===== */
+      .f13 .dresser { left: 4%; width: 34%; bottom: 10%; height: 46%; }
+      .f13 .bag { width: 6%; height: 12%; bottom: 56%; z-index: 7; border-radius: 30% 30% 20% 20%;
+        background: linear-gradient(180deg,#d8ccb0,#8a7a5a); box-shadow: inset 0 .3cqh 0 rgba(255,240,210,.4); }
+      .f13 .bag.n0 { left: 6%; } .f13 .bag.n1 { left: 12.5%; } .f13 .bag.n2 { left: 19%; height: 10%; }
+      .f13 .bag.n3 { left: 25%; } .f13 .bag.n4 { left: 31%; height: 11%; }
+      .f13 .jar.j { width: 4%; height: 10%; bottom: 56%; z-index: 7; border-radius: 10% 10% 16% 16%;
+        background: linear-gradient(180deg, rgba(230,245,250,.45), rgba(160,190,200,.3)); border: .15cqh solid rgba(230,245,250,.5); }
+      .f13 .jar.j.n0 { left: 8%; bottom: 30%; } .f13 .jar.j.n1 { left: 16%; bottom: 30%; } .f13 .jar.j.n2 { left: 24%; bottom: 30%; }
+      .f13 .monitor.m3 { left: 48%; top: 10%; width: 40%; height: 60%; }
+      .f13 .fill { left: 8%; right: 8%; bottom: 10%; height: 62%; border-radius: .4cqh;
+        background: linear-gradient(180deg,#f0c060,#b07820); box-shadow: 0 0 2cqh rgba(240,180,70,.6); }
+      .f13 .potv { left: 68%; top: 26%; font-size: 3.6cqh; color: #2a1a04; font-weight: 700; }
+      .f13 .copglow { left: 46%; top: 6%; width: 46%; height: 70%; }
+      .f13 .cyanglow { left: 50%; top: 0; width: 30%; height: 30%; opacity: .5; }
+      .f13 .mansel.count { left: 40%; bottom: 6%; width: 7%; height: 46%; }
+
+      /* ===== f14 Clearwater ===== */
+      .f14 .monitor.m4 { left: 16%; top: 6%; width: 66%; height: 70%; }
+      .f14 .box.blue { left: 4%; top: 26%; width: 42%; height: 64%; border-radius: .6cqh;
+        background: linear-gradient(180deg, rgba(50,110,210,.55), rgba(20,60,140,.5)); border: .15cqh solid rgba(140,190,255,.5); }
+      .f14 .box.grey { right: 4%; top: 26%; width: 42%; height: 64%; border-radius: .6cqh;
+        background: linear-gradient(180deg, rgba(200,210,215,.22), rgba(140,150,160,.16)); border: .15cqh solid rgba(210,220,225,.35); }
+      .f14 .r2 { left: 49%; top: 16%; font-size: 3.2cqh; color: #dff4fa; }
+      .f14 .ba { left: 36%; top: 50%; font-size: 2.3cqh; color: #d6e6ff; }
+      .f14 .bb { left: 64%; top: 50%; font-size: 2.3cqh; color: #e6ecee; }
+      .f14 .board { bottom: 4%; width: 6%; height: 22%; z-index: 9; }
+      .f14 .board.n0 { left: 20%; } .f14 .board.n1 { left: 36%; height: 20%; }
+      .f14 .board.n2 { left: 56%; } .f14 .board.n3 { left: 72%; height: 24%; }
+      .f14 .strip { left: 30%; top: 0; width: 40%; height: 2%; z-index: 3; background: #e8f4ff; box-shadow: 0 0 3cqh rgba(200,230,255,.8); }
+      .f14 .cyanglow { left: 20%; top: 0; width: 60%; height: 70%; }
+
+      /* ===== f15 rotten book ===== */
+      .f15 .ledger.old { left: 6%; top: 14%; width: 36%; height: 66%; z-index: 6; transform: rotate(-4deg);
+        background: repeating-linear-gradient(180deg, transparent 0 14%, rgba(90,70,40,.3) 14% 15%),
+          linear-gradient(100deg,#d8c8a0,#b8a478 60%,#8a7650);
+        box-shadow: .6cqh .8cqh 1.6cqh rgba(0,0,0,.6), inset .8cqh 0 0 #4a3020; }
+      .f15 .lentry { left: 12%; height: .5cqh; z-index: 7; background: rgba(40,30,20,.6); width: 24%; }
+      .f15 .lentry.n0 { top: 26%; } .f15 .lentry.n1 { top: 36%; width: 20%; } .f15 .lentry.n2 { top: 46%; }
+      .f15 .lentry.n3 { top: 56%; width: 18%; } .f15 .lentry.n4 { top: 66%; } .f15 .lentry.n5 { top: 74%; width: 14%; }
+      .f15 .stamp { width: 9%; height: 10%; z-index: 8; border: .3cqh solid rgba(170,30,30,.75); border-radius: .3cqh; transform: rotate(-12deg); }
+      .f15 .stamp.n0 { left: 26%; top: 30%; } .f15 .stamp.n1 { left: 22%; top: 58%; }
+      .f15 .rot { left: 8%; top: 50%; width: 20%; height: 30%; z-index: 7; border-radius: 50%; mix-blend-mode: multiply;
+        background: radial-gradient(ellipse, rgba(60,70,30,.7), transparent 70%); }
+      .f15 .monitor.m5 { right: 6%; top: 12%; width: 42%; height: 60%; }
+      .f15 .grow { left: 8%; right: 8%; height: 1.4cqh; border-radius: .3cqh; background: linear-gradient(90deg, rgba(120,230,200,.8), rgba(60,160,140,.3)); }
+      .f15 .grow.n0 { top: 14%; } .f15 .grow.n1 { top: 30%; right: 30%; } .f15 .grow.n2 { top: 46%; }
+      .f15 .grow.n3 { top: 62%; right: 40%; background: linear-gradient(90deg, rgba(240,120,80,.85), rgba(160,60,40,.3)); }
+      .f15 .grow.n4 { top: 78%; right: 24%; }
+      .f15 .cyanglow { right: 4%; top: 6%; width: 46%; height: 66%; }
+      .f15 .mansel.slow { right: 2%; bottom: 4%; width: 7%; height: 30%; }
+
+      /* ===== f16 won ===== */
+      .f16 .monitor.m6 { left: 24%; top: 8%; width: 50%; height: 56%; }
+      .f16 .box.grey.win { left: 30%; top: 20%; width: 64%; height: 56%; border-radius: .6cqh;
+        background: linear-gradient(180deg, rgba(220,226,228,.28), rgba(160,170,176,.18)); border: .15cqh solid rgba(230,236,238,.4); }
+      .f16 .won { left: 62%; top: 46%; font-size: 2.8cqh; color: #f4f0e4; text-shadow: 0 0 1cqh rgba(255,210,130,.7); }
+      .f16 .mansel.hands { left: 8%; bottom: 6%; width: 10%; height: 40%;
+        clip-path: polygon(36% 10%, 64% 10%, 70% 18%, 80% 24%, 86% 40%, 80% 44%, 72% 30%, 74% 62%, 76% 100%, 24% 100%, 26% 62%, 28% 30%, 20% 44%, 14% 40%, 20% 24%, 30% 18%); }
+      .f16 .mansel.hands::before { content: ""; position: absolute; left: 30%; top: 0; width: 40%; height: 22%; border-radius: 50%; background: #1a1410; }
+      .f16 .bethan.laugh { left: 22%; bottom: 6%; width: 8%; height: 42%; background: linear-gradient(100deg,#3a6a9a,#1e3a5a 60%,#0e1e30); }
+      .f16 .haydn.dresser { right: 8%; bottom: 6%; width: 8%; height: 56%; }
+      .f16 .dresser { right: 16%; width: 16%; bottom: 6%; height: 40%; }
+      .f16 .pin.small { right: 23%; bottom: 40%; width: 2%; aspect-ratio: 1; }
+      .f16 .winglow { left: 24%; top: 4%; width: 52%; height: 66%; }
+
+      /* ===== f17 letters ===== */
+      .f17 .terr.tl.low { left: 0; width: 40%; bottom: 40%; height: 36%; opacity: .8; }
+      .f17 .street { height: 42%; }
+      .f17 .env.pile { width: 12%; height: 8%; z-index: 8; }
+      .f17 .env.pile.n0 { left: 8%; bottom: 14%; transform: rotate(-6deg); }
+      .f17 .env.pile.n1 { left: 12%; bottom: 20%; transform: rotate(3deg); }
+      .f17 .env.pile.n2 { left: 9%; bottom: 26%; transform: rotate(-2deg); }
+      .f17 .env.pile.n3 { left: 22%; bottom: 12%; transform: rotate(5deg); }
+      .f17 .env.pile.n4 { left: 24%; bottom: 18%; transform: rotate(-4deg); }
+      .f17 .env.pile.n5 { left: 34%; bottom: 10%; transform: rotate(2deg); }
+      .f17 .env.pile.n6 { left: 36%; bottom: 16%; transform: rotate(-7deg); }
+      .f17 .env.pile.n7 { left: 33%; bottom: 22%; transform: rotate(4deg); }
+      .f17 .env.pile.n8 { left: 20%; bottom: 24%; transform: rotate(8deg); }
+      .f17 .postmark { left: 12%; bottom: 27%; width: 5%; aspect-ratio: 1; z-index: 9; border-radius: 50%; border: .25cqh solid rgba(40,30,20,.6); }
+      .f17 .letter.open { right: 8%; top: 12%; width: 34%; height: 64%; z-index: 8; transform: rotate(3deg);
+        background: linear-gradient(100deg,#f7f3e8,#e6e0d0); box-shadow: .5cqh .8cqh 1.6cqh rgba(0,0,0,.5); }
+      .f17 .pline.l { right: 12%; width: 26%; background: rgba(40,50,70,.45); }
+      .f17 .pline.l.n0 { top: 24%; } .f17 .pline.l.n1 { top: 34%; width: 22%; } .f17 .pline.l.n2 { top: 44%; }
+      .f17 .pline.l.n3 { top: 54%; width: 24%; } .f17 .pline.l.n4 { top: 64%; width: 16%; }
+      .f17 .postie { left: 52%; bottom: 16%; width: 7%; height: 50%; }
+      .f17 .bag.post { left: 80%; top: 30%; width: 70%; height: 36%; background: linear-gradient(180deg,#8a3a2a,#4a1c14); border-radius: 20%; }
+
+      /* ===== f18 Lee ===== */
+      .f18 .counter { left: 8%; right: 8%; bottom: 18%; height: 22%; }
+      .f18 .glasspane { left: 10%; right: 10%; bottom: 40%; height: 26%; }
+      .f18 .letter.lee { left: 44%; bottom: 40%; width: 12%; height: 8%; z-index: 10; transform: rotate(-4deg); }
+      .f18 .lee { left: 30%; bottom: 14%; width: 9%; height: 56%; }
+      .f18 .lee .arm.flat { top: 40%; width: 50%; height: 8%; }
+      .f18 .lee .arm.l { left: -30%; transform: rotate(20deg); }
+      .f18 .lee .arm.r { left: 80%; transform: rotate(-20deg); }
+      .f18 .gf { left: 18%; bottom: 12%; width: 7%; height: 50%; background: linear-gradient(100deg,#6a4a5a,#3a2430 60%,#1a1016); }
+      .f18 .carys.counter { right: 22%; bottom: 30%; width: 8%; height: 46%; }
+      .f18 .micro { right: 6%; bottom: 12%; width: 12%; height: 18%; z-index: 6; border-radius: .4cqh;
+        background: linear-gradient(180deg,#d8d4c8,#8a867c); box-shadow: inset 0 0 0 .4cqh #3a3834; }
+      .f18 .micro::after { content: ""; position: absolute; left: 15%; right: 15%; top: 20%; bottom: 20%; background: #1a1c1e; border-radius: .2cqh; }
+      .f18 .windowpane { left: 6%; top: 6%; width: 18%; height: 26%; }
+      .f18 .lampglow { left: 30%; top: -10%; width: 50%; height: 60%; }
+
+      /* ===== f19 march ===== */
+      .f19 .sun { right: 8%; top: 4%; width: 10%; aspect-ratio: 1; border-radius: 50%; z-index: 2;
+        background: radial-gradient(circle, #fff8d8, #ffe08a 50%, rgba(255,210,100,0) 72%); box-shadow: 0 0 6cqh rgba(255,220,120,.8); }
+      .f19 .terr.tl { left: -2%; width: 30%; bottom: 36%; }
+      .f19 .redhouse.far { right: 4%; width: 22%; bottom: 36%; height: 34%; z-index: 3;
+        background: linear-gradient(100deg,#a8482e,#6a2818); }
+      .f19 .street { height: 38%; background:
+          radial-gradient(ellipse 50% 40% at 50% 10%, rgba(255,220,150,.25), transparent 70%),
+          linear-gradient(180deg,#6a6258,#3a342e 60%,#221e1a); }
+      .f19 .march { bottom: 10%; width: 5%; height: 32%; }
+      .f19 .march.n0 { left: 6%; } .f19 .march.n1 { left: 12%; height: 30%; }
+      .f19 .march.n2 { left: 18%; } .f19 .march.n3 { left: 40%; height: 34%; }
+      .f19 .march.n4 { left: 47%; } .f19 .march.n5 { left: 54%; height: 30%; }
+      .f19 .march.n6 { left: 62%; } .f19 .march.n7 { left: 70%; height: 33%; }
+      .f19 .march.n8 { left: 78%; } .f19 .march.n9 { left: 30%; bottom: 16%; height: 26%; }
+      .f19 .march.n10 { left: 86%; height: 28%; } .f19 .march.n11 { left: 24%; bottom: 18%; height: 24%; }
+      .f19 .red { bottom: 8%; width: 4%; height: 22%; }
+      .f19 .red.n0 { left: 15%; } .f19 .red.n1 { left: 27%; } .f19 .red.n2 { left: 44%; }
+      .f19 .red.n3 { left: 58%; } .f19 .red.n4 { left: 74%; }
+      .f19 .banner { width: 12%; height: 14%; bottom: 40%; z-index: 8; background: linear-gradient(180deg,#c8282e,#7a1418);
+        box-shadow: 0 .4cqh .8cqh rgba(0,0,0,.4); }
+      .f19 .banner.n0 { left: 20%; } .f19 .banner.n1 { left: 48%; background: linear-gradient(180deg,#e8e2d0,#b8b0a0); }
+      .f19 .banner.n2 { left: 66%; }
+      .f19 .scooter { left: 34%; bottom: 8%; width: 8%; height: 8%; z-index: 8; border-radius: 30%;
+        background: linear-gradient(180deg,#3a4046,#16191c); }
+      .f19 .scooter::before, .f19 .scooter::after { content: ""; position: absolute; bottom: -30%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #0a0c0e; border: .2cqh solid #555; }
+      .f19 .scooter::before { left: 6%; } .f19 .scooter::after { right: 6%; }
+      .f19 .elsie.scooter { left: 35%; bottom: 14%; width: 6%; height: 26%; }
+      .f19 .flag.wales { left: 41%; bottom: 16%; width: 4%; height: 6%; z-index: 10; background: linear-gradient(180deg,#f4f4f0 50%, #1f8a3a 50%); }
+      .f19 .windowview { left: 0; right: 0; top: 0; height: 8%; z-index: 12; background: linear-gradient(180deg,#2a2018,#1a140e); }
+      .f19 .carys.window { right: 3%; top: 8%; width: 6%; height: 30%; z-index: 11; opacity: .9; }
+
+      /* ===== f20 receipt ===== */
+      .f20 .twenty { width: 12%; height: 9%; z-index: 9; border-radius: .2cqh;
+        background: linear-gradient(120deg,#b89ad0,#7a5a9a 60%,#4e3868); border: .12cqh solid rgba(240,220,255,.35);
+        box-shadow: .2cqh .3cqh .5cqh rgba(0,0,0,.45); }
+      .f20 .twenty.n0 { left: 8%; top: 30%; transform: rotate(-4deg); }
+      .f20 .twenty.n1 { left: 16%; top: 26%; transform: rotate(3deg); }
+      .f20 .twenty.n2 { left: 24%; top: 32%; transform: rotate(-2deg); }
+      .f20 .twenty.n3 { left: 10%; top: 44%; transform: rotate(2deg); }
+      .f20 .twenty.n4 { left: 18%; top: 42%; transform: rotate(-3deg); }
+      .f20 .twenty.n5 { left: 26%; top: 46%; transform: rotate(4deg); }
+      .f20 .twenty.n6 { left: 12%; top: 58%; transform: rotate(-1deg); }
+      .f20 .twenty.n7 { left: 20%; top: 56%; transform: rotate(2deg); }
+      .f20 .twenty.n8 { left: 28%; top: 60%; transform: rotate(-3deg); }
+      .f20 .letter.settled { left: 40%; top: 22%; width: 16%; height: 22%; z-index: 8; transform: rotate(2deg); background: #f4f0e6; }
+      .f20 .receipt { left: 42%; top: 48%; width: 14%; height: 34%; z-index: 10; background: #fbf8f0; box-shadow: .3cqh .5cqh 1cqh rgba(0,0,0,.4); transform: rotate(-2deg); }
+      .f20 .rc { left: 49%; top: 62%; font-size: 1.7cqh; color: #2a2a2a; white-space: normal; width: 13%; }
+      .f20 .rg { left: 49%; top: 74%; font-size: 1.8cqh; color: #3a3a3a; font-style: italic; }
+      .f20 .dresser { right: 4%; width: 24%; bottom: 10%; height: 62%; }
+      .f20 .drawer { right: 6%; width: 20%; bottom: 30%; height: 14%; z-index: 7; background: linear-gradient(180deg,#3a2414,#1e120a);
+        box-shadow: inset 0 .3cqh 0 rgba(255,200,140,.2); }
+      .f20 .ledger { right: 8%; width: 16%; bottom: 32%; height: 8%; z-index: 8;
+        background: linear-gradient(100deg,#6a3a2a,#3e2016); }
+      .f20 .kettle { left: 58%; bottom: 62%; width: 6%; height: 12%; }
+      .f20 .sunglow { right: 0; top: -10%; width: 50%; height: 60%; }
+      .f20 .carys.members { left: 2%; bottom: 8%; width: 7%; height: 50%; }
+
+      /* ===== light rising across the page ===== */
+      /* Part 1: cold January dawn, sodium and neon below, lamp amber upstairs */
+      .f01 .atm.a1, .kitty-hero .atm.a1 { background: radial-gradient(ellipse, rgba(160,195,225,.32), transparent 68%); }
+      .f02 .atm.a2, .f03 .atm.a2, .f05 .atm.a2 { background: radial-gradient(ellipse, rgba(255,186,100,.36), transparent 68%); }
+      .f04 .atm.a2 { background: radial-gradient(ellipse, rgba(255,205,80,.30), transparent 68%); }
+      .f04 .atm.a1 { background: radial-gradient(ellipse, rgba(90,120,180,.28), transparent 68%); }
+
+      /* Part 2: screen cyan and ledger green */
+      .f06 .atm.a2, .f07 .atm.a2, .f08 .atm.a1 { background: radial-gradient(ellipse, rgba(70,210,235,.30), transparent 68%); }
+      .f08 .atm.a2 { background: radial-gradient(ellipse, rgba(240,180,70,.36), transparent 68%); }
+
+      /* Part 3: warm hall, then the 1831 fire */
+      .f09 .atm.a2, .f10 .atm.a2 { background: radial-gradient(ellipse, rgba(255,180,90,.36), transparent 68%); }
+      .f11 .atm.a1 { background: radial-gradient(ellipse, rgba(255,110,40,.40), transparent 68%); }
+      .f11 .atm.a2 { background: radial-gradient(ellipse, rgba(220,40,40,.34), transparent 68%); }
+      .f11 .atm.a3 { background: radial-gradient(ellipse, rgba(255,150,50,.30), transparent 70%); }
+      .f12 .atm.a2 { background: radial-gradient(ellipse, rgba(255,120,170,.26), transparent 68%); }
+      .f13 .atm.a2 { background: radial-gradient(ellipse, rgba(240,180,70,.40), transparent 68%); }
+
+      /* Part 4: night screens, then the win turns warm */
+      .f14 .atm.a1, .f15 .atm.a1 { background: radial-gradient(ellipse, rgba(80,190,230,.30), transparent 68%); }
+      .f14 .atm.a2 { background: radial-gradient(ellipse, rgba(60,110,210,.26), transparent 68%); }
+      .f16 .atm.a2 { background: radial-gradient(ellipse, rgba(255,206,120,.44), transparent 68%); }
+      .f16 .atm.a1 { background: radial-gradient(ellipse, rgba(255,180,90,.30), transparent 68%); }
+
+      /* Part 5: February grey lifting */
+      .f17 .atm.a1 { background: radial-gradient(ellipse, rgba(210,225,235,.30), transparent 68%); }
+      .f18 .atm.a2 { background: radial-gradient(ellipse, rgba(255,196,110,.38), transparent 68%); }
+
+      /* Part 6: June sun */
+      .f19 .atm.a1 { background: radial-gradient(ellipse, rgba(190,220,245,.36), transparent 68%); }
+      .f19 .atm.a2 { background: radial-gradient(ellipse, rgba(255,220,130,.46), transparent 68%); }
+      .f19 .fg, .f20 .fg { background: linear-gradient(180deg, transparent, rgba(40,30,16,.35) 70%, rgba(20,14,8,.55)); }
+      .f20 .atm.a2 { background: radial-gradient(ellipse, rgba(255,224,140,.50), transparent 68%); }
+      .f20 .atm.a1 { background: radial-gradient(ellipse, rgba(255,200,120,.32), transparent 68%); }
+
+      /* rim light on crowds */
+      .crowd, .queue, .riot, .march, .board { filter: drop-shadow(-.2cqh 0 0 rgba(255,190,110,.45)); }
+      .riot { filter: drop-shadow(-.25cqh 0 0 rgba(255,130,50,.75)); }
+      .red { filter: drop-shadow(-.2cqh 0 0 rgba(255,220,150,.7)); }
+
+      /* ===== fixes after first render ===== */
+      /* terraces: lit windows as small panes, not full-height stripes */
+      .terr { background:
+          repeating-linear-gradient(90deg, transparent 0 2.2cqh, rgba(255,196,110,.9) 2.2cqh 3.6cqh, transparent 3.6cqh 6.4cqh) 0 38% / auto 16% repeat-x,
+          repeating-linear-gradient(90deg, transparent 0 2.2cqh, rgba(255,186,100,.75) 2.2cqh 3.6cqh, transparent 3.6cqh 6.4cqh) 0 70% / auto 16% repeat-x,
+          repeating-linear-gradient(90deg, #3a3330 0 6.2cqh, #1c1a1a 6.2cqh 6.6cqh) 0 0 / auto 100% repeat-x,
+          linear-gradient(180deg,#4a4440,#221e1c); }
+      .terr::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9%;
+          background: repeating-linear-gradient(90deg, #1a1c20 0 6.2cqh, #2a2c30 6.2cqh 6.6cqh); }
+      .f17 .terr, .f19 .terr { opacity: .95; }
+
+      /* f01: shopfront reads as a shop, steps visible */
+      .f01 .facade { background:
+          repeating-linear-gradient(0deg, transparent 0 3.4cqh, rgba(0,0,0,.16) 3.4cqh 3.6cqh),
+          linear-gradient(100deg,#5a4a40,#3a302a 55%,#221c18); }
+      .f01 .shop { background:
+          linear-gradient(180deg, rgba(140,225,240,.30), rgba(30,60,80,.55)),
+          repeating-linear-gradient(90deg, transparent 0 18%, rgba(200,240,250,.18) 18% 19%),
+          linear-gradient(100deg,#1c2a34,#0e161c);
+        border: .4cqh solid #2a3036; }
+      .f01 .step { box-shadow: inset 0 .35cqh 0 rgba(230,238,242,.45), 0 -.2cqh 1cqh rgba(0,0,0,.4); }
+
+      /* f05: paper no longer inherits pin */
+      .f05 .paper.pinned { border-radius: .2cqh; }
+
+      /* f08: coins round */
+      .f08 .coin.orbit { border-radius: 50%; }
+
+      /* f09: board sits behind the table */
+      .f09 .mansel, .f09 .bethan, .f09 .haydn, .f09 .carys.chair { bottom: 24%; }
+      .f09 .table { z-index: 10; }
+
+      /* f13: sacks, not jars */
+      .f13 .bag { border-radius: 42% 42% 18% 18% / 30% 30% 14% 14%;
+        background: radial-gradient(ellipse at 40% 30%, #c9b48c, #8a7450 60%, #4e4028 100%);
+        clip-path: polygon(30% 0, 70% 0, 62% 14%, 90% 26%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 10% 26%, 38% 14%); }
+      .f13 .fill { height: 70%; bottom: 8%; }
+
+      /* f14: bidder panels side by side */
+      .f14 .box.blue { left: 4%; top: 24%; width: 43%; height: 66%; }
+      .f14 .box.grey { left: 53%; right: auto; top: 24%; width: 43%; height: 66%; }
+      .f14 .ba { left: 26%; top: 56%; }
+      .f14 .bb { left: 72%; top: 56%; }
+
+      /* f15: monitor shows matched rows */
+      .f15 .grow { opacity: 1; }
+
+      /* f18: letter rests on the counter, glass behind people */
+      .f18 .glasspane { z-index: 5; }
+      .f18 .letter.lee { bottom: 40%; z-index: 11; }
+
+      /* f19: banners held up, scooter visible */
+      .f19 .banner { bottom: 34%; }
+      .f19 .scooter { bottom: 7%; width: 9%; height: 7%; z-index: 9; }
+
+      /* children of screens must be positioned */
+      .screen > div { position: absolute; }
+
+      /* f01: doorway and pale steps so the step reads */
+      .f01 .door { left: 48%; width: 9%; bottom: 26%; height: 42%; z-index: 4;
+        background: linear-gradient(180deg,#1a120c,#070504);
+        border: .45cqh solid #6a5644; box-shadow: inset 0 0 2cqh rgba(255,180,90,.25); }
+      .f01 .step { background: linear-gradient(180deg,#c5c0b4,#7a756c); }
+      .f01 .s1 { bottom: 18%; height: 5%; left: 46%; right: 8%; z-index: 6; }
+      .f01 .s2 { bottom: 12%; height: 6%; left: 42%; right: 4%; z-index: 6;
+        background: linear-gradient(180deg,#b0aaa0,#5e5a54); }
+      .f01 .elsie { bottom: 23%; }
+
+      /* f18: hands flat on the counter, drawn outside the clipped figure */
+      .f18 .hand { position: absolute; z-index: 12; width: 5.5%; height: 3.2%; bottom: 39.2%;
+        border-radius: 45% 45% 40% 40%;
+        background: linear-gradient(180deg,#d8b08a,#8a6048);
+        box-shadow: 0 .2cqh .4cqh rgba(0,0,0,.35); }
+      .f18 .hand.hl { left: 27.5%; transform: rotate(-8deg); }
+      .f18 .hand.hr { left: 37.5%; transform: rotate(8deg); }
+      .f18 .lee { z-index: 11; }
+
+      /* f19: banners lowered onto poles held by the march */
+      .f19 .banner { bottom: 30%; height: 16%; }
+      .f19 .pole { position: absolute; width: .45%; height: 22%; bottom: 16%; z-index: 7;
+        background: linear-gradient(90deg,#d8c8a0,#6a5430); }
+      .f19 .pole.n0 { left: 25.6%; }
+      .f19 .pole.n1 { left: 53.6%; }
+      .f19 .pole.n2 { left: 71.6%; }
+      .f19 .scooter { left: 33%; bottom: 9%; width: 11%; height: 6%; z-index: 12;
+        background: linear-gradient(180deg,#c8ccd0,#4a5056);
+        border-radius: 40% 20% 30% 30%; }
+      .f19 .elsie.scooter { z-index: 13; left: 35.5%; bottom: 13%; }
+      .f19 .flag.wales { left: 43%; bottom: 18%; width: 6%; height: 8%; z-index: 14; }
+
+      .f18 .hand { width: 7%; height: 2.6%; bottom: 40%; background: linear-gradient(180deg,#3a3330,#161210); }
+      .f18 .hand.hl { left: 26.2%; }
+      .f18 .hand.hr { left: 36.2%; }
+      .f19 .banner { bottom: 26%; }
+      .f19 .pole { height: 18%; bottom: 14%; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="wordmark" href="/">Ben Miller</a>
+      </header>
+      <main>
+        <article>
+          <header>
+            <div class="kitty-hero" aria-hidden="true"><div class="sky dawn"></div><div class="mtn far"></div><div class="mtn near"></div><div class="mist"></div><div class="terr tl"></div><div class="terr tr"></div><div class="bldg"></div><div class="roof"></div><div class="upwin n0"></div><div class="upwin n1"></div><div class="upwin n2"></div><div class="shop"></div><div class="neon"></div><div class="door"></div><div class="street"></div><div class="refl"></div><div class="p purple elsie"><i class="hd"></i><div class="arm hold"></div></div><div class="env held"></div><div class="p carys"><i class="hd"></i><div class="arm keys"></div></div><div class="rain"></div><div class="lampglow"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div></div>
+            <h1>The kitty kept the change</h1>
+            <p class="dek">In a Merthyr credit union above a phone shop, a twenty-year-old volunteer&#x27;s small AI finds thirty-one million pounds of valley debt going up for sale at four and a half pence in the pound. The town has three days to raise the money, a pound at a time.</p>
+            <time datetime="2027-01-01">1 January 2027</time>
+          </header>
+          <div class="prose">
+            <h2>Part 1</h2>
+            <p>The credit union opened at half nine on a Monday, but Elsie Bevan was always on the step by nine, because the bus from Gurnos got in at ten to and she did not like to stand about in the Iceland doorway. Carys Pritchard saw her through the glass when she came up the High Street with the keys, a small woman in a purple anorak holding a brown envelope in both hands, the way you would hold a hymn book.</p>
+            <figure class="scene tnfig f01" aria-hidden="true"><div class="sky dawn"></div><div class="facade"></div><div class="shop"></div><div class="neon"></div><div class="door"></div><div class="step s1"></div><div class="step s2"></div><div class="p purple elsie"><i class="hd"></i><div class="arm hold"></div></div><div class="env held"></div><div class="bus"></div><div class="rain"></div><div class="lampglow"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">on the step by nine</div></figure>
+            <p>"You'll freeze," Carys said.</p>
+            <p>"I've been colder," Elsie said. "I've been colder in that chapel."</p>
+            <p>Taf Fechan Credit Union was on the first floor over a shop that had been a bookmaker's, then a vape shop, then nothing, and was now a place that fixed phones. The stairs smelt of the damp that came up through Merthyr in January like a tide. At the top there was a counter with a glass screen nobody had taken down since the pandemic, two desks, a kettle, a Welsh dresser someone had left in 2011 that was too heavy to move, and in the back room a grey server on a shelf, humming, with a Post-it on it that said DON'T UNPLUG in Owain's capitals.</p>
+            <figure class="scene tnfig f02" aria-hidden="true"><div class="room office"></div><div class="floor"></div><div class="counter"></div><div class="glasspane"></div><div class="dresser"></div><div class="shelf"></div><div class="server"></div><div class="led n0"></div><div class="led n1"></div><div class="led n2"></div><div class="postit"></div><div class="tt c pit">DON'T UNPLUG</div><div class="kettle"></div><div class="lampglow"></div><div class="windowpane"></div><div class="rain"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">DON'T UNPLUG</div></figure>
+            <p>Elsie put her envelope through the gap under the glass. Inside was eleven pounds in coins and a five-pound note folded into four. Carys counted it while Elsie watched, and wrote it in the passbook in biro, because Elsie would not have an app, and then typed it in, because the regulator would not have a passbook.</p>
+            <p>"Sixteen," Carys said. "Savings or the loan?"</p>
+            <p>"Loan," Elsie said. "The savings can wait. The loan's got a face on it."</p>
+            <figure class="scene tnfig f03" aria-hidden="true"><div class="room office"></div><div class="counter top"></div><div class="env open"></div><div class="coin n0"></div><div class="coin n1"></div><div class="coin n2"></div><div class="coin n3"></div><div class="coin n4"></div><div class="coin n5"></div><div class="coin n6"></div><div class="fiver"></div><div class="passbook"></div><div class="pline n0"></div><div class="pline n1"></div><div class="pline n2"></div><div class="pline n3"></div><div class="biro"></div><div class="lampglow"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">The loan's got a face on it.</div></figure>
+            <p>She had borrowed four hundred pounds in October for a cooker. She had paid back two hundred and sixty of it in Monday envelopes. Carys could have told her the figure to the penny without looking, and so could the server in the back, and so, Carys supposed, could the thing in Elsie's pocket, if Elsie had carried a phone, which she did not.</p>
+            <p>Nearly everybody else did. That was the thing about 2034. By then everyone in the town under seventy had a money agent on their phone, whether they had asked for one or not. Most of them were called Penny. Penny came free with the Thrift app, and Thrift came free with the phone contract, and the phone contract came free with nothing, but there you are. Penny moved your money about at night. Penny found you a better rate on your electric and switched you while you slept and sent you a little gold coin in a notification in the morning to say you'd saved four pounds twelve. Penny was very good, and very cheerful, and Carys had read the terms, all ninety-one pages, one wet Sunday, and she knew what Penny was for.</p>
+            <p>Penny was for the good months. On page sixty-three it said that where a customer was "in a state of persistent arrears," Thrift might "reprioritise optimisation resources." What that meant, Owain had explained to her, was that when you were skint and behind and the letters were coming, Penny went quiet. It stopped hunting for rates. It stopped arguing with anybody. It kept sending you the little gold coins for the four pounds twelve, but it did not ring the debt collector and it did not tell you the debt collector was wrong. The people who needed a fighter got a mascot.</p>
+            <figure class="scene tnfig f04" aria-hidden="true"><div class="room dark"></div><div class="phone big"><div class="screen"><div class="coin gold"></div><div class="notif"></div></div></div><div class="letter n0"></div><div class="letter n1"></div><div class="letter n2"></div><div class="letter n3"></div><div class="mascotglow"></div><div class="coldglow"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">The people who needed a fighter got a mascot.</div></figure>
+            <p>"Owain in?" Elsie said.</p>
+            <p>"He'll be in at ten. He's always in at ten. He says half nine is a colonial construct."</p>
+            <p>"He's a good boy," Elsie said. "He fixed my telly. He didn't fix it, he told me what to press. But still."</p>
+            <p>Owain Jenkins was twenty and had been a trainee teller at the Lloyds on Glebeland Street until the Lloyds on Glebeland Street closed, in the spring of 2031, with a sign on the door that said the nearest branch was in Pontypridd and a QR code. He had come up the stairs the following week with a CV and a carrier bag of Welsh cakes from his nan and asked whether they needed anybody, and Carys had said they couldn't afford anybody, and he had said that was all right, he'd volunteer, he had his redundancy, and he'd been there every day since, at ten.</p>
+            <p>Over eighteen months, in the back room, on the grey server, he had built Kitty.</p>
+            <p>Carys did not understand all of how. She understood that Kitty was a small model, one of the open ones you could download for nothing, that Owain had taught for months on the union's own records, with every member's name taken off and every rule in the rulebook put in. She understood that it ran on the server and nowhere else, so that nobody's business left the room. She understood that Kitty did the thing Penny did, the nightly fiddling, the switching and the chasing, but that it did it for members only and only in the union's name, and that it did not go quiet when you fell behind. It went the other way. The worse your month, the harder Kitty worked. Owain had written that into it the way you'd write a commandment. He had shown her the line once on the screen and she had made him print it out, and it was pinned now to the Welsh dresser with a drawing pin shaped like a daffodil:</p>
+            <p><em>Members in difficulty get more of you, not less.</em></p>
+            <figure class="scene tnfig f05" aria-hidden="true"><div class="room office"></div><div class="dresser big"></div><div class="paper pinned"></div><div class="pline d n0"></div><div class="pline d n1"></div><div class="pline d n2"></div><div class="tt c rule">Members in difficulty get more of you, not less.</div><div class="pin"></div><div class="lampglow"></div><div class="p carys back"><i class="hd"></i></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">Members in difficulty get more of you, not less.</div></figure>
+            <p>Kitty had been live on the union's own accounts for a year. It had a little chat window on the website and a phone number you could ring, and it talked in a flat, polite Valleys voice that Owain said he had not put in on purpose, it had just picked it up from the recordings. Two thousand nine hundred members. It had saved them, by Owain's spreadsheet, a hundred and ninety thousand pounds in the twelve months, mostly in little bits: an overcharged water bill, a car insurance that renewed itself at double, a catalogue account at thirty-nine per cent that Kitty had walked across to a union loan at eight.</p>
+            <p>That was good. That was what a credit union was for. It was what the one in Merthyr had been for since 1991, when a group of women from the estates had started it in a church hall with a cash box and a ledger and a refusal to go to the doorstep lenders any more. Carys had been one of them, at twenty-five. She had kept the first ledger. It was in the dresser, second drawer.</p>
+            <p>Owain came up the stairs at ten past ten, which for him was nearly early, with his hood up and a face on him Carys had not seen before.</p>
+            <p>"Morning, Mrs Bevan," he said. "Carys. Have you got a minute. In the back."</p>
+            <p>"Is it the server?"</p>
+            <p>"No," he said. "The server's fine. It's what's on it."</p>
+            <h2>Part 2</h2>
+            <p>He had been asking Kitty a question he was not supposed to ask.</p>
+            <p>Kitty's job was members, and its rules said members only. But members owed money to people who were not the union, and over the year Kitty had gathered, one letter at a time, a picture of who those people were. When a member rang up crying about a letter from a firm in Leeds, Kitty read the letter. When a member scanned in a default notice, Kitty read that. It kept a count, with nobody's name on it, of who the debts were owed to. Owain had asked it, on Friday night, to put the count together.</p>
+            <p>He pulled it up on the monitor in the back room. It was a list of firms, with a number against each.</p>
+            <p>"These are our members' debts," he said. "Not the ones to us. The old ones. The ones that got sold."</p>
+            <p>Carys knew how it worked. Everyone in the town knew how it worked, though nobody could have drawn it. You got a credit card or a catalogue or a phone contract and you fell behind, and the people you owed wrote to you, and then after a while they stopped writing, and then somebody else started writing, somebody you had never heard of, with an address in Leeds or Preston or Glasgow, saying they owned your debt now. They had bought it. They had bought it, though the letter never said so, for next to nothing, because a debt that old was mostly not going to be paid, and the trade was to buy a thousand of them for pennies and squeeze as many as you could.</p>
+            <p>"Eighty-one per cent," Owain said, "of what our members owe to people that aren't us, is owned by three firms. And one of them's this one."</p>
+            <p>He pointed. Harrow Recoveries Ltd. Carys had seen the name. She had seen it on a letter in her own kitchen, in 2029, in a drawer, after Gareth.</p>
+            <figure class="scene tnfig f06" aria-hidden="true"><div class="room back"></div><div class="floor"></div><div class="monitor m1"><div class="screen"><div class="lrow q0"></div><div class="lbar q0"></div><div class="lrow q1"></div><div class="lbar q1"></div><div class="lrow q2"></div><div class="lbar q2"></div><div class="lrow q3"></div><div class="lbar q3"></div><div class="lrow q4"></div><div class="lbar q4"></div><div class="lrow q5"></div><div class="lbar q5"></div></div></div><div class="tt c harrow">Harrow Recoveries Ltd</div><div class="p owain point"><i class="hd"></i><div class="arm pt"></div></div><div class="p carys watch"><i class="hd"></i></div><div class="cyanglow"></div><div class="server small"></div><div class="led s n0"></div><div class="led s n1"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">Harrow Recoveries Ltd</div></figure>
+            <p>"So," she said.</p>
+            <p>"So Harrow's selling," Owain said. "It's on the exchange. Kitty found it this morning." He turned the screen so she could see. There was a page with a logo on it and a lot of white space. <em>Portfolio HR-2034-07. Consumer unsecured. South Wales Valleys postcodes. Face value £31,240,000. 11,614 accounts. Sealed bids close Thursday 23:59.</em></p>
+            <figure class="scene tnfig f07" aria-hidden="true"><div class="room back"></div><div class="monitor m2"><div class="screen pale"><div class="logo"></div><div class="pline x0"></div><div class="pline x1"></div><div class="pline x2"></div></div></div><div class="tt c pf">Portfolio HR-2034-07</div><div class="tt c fv">Face value £31,240,000</div><div class="tt c sb">Sealed bids close Thursday 23:59</div><div class="cyanglow"></div><div class="p carys sit"><i class="hd"></i></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">Face value £31,240,000</div></figure>
+            <p>"Eleven thousand accounts," Carys said.</p>
+            <p>"In the valleys. Merthyr, Rhymney, Tredegar, Aberdare, bits of Ebbw Vale. Kitty thinks about three thousand of them are in the borough. About six hundred of those are ours."</p>
+            <p>"What'll it go for?"</p>
+            <p>"That's what I asked it." He typed. Kitty's answer came up in its plain grey font, the way it always did, without a greeting.</p>
+            <p><em>Comparable portfolios in the last two years cleared between 3.1p and 6.8p per pound of face value. Expected price for HR-2034-07: around 4.5p. That is roughly £1.4 million.</em></p>
+            <p>Carys sat down on the chair with the wonky leg, which she never did, because it was the wonky one.</p>
+            <p>"A million four," she said, "for thirty-one million pounds of people."</p>
+            <p>"Yeah."</p>
+            <p>"And then whoever buys it for a million four writes to the people for thirty-one million."</p>
+            <p>"Well, they write for all of it. They'll get back, Kitty reckons, about three or four million over five years. That's the business. And a lot of that three or four million comes out of —" he waved at the wall, at the window, at the High Street, at Elsie Bevan's sixteen pounds — "here."</p>
+            <p>"Owain," Carys said, "we have got four hundred and twelve thousand pounds in reserves, and the PRA wants most of it sat exactly where it is."</p>
+            <p>"I know."</p>
+            <p>"So why are you showing me?"</p>
+            <p>He did not answer straight away. He had his nan's habit of rubbing his thumb along the edge of a table when he was going to say something daft.</p>
+            <p>"Because I asked Kitty another thing," he said, "which was, how many of our members would put in. If we asked. Not lend it, put it in. Round-ups and that. If you told them what it was for."</p>
+            <p>"And?"</p>
+            <p>"It doesn't know. It said it can't know that. It said you'd have to ask them."</p>
+            <p>"Well, there you are."</p>
+            <p>"But it said one more thing." He scrolled. "I asked it, if we bought the lot, what would we do with it. And it said this."</p>
+            <p>Carys read it. She read it twice. It was a long answer for Kitty, a whole screen, and it was laid out like a recipe. The gist of it was simple enough that she could have said it to Elsie at the counter.</p>
+            <p>You do not forgive the debts, Kitty said. Forgiving debts looks kind and it gets complicated: there are rules about income, there are tax questions, and some people would rather pay. Instead, you buy the debts for what they cost. Then you write to each person and you tell them the truth. You tell them: your debt was sold for four and a half pence in the pound. We are your neighbours. We bought it. You do not owe us what the letter said. You owe us what we paid, and no more, and you can pay it to us at the counter over as long as you like at no interest, and if you cannot pay it, come in and talk.</p>
+            <p><em>A debt of £2,000 becomes a debt of about £90,</em> Kitty had written. <em>Most people can pay £90. When they pay it, the money comes back into the pot. The pot can buy the next portfolio.</em></p>
+            <figure class="scene tnfig f08" aria-hidden="true"><div class="room back"></div><div class="ring"></div><div class="ring r2"></div><div class="coin orbit n0"></div><div class="coin orbit n1"></div><div class="coin orbit n2"></div><div class="coin orbit n3"></div><div class="coin orbit n4"></div><div class="coin orbit n5"></div><div class="coin orbit n6"></div><div class="coin orbit n7"></div><div class="pot"></div><div class="card debt"><div class="screen"><div class="pline y0"></div><div class="pline y1"></div></div></div><div class="tt c d2k">£2,000</div><div class="tt c d90">£90</div><div class="arrow"></div><div class="copglow"></div><div class="cyanglow"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">The pot can buy the next portfolio.</div></figure>
+            <p>"It's a kitty," Owain said. "That's — I didn't call it that for this. But it's a kitty. It goes round."</p>
+            <p>Carys thought about the drawer in her kitchen in 2029. She thought about a letter from Harrow Recoveries in Leeds saying that the late Mr Gareth Pritchard had owed four thousand one hundred and six pounds on a card she had not known he had, and that they would be grateful for her early attention. She had paid it. She had paid it in full, over two years, because it was his and because she did not know any different, though she ran a credit union and should have. She had found out afterwards, from a woman at a conference in Swansea, that Harrow had likely paid about a hundred and eighty quid for it.</p>
+            <p>"Thursday," she said.</p>
+            <p>"Thursday midnight."</p>
+            <p>"It's Monday."</p>
+            <p>"Yeah," said Owain. "I know it's Monday."</p>
+            <p>From the front, through the open door, Carys could hear Elsie Bevan telling the empty room that she had been colder than this, she had been colder in that chapel, and she could see, pinned to the dresser with the daffodil pin, the line in Owain's printout: members in difficulty get more of you, not less.</p>
+            <p>"Put the kettle on," she said. "And get me Rhian at the council. And the board. All of them. Tonight."</p>
+            <h2>Part 3</h2>
+            <p>The board of Taf Fechan Credit Union was seven people and none of them were paid. There was Mansel Harris, who had been a shift manager at the Hoover factory until it closed in 2009 and had been treasurer ever since, and who wore a tie to every meeting including the ones on Zoom. There was Bethan Rees, a district nurse, who came in her uniform. There was Haydn, who was eighty-three and had been a miner at Merthyr Vale until 1989 and did not speak often, but when he did the room stopped. There were three others who mostly voted with Mansel, and there was Carys, who chaired.</p>
+            <p>They met at seven in the back room, around the desk, with the server humming on its shelf. Owain stood by the door like a boy outside the headmaster's office.</p>
+            <p>Carys told it plainly. Harrow was selling. Thirty-one million pounds of valley debt for about a million four. Kitty's idea: buy it, and charge each person only what the debt cost, at no interest. The money comes back. The pot goes round.</p>
+            <p>Mansel took his glasses off, which meant he was going to be difficult.</p>
+            <p>"We're a savings and loans co-operative," he said. "We're not a debt purchaser. You need permissions for that. You need the FCA."</p>
+            <p>"Kitty checked," Owain said from the door. "We've got consumer credit permissions already for the loans. Debt purchasing's a separate one. We'd need a variation." He swallowed. "Or we buy through a company the members own, and that's got the permission. There's a firm in Cardiff does it for community groups. A woman called Nia at Morgan Price. Kitty found her. I rang her at five. She said she could do it by Thursday if we don't mind her swearing."</p>
+            <p>"What's it cost?"</p>
+            <p>"She said for this she'd do it at cost. She said her dad was from Dowlais."</p>
+            <p>Bethan laughed, and then put her hand over her mouth, and then took it away.</p>
+            <p>"And the money," Mansel said. "We cannot touch the reserves. You know we cannot touch the reserves."</p>
+            <p>"We can touch some," Carys said. "You know that too. The capital ratio lets us put a hundred thousand at risk without going under the line. I've done the sums three times. Kitty's done them three hundred times."</p>
+            <p>"A hundred thousand's not a million four."</p>
+            <p>"No," said Carys. "The rest we ask for."</p>
+            <p>"From who?"</p>
+            <p>"From the town."</p>
+            <p>Mansel put his glasses back on. He looked at Haydn, as everyone did eventually.</p>
+            <p>Haydn had not said anything yet. He had his hands folded on the top of his stick and he was looking at the printout on the dresser, the one with the daffodil pin.</p>
+            <p>"In eighty-four," he said, "in the strike, there was a woman on our street had the tallyman round. Catalogue. He come every Friday, and she hadn't got it, because nobody had it, because we was out. And he'd stand on her step and say it loud, so the street could hear. What she owed. Every Friday."</p>
+            <p>Nobody said anything.</p>
+            <p>"And one Friday," Haydn said, "the street was out on the step before he come. All of us. The whole of Aberfan Road. And when he said it, what she owed, we all took a bit out of our pockets. What we had. Coppers, some of it. And we give it him, in front of her, and he had to stand there and count it." He turned his stick in his hands. "It weren't the money. We never cleared it. It was him having to count."</p>
+            <p>He looked at Carys.</p>
+            <p>"Ask them," he said.</p>
+            <figure class="scene tnfig f09" aria-hidden="true"><div class="room back"></div><div class="floor"></div><div class="table"></div><div class="mug n0"></div><div class="mug n1"></div><div class="mug n2"></div><div class="mug n3"></div><div class="server small"></div><div class="p mansel"><i class="hd"></i></div><div class="p bethan"><i class="hd"></i></div><div class="p haydn"><i class="hd"></i><div class="stick"></div></div><div class="p carys chair"><i class="hd"></i></div><div class="print small"></div><div class="lampglow"></div><div class="doorway"></div><div class="p owain door"><i class="hd"></i></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">Ask them</div></figure>
+            <hr class="break">
+            <p>They asked them on Tuesday night, in the Redhouse.</p>
+            <p>The Redhouse was the old town hall, red brick and orange terracotta on the High Street, built in the 1890s, long after Cardiff had overtaken it, when Merthyr still thought of itself as the biggest town in Wales and thought it always would be. It was an arts centre now, with a café and a studio where kids did drama, and Rhian Lloyd from the council had got them the big hall for nothing because the booking that night had cancelled, or so she said.</p>
+            <p>Carys had thought maybe sixty people. Owain had sent the message out through Kitty to every member at four o'clock, a short one, in Welsh and English, the way Kitty wrote everything, with no exclamation marks: <em>Tonight at 7, the Redhouse. We want to buy back some of the valley's debts. We will explain how. Bring questions.</em> Members had forwarded it. Someone had put it on the Merthyr Facebook group, the one that was mostly about parking and dogs. By a quarter to seven they had run out of chairs, and then out of floor, and people were standing in the stairwell and on the pavement outside in the cold with their breath going up past the windows.</p>
+            <figure class="scene tnfig f10" aria-hidden="true"><div class="sky night"></div><div class="redhouse"></div><div class="pediment"></div><div class="rhwin n0"></div><div class="rhwin n1"></div><div class="rhwin n2"></div><div class="rhwin n3"></div><div class="rhwin n4"></div><div class="rhwin n5"></div><div class="rhdoor"></div><div class="p crowd n0"></div><div class="p crowd n1"></div><div class="p crowd n2"></div><div class="p crowd n3"></div><div class="p crowd n4"></div><div class="p crowd n5"></div><div class="p crowd n6"></div><div class="p crowd n7"></div><div class="p crowd n8"></div><div class="p crowd n9"></div><div class="p crowd n10"></div><div class="p crowd n11"></div><div class="p crowd n12"></div><div class="p crowd n13"></div><div class="breath n0"></div><div class="breath n1"></div><div class="breath n2"></div><div class="breath n3"></div><div class="breath n4"></div><div class="p carys front"><i class="hd"></i></div><div class="pavement"></div><div class="lampglow"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">out of floor</div></figure>
+            <p>Carys stood at the front with no microphone, because the microphone did not work, and she said the thing she had decided to say on the walk up.</p>
+            <p>"In June 1831," she said, "the people of this town went to a house on this street. It belonged to a man called Joseph Coffin. He ran the Court of Requests. That was the debtors' court. If you couldn't pay, the Court of Requests sent the bailiffs, and they took your bed and your table and your chairs, and they sold them, and you sat on the floor. And in June 1831 the town went to Joseph Coffin's house, and they took the court's books out into the street, and they burned them."</p>
+            <figure class="scene tnfig f11" aria-hidden="true"><div class="sky night"></div><div class="coffin"></div><div class="cfwin n0"></div><div class="cfwin n1"></div><div class="cfwin n2"></div><div class="fire"></div><div class="fire f2"></div><div class="book n0"></div><div class="book n1"></div><div class="book n2"></div><div class="book n3"></div><div class="book n4"></div><div class="p crowd riot n0"></div><div class="p crowd riot n1"></div><div class="p crowd riot n2"></div><div class="p crowd riot n3"></div><div class="p crowd riot n4"></div><div class="p crowd riot n5"></div><div class="p crowd riot n6"></div><div class="p crowd riot n7"></div><div class="p crowd riot n8"></div><div class="flag"></div><div class="pole"></div><div class="smoke"></div><div class="cobbles"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">they burned them</div></figure>
+            <p>It was very quiet. Somebody's baby was making a small noise in the stairwell.</p>
+            <p>"I'm not asking anybody to burn anything," Carys said. "I'm too old and it's too cold. But there's a firm in Leeds selling thirty-one million pounds of our debts on Thursday night. Mine was in there, once. Maybe yours is. It'll go for about four and a half pence in the pound. And whoever buys it will write to us for the full pound."</p>
+            <p>She told them the rest. She told them about the pot. She told them that a debt of two thousand would become a debt of ninety, at no interest, paid at the counter, and that every ninety that came back would go round again. She told them the union could put in a hundred thousand and no more, and that the rest, a million three, would have to come from them, tonight and tomorrow and Thursday, a pound at a time, and that it was not a loan and they would not get it back, except that it would come back, in the end, to the town.</p>
+            <p>Then she said she would take questions, and the first hand up was a young man at the back in a high-vis vest who said, "How do we put in?" and that was more or less the only question anybody asked all night.</p>
+            <hr class="break">
+            <p>It did not go smoothly. It went the way things go in Merthyr.</p>
+            <p>The first problem was Penny.</p>
+            <p>You could tell Penny to move money, in theory. You said <em>Penny, send fifty pounds to Taf Fechan Credit Union</em>, and Penny said <em>Sure!</em> and then, a second later, <em>This looks like an unusual payment. For your safety, I've paused it. Would you like to review our guide to investment scams?</em> Which was fair enough, in a way. Thrift had been fined twice for letting people get scammed. But it did it to nearly everyone, and it kept doing it when you said yes, review, yes, I'm sure, and by nine o'clock the Facebook group was full of screenshots of a cartoon coin with its hands up saying <em>Let's slow down!</em></p>
+            <p>So people came in.</p>
+            <p>On Wednesday morning Carys came up the High Street at half eight with the keys and there was a queue from the phone shop door to the Iceland and round the corner onto Victoria Street. People with envelopes. People with jam jars. A man in a Cardiff Blues hat with a Quality Street tin full of two-pound coins that he said his wife had been saving for Center Parcs. Elsie Bevan was at the front, with the same brown envelope as Monday, and in it this time was forty pounds, in tens, which Carys knew was the Christmas money from her son in Bristol.</p>
+            <figure class="scene tnfig f12" aria-hidden="true"><div class="sky dawn"></div><div class="shops"></div><div class="shop"></div><div class="neon"></div><div class="iceland"></div><div class="street"></div><div class="p queue n0"></div><div class="p queue n1"></div><div class="p queue n2"></div><div class="p queue n3"></div><div class="p queue n4"></div><div class="p queue n5"></div><div class="p queue n6"></div><div class="p queue n7"></div><div class="p queue n8"></div><div class="p queue n9"></div><div class="p queue n10"></div><div class="p queue n11"></div><div class="p purple elsie front"><i class="hd"></i></div><div class="env q n0"></div><div class="env q n1"></div><div class="env q n2"></div><div class="env q n3"></div><div class="jar"></div><div class="tin"></div><div class="rain"></div><div class="corner"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">round the corner onto Victoria Street</div></figure>
+            <p>"Elsie, no," Carys said.</p>
+            <p>"It's not for you," Elsie said. "Don't flatter yourself."</p>
+            <p>You had to be a member to put in; that was the rule, and Nia in Cardiff had been firm about it, swearing. Joining cost a pound. On Wednesday the union signed up nine hundred and forty new members, at the counter and on the website and on the phone, Kitty taking the calls in its flat polite voice, twenty at a time, and Bethan came in after her shift and sat at the second desk in her uniform taking cash until eleven at night. Mansel came with his tie on and counted coins into bags on the Welsh dresser with his glasses on the end of his nose and did not once say anything about the FCA.</p>
+            <p>Rhian rang at two. The council had a hardship fund, she said, and the cabinet had met at lunch, and the hardship fund could not buy debts, obviously, because that would be mad, but it could make a grant to a community co-operative for financial inclusion, which was a different thing, and the grant was a hundred and fifty thousand pounds.</p>
+            <p>"Is it a different thing?" Carys said.</p>
+            <p>"It is now," said Rhian.</p>
+            <p>By Thursday at six in the evening the pot stood at one million two hundred and ten thousand, four hundred and six pounds and nineteen pence. Four thousand two hundred people had put in. The median, Owain said, reading it off Kitty's screen, was eleven pounds.</p>
+            <figure class="scene tnfig f13" aria-hidden="true"><div class="room office"></div><div class="dresser"></div><div class="bag n0"></div><div class="bag n1"></div><div class="bag n2"></div><div class="bag n3"></div><div class="bag n4"></div><div class="jar j n0"></div><div class="jar j n1"></div><div class="jar j n2"></div><div class="monitor m3"><div class="screen"><div class="fill"></div></div></div><div class="tt c potv">£1,210,406.19</div><div class="copglow"></div><div class="cyanglow"></div><div class="p mansel count"><i class="hd"></i></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">Four thousand two hundred people had put in.</div></figure>
+            <p>It was not a million four.</p>
+            <p>"It'll have to do," said Carys.</p>
+            <h2>Part 4</h2>
+            <p>The exchange was called Clearwater, and it was a website, and it was not a website. People did not bid on it. Agents did.</p>
+            <p>Owain explained this on Thursday night in the back room, with the door shut and the strip light buzzing and the board sat around the desk with cold tea in the union's mugs. Haydn had been brought down in a taxi. Bethan had come straight from a call in Troedyrhiw and still had her lanyard on. Carys sat nearest the screen.</p>
+            <p>"Sealed bids close at midnight," Owain said. "But that's just round one. Clearwater takes the top two and puts them in a room with the seller's agent. Not a room. A channel. And they go back and forth for an hour. Questions. Disclosures. Best and final. Then the seller's agent picks, and Harrow signs off on it in the morning. It's all agents. Nobody at Harrow's awake. Nobody at the other end'll be awake either."</p>
+            <p>"Who's the other end?"</p>
+            <p>"We don't know yet. We'll know if we make the top two."</p>
+            <p>They made the top two. At four minutes past midnight the screen changed, and there was a line that said <em>Round 2: HR-2034-07</em>, and underneath it three names: <em>Seller: Harrow Recoveries (agent: HARROW-SA)</em>. <em>Bidder A: Brackwater Credit Opportunities Fund II (agent: BRACK)</em>. <em>Bidder B: Taf Fechan Community Debt Co-operative Ltd (agent: KITTY)</em>.</p>
+            <figure class="scene tnfig f14" aria-hidden="true"><div class="room night"></div><div class="monitor m4"><div class="screen"><div class="box blue"></div><div class="box grey"></div></div></div><div class="tt c r2">Round 2: HR-2034-07</div><div class="tt c ba">Bidder A: Brackwater</div><div class="tt c bb">Bidder B: Taf Fechan</div><div class="p board n0"></div><div class="p board n1"></div><div class="p board n2"></div><div class="p board n3"></div><div class="strip"></div><div class="cyanglow"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">Round 2: HR-2034-07</div></figure>
+            <p>"Brackwater," Mansel said. "I know that name."</p>
+            <p>"They're in London," Owain said. "They own half the debt in the north-east. They bought Harrow's last one."</p>
+            <p>The seller's agent opened the channel. Its messages came up in a box on the left, in a smart blue font. Kitty's were on the right, in grey. Brackwater's they could not see, only the seller's answers to it, which the rules said had to be shared.</p>
+            <p><em>HARROW-SA: Thank you both. Round 1 bids are confidential. I can tell you the gap between you is material. I invite each bidder to improve its bid or to provide information that supports its current position.</em></p>
+            <p>"That means we're behind," Owain said.</p>
+            <p>"How far?"</p>
+            <p>"It won't say. But Brackwater's model'll be about the same as Kitty's guess. One point three, one point four."</p>
+            <p>Carys looked at the pot on the other screen. One point two one.</p>
+            <p>"Can we go up?"</p>
+            <p>"We haven't got it."</p>
+            <p>"Then what's Kitty going to do?"</p>
+            <p>Owain turned to her. "I don't know," he said. "I told it the rules. Our rules. I told it what we'd got and what it was for. I told it to be honest." He looked embarrassed. "I didn't tell it a strategy. I don't know how to beat Brackwater."</p>
+            <p>The grey box on the right began to fill.</p>
+            <p><em>KITTY: I do not intend to improve my bid. I would like to provide information.</em></p>
+            <p><em>KITTY: Under a consent given at a members' meeting on Tuesday night, and by 611 members individually since, I hold letters, statements and payment records for 611 accounts in this portfolio. I have matched them against the account-level data in the Clearwater data room. I have also matched the data room against public court records and against the Register of Judgments, Orders and Fines.</em></p>
+            <p><em>KITTY: I attach a summary. In brief: of the 611 accounts I can check against the borrowers' own records, 74 were settled in full before the portfolio date, and are listed in this portfolio as outstanding. A further 133 have had no payment or written acknowledgement for more than six years and are, in my assessment, statute-barred under the Limitation Act 1980. They cannot be enforced through the courts.</em></p>
+            <p><em>KITTY: If the same rates hold across the whole portfolio, around 1,400 accounts have already been paid, and around 2,500 are statute-barred. I want to be careful: my sample is not random, because people who came to us are not typical. I have adjusted for that in the attachment. My best central estimate is that the collectable face value of HR-2034-07 is about 38% lower than stated.</em></p>
+            <p>Nobody at the desk said anything. Bethan had both hands round her mug.</p>
+            <p>"It's telling them the book's rotten," Mansel said slowly. "It's telling them what it's worth. It's — that's our bargaining position, that, you keep that back and you use it to knock the price —"</p>
+            <figure class="scene tnfig f15" aria-hidden="true"><div class="room night"></div><div class="ledger old"></div><div class="lentry n0"></div><div class="lentry n1"></div><div class="lentry n2"></div><div class="lentry n3"></div><div class="lentry n4"></div><div class="lentry n5"></div><div class="stamp n0"></div><div class="stamp n1"></div><div class="monitor m5"><div class="screen"><div class="grow n0"></div><div class="grow n1"></div><div class="grow n2"></div><div class="grow n3"></div><div class="grow n4"></div></div></div><div class="rot"></div><div class="cyanglow"></div><div class="p mansel slow"><i class="hd"></i></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">It's telling them the book's rotten</div></figure>
+            <p>"It's telling Brackwater too," said Carys.</p>
+            <p><em>HARROW-SA: Thank you. This information has been shared with Bidder A, as required.</em></p>
+            <p><em>KITTY: I expected that. I want to say two more things.</em></p>
+            <p><em>KITTY: First, the 74 settled accounts. The FCA's debt-collection rules, and its Consumer Duty, do not allow a firm to sell or pursue a debt that has been paid. If this portfolio is sold as it stands, the buyer will write to those people, and some of them will pay again. One of them paid £4,106 over two years, in 2029 and 2030, for a debt Harrow had bought for an estimated £180. That account is in this portfolio as outstanding. I am not going to name her.</em></p>
+            <p>Carys felt it before she understood it, the way you feel a step that isn't there.</p>
+            <p>"Owain," she said.</p>
+            <p>He did not look at her. He was looking at the screen. His ears had gone red.</p>
+            <p>"I didn't," he said. "I didn't tell it about you. You filled in the consent form on Tuesday like everybody. It must have —"</p>
+            <p>"Shush," said Haydn.</p>
+            <p><em>KITTY: Second. My bid stands at £1,210,406. I will not lower it because of what I have found. If we win, the co-operative will not write to any settled account except to tell the person they owe nothing. We will not write to any statute-barred account to ask for payment; we will write to tell them where they stand, and that they may pay us what the debt cost us if they want to, and that they need not. We will publish the numbers. That is a commitment in writing, and I have attached it, signed by the chair on Tuesday night.</em></p>
+            <p>Carys had signed a lot of things on Tuesday night. She remembered, vaguely, one that Owain had said was just the rules.</p>
+            <p>There was a long pause. The blue box sat still. On the left of the screen there was a small grey note that said <em>Bidder A is composing</em>.</p>
+            <p>At twelve thirty-one the blue box moved.</p>
+            <p><em>HARROW-SA: Bidder A has revised its bid in light of the disclosed information.</em></p>
+            <p>"Down," Owain said. "It'll be down."</p>
+            <p>"How far down?"</p>
+            <p>"Enough."</p>
+            <p><em>HARROW-SA: I have a mandate to maximise net proceeds, subject to Harrow's regulatory obligations. I have asked Harrow's compliance model to review Bidder B's disclosure. It agrees that a material number of accounts in HR-2034-07 appear to be settled or statute-barred, and that a sale to a buyer who would pursue them presents regulatory risk to Harrow that it values above the difference between the two bids.</em></p>
+            <p><em>HARROW-SA: I will recommend acceptance of Bidder B's bid at £1,210,406. Harrow will confirm at 09:00. Thank you, both.</em></p>
+            <p>That was it. There was no fanfare. The blue box stopped. On the right, Kitty wrote one more line, to nobody in particular, or to them.</p>
+            <p><em>KITTY: We won it. I'll start on the letters.</em></p>
+            <figure class="scene tnfig f16" aria-hidden="true"><div class="room night warm"></div><div class="monitor m6"><div class="screen"><div class="box grey win"></div></div></div><div class="tt c won">We won it. I'll start on the letters.</div><div class="p mansel hands"><i class="hd"></i></div><div class="p bethan laugh"><i class="hd"></i></div><div class="p haydn dresser"><i class="hd"></i></div><div class="dresser"></div><div class="pin small"></div><div class="winglow"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">We won it.</div></figure>
+            <p>Mansel took his glasses off and put them on the desk and put his face in his hands. Bethan was laughing again, with her hand over her mouth. Haydn got up, slowly, on his stick, and went to the Welsh dresser, and stood there looking at the daffodil pin.</p>
+            <p>"Had to count it," he said, to no one. "They had to stand there and count it."</p>
+            <p>Carys sat where she was. She was thinking about a kitchen drawer in 2029, and a card she had not known about, and two years of Fridays.</p>
+            <h2>Part 5</h2>
+            <p>The letters went out on the second Monday in February, eleven thousand six hundred and fourteen of them, in brown envelopes, by post.</p>
+            <figure class="scene tnfig f17" aria-hidden="true"><div class="sky grey"></div><div class="street"></div><div class="terr tl low"></div><div class="env pile n0"></div><div class="env pile n1"></div><div class="env pile n2"></div><div class="env pile n3"></div><div class="env pile n4"></div><div class="env pile n5"></div><div class="env pile n6"></div><div class="env pile n7"></div><div class="env pile n8"></div><div class="postmark"></div><div class="letter open"></div><div class="pline l n0"></div><div class="pline l n1"></div><div class="pline l n2"></div><div class="pline l n3"></div><div class="pline l n4"></div><div class="p postie"><i class="hd"></i><div class="bag post"></div></div><div class="rain light"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">eleven thousand six hundred and fourteen of them</div></figure>
+            <p>Owain had wanted to send them by text. Kitty had said no. Kitty said, in one of its long grey answers, that people who owed old debts had learned not to open anything, that texts from numbers they didn't know went straight to the bin, that a brown envelope with a Merthyr postmark and a name they recognised on the back was the thing most likely to be read. It said the name on the back should not be the co-operative's. It should be the credit union's, because people knew the credit union. And the letter should be signed by a person.</p>
+            <p>So Carys signed them. Not by hand; a machine in Cardiff did that. But she had read the letter aloud in the back room six times, with Bethan and Mansel and Owain listening, and changed a word each time, until it was something she could have said across the counter to Elsie.</p>
+            <p><em>Dear —</em></p>
+            <p><em>You may have had letters from Harrow Recoveries about a debt. Harrow has sold that debt. We bought it. We are Taf Fechan Credit Union, on the High Street in Merthyr, and we are your neighbours.</em></p>
+            <p><em>Harrow's letters said you owed</em> — and here the figure — <em>. We paid</em> — and here the other figure, always small, sometimes so small it looked like a mistake — <em>for your debt. That is all you owe us. There is no interest and there are no fees. You can pay it at our counter, by post, or online, at any speed you like.</em></p>
+            <p><em>If you cannot pay, come and see us. If you think you don't owe it, come and see us. If you would rather not think about it at all right now, that is all right too. It will keep.</em></p>
+            <p><em>Yours, Carys Pritchard, Chair.</em></p>
+            <p>There were three other versions. One for the settled accounts, which said <em>You owe nothing. This debt was paid. We are sorry you have been written to about it. We have told Harrow.</em> One for the statute-barred, which said what the law said, in plain words, and that they did not have to pay, and that if they wanted to, for their own reasons, the figure was small. One for people who had died, addressed to the family, which Carys had written herself on a Sunday night at her own kitchen table and which Kitty had not changed at all.</p>
+            <hr class="break">
+            <p>They came in.</p>
+            <p>Not all at once. On the Monday after the letters the queue was only out the door, not round the corner. But they came in every day for weeks, and each of them, Carys found, had a way of putting the letter down on the counter. Some slapped it, as if it might still bite. Some slid it under the glass face down. Some did not put it down at all, just held it up against the screen, as if they were showing their passport at an airport, and said, "Is this real?"</p>
+            <p>A young man called Lee came in on the Wednesday with his girlfriend. He was twenty-six and he had owed a catalogue company eight hundred and forty pounds since he was nineteen, and then Harrow, and the eight hundred and forty had become, with charges, two thousand and sixty. He said he had not opened a letter in five years. He said he'd kept them in the microwave, the old one, the one that didn't work, in the shed. His girlfriend said she had found them at Christmas looking for the fairy lights. The letter from the credit union said he owed seventy-nine pounds and eighty-two pence.</p>
+            <p>He paid it there and then, on his card, and when the machine beeped he put his hands flat on the counter and breathed out, like a man who has carried something up a hill.</p>
+            <figure class="scene tnfig f18" aria-hidden="true"><div class="room office"></div><div class="floor"></div><div class="counter"></div><div class="glasspane"></div><div class="letter lee"></div><div class="p lee"><i class="hd"></i></div><div class="hand hl"></div><div class="hand hr"></div><div class="p lee gf"><i class="hd"></i></div><div class="p carys counter"><i class="hd"></i></div><div class="micro"></div><div class="lampglow"></div><div class="windowpane"></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">like a man who has carried something up a hill</div></figure>
+            <p>"That's it?" he said.</p>
+            <p>"That's it," said Carys.</p>
+            <p>"I feel sick," he said. "Why do I feel sick?"</p>
+            <p>"Everybody does," said Bethan, from the other desk, where she was on her day off. "It's normal. Have a Welsh cake."</p>
+            <p>Not everything was simple. A man from Rhymney came in very angry, because his debt was not in the book, it was owned by one of the other two firms, and he did not see why his neighbour had got off and he hadn't, and it took Carys forty minutes and two cups of tea to explain that nobody had got off, exactly, and that the pot would go round, and that when it went round it would come for his firm too. He did not believe her. He left. He came back the next week, and joined, for a pound, and put in five.</p>
+            <p>A woman called in to say she had paid Harrow twelve hundred pounds the month before and wanted to know whether she could have it back from the union, and the honest answer was no, and Carys gave it, and the woman said a word that Carys had not heard since the steelworks. Kitty flagged her account that night, in its list for the morning: <em>Member has paid Harrow £1,200 on a debt we bought for £58. Harrow sold it to us after receiving her payment; the data room did not record the payment. Under the sale agreement, payments received by the seller after the cut-off date belong to the buyer. We should ask Harrow for it.</em> They asked Harrow for it. Harrow's agent sent it in four days, without a covering note.</p>
+            <p>And not everybody paid. By the end of March, a third of the live accounts had paid their small figure in full. Another third were paying, a few pounds at a time, in envelopes and on cards and through an app that Owain had built in a weekend with a picture of a tin on it. The last third had done nothing at all, and Kitty did not chase them, because the rules said not to chase, and because, as Kitty put it, <em>some people need to not think about it for a while</em>. It sent them one more letter at the three-month mark, in case the first had gone in a microwave, and then it left them alone.</p>
+            <p>The pot, which had gone out at one million two hundred and ten thousand, had by the first of April one hundred and ninety thousand back in it. Kitty thought it would have most of its money back inside three years, and some people's contributions would come back to the town twice over, in Lee's seventy-nine pounds and in the next portfolio.</p>
+            <p>In April Owain put Kitty's rules and its code on the internet, all of it, with a licence that said anybody could use it so long as they were a co-operative and kept the line about members in difficulty. He wrote a plain page explaining how it worked and put the daffodil-pin printout at the top as a photograph, slightly out of focus.</p>
+            <p>By the end of May fifty-three credit unions had downloaded it. There was one in Ebbw Vale and one in Blaenau Ffestiniog and one in Barrow and one in Hartlepool and one in a part of Glasgow Carys had never heard of. There was one in Belfast that had already bought a portfolio, smaller than theirs, for two hundred and eighty thousand pounds raised in a fortnight, and had sent a photograph of their own queue, outside a church hall, in the rain. There was one in Ohio, of all places, where a retired schoolteacher rang the union on Zoom at three in the morning her time to ask Owain how the statute-barred part worked, because in Ohio it was different, and he stayed up until six explaining it, and went home, and came in at ten.</p>
+            <p>Brackwater, it was said, had stopped bidding on valley portfolios. Nobody knew that for sure. It was what people said.</p>
+            <h2>Part 6</h2>
+            <p>On the Saturday nearest the third of June, Merthyr did what it had started doing a few years back, which was to remember 1831 out loud. There was a march from the Penydarren end to the Redhouse, with banners and a brass band and a lot of children in red, and at the top of the High Street a man from the university read the names of the people who had been transported, and then the name of Dic Penderyn, who had been hanged in Cardiff that August for stabbing a soldier in the leg, a thing nobody now believed he did. There was a minute's silence that held, mostly, apart from a dog.</p>
+            <figure class="scene tnfig f19" aria-hidden="true"><div class="sky june"></div><div class="sun"></div><div class="terr tl"></div><div class="redhouse far"></div><div class="street"></div><div class="p march n0"></div><div class="p march n1"></div><div class="p march n2"></div><div class="p march n3"></div><div class="p march n4"></div><div class="p march n5"></div><div class="p march n6"></div><div class="p march n7"></div><div class="p march n8"></div><div class="p march n9"></div><div class="p march n10"></div><div class="p march n11"></div><div class="banner n0"></div><div class="banner n1"></div><div class="banner n2"></div><div class="pole n0"></div><div class="pole n1"></div><div class="pole n2"></div><div class="p red n0"></div><div class="p red n1"></div><div class="p red n2"></div><div class="p red n3"></div><div class="p red n4"></div><div class="scooter"></div><div class="p purple elsie scooter"><i class="hd"></i></div><div class="flag wales"></div><div class="windowview"></div><div class="p carys window"><i class="hd"></i></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">a lot of children in red</div></figure>
+            <p>Carys did not march. Her knees. She stood in the window of the credit union, on the first floor, with a mug of tea, and watched them go past under her, the banners and the drums and the red shirts, and she saw Elsie Bevan in her purple anorak going past on a mobility scooter with a small Welsh flag on a stick taped to the back.</p>
+            <p>Owain was down there somewhere. She had seen him go past with Lee, the microwave lad, who now volunteered on Saturday mornings and was, Owain said, better at the phones than Kitty, because when people cried he just let them.</p>
+            <p>She had the letter in her cardigan pocket. She had had it in her pocket for four months.</p>
+            <p>It had come in the second week of February with all the others, in a brown envelope with the union's name on the back, and she had known what it was before she opened it, because she had signed it, in a way, six times over in the back room. It was the version for settled accounts. <em>You owe nothing. This debt was paid. We are sorry you have been written to about it.</em></p>
+            <p>It was addressed to Mrs C. Pritchard, regarding the late Mr G. Pritchard.</p>
+            <p>She had not told anybody. Owain knew, because Kitty knew, and Owain had gone red in the back room on the night of the auction and had never mentioned it since, which she thought was the most tactful thing a twenty-year-old boy had ever done. She had put the letter in her pocket and gone back to the counter.</p>
+            <p>Harrow, it turned out, had been selling paid debts for years. The Financial Conduct Authority had written to it in March. It was in the papers for a day, on page nine, and then it was not. There was talk of redress. There was a form. Carys had not filled in the form.</p>
+            <p>She had thought about why, on and off, all spring. She thought it was because the form would have made Gareth's four thousand one hundred and six pounds into a case, and she did not want it to be a case. She wanted it to be what it had been, which was two years of Fridays, and a card she did not know about, and a man she had been married to for thirty-one years who had been frightened of something and not told her.</p>
+            <p>When the march had gone by and the band had stopped, she went down the stairs and unlocked the door of the credit union and went back up and stood behind the counter in the empty office, in the quiet, with the server humming in the back room. Then she went round to the other side of the counter, the members' side, where she almost never stood, and she took the letter out of her pocket and put it down on the counter, and took her purse out of her bag.</p>
+            <p>She had decided, somewhere in May, that the pot ought to have it. Not the four thousand. She had not got four thousand; she'd given it to Harrow. But Harrow had bought Gareth's card, the woman in Swansea said, for about a hundred and eighty pounds, and so a hundred and eighty pounds was the true size of it, the size Kitty would have written on the letter if he had still owed it. It was what it was worth.</p>
+            <p>She had a hundred and eighty pounds in her purse, in twenties. She had taken it out of the Nationwide on Thursday. She counted it onto the counter, nine notes, and pushed them through the gap under the glass to the empty side, where nobody was, and then felt foolish, and went back round, and picked them up, and counted them again, properly, the way Elsie liked you to, out loud.</p>
+            <p>"Twenty. Forty. Sixty. Eighty. A hundred."</p>
+            <p>Haydn's voice came into her head. Had to stand there and count it.</p>
+            <p>"A hundred and twenty. Forty. Sixty. Eighty."</p>
+            <p>She typed it in. Kitty asked, in its plain grey font, what it was for.</p>
+            <p><em>A contribution,</em> she typed. <em>To the pot.</em></p>
+            <p><em>Thank you,</em> Kitty wrote. <em>Would you like a receipt?</em></p>
+            <p>She thought about it.</p>
+            <p><em>Yes,</em> she typed. <em>Put his name on it.</em></p>
+            <p>The little printer under the counter, the one they used for passbook members, woke up and buzzed and pushed out a slip of paper. It said <em>Taf Fechan Credit Union</em>, and the date, and <em>£180.00</em>, and <em>In memory of Gareth Pritchard</em>, and underneath, because Owain had put it at the bottom of every receipt in April and nobody had thought to take it off, in small type:</p>
+            <p><em>This goes round.</em></p>
+            <figure class="scene tnfig f20" aria-hidden="true"><div class="room june"></div><div class="counter top"></div><div class="twenty n0"></div><div class="twenty n1"></div><div class="twenty n2"></div><div class="twenty n3"></div><div class="twenty n4"></div><div class="twenty n5"></div><div class="twenty n6"></div><div class="twenty n7"></div><div class="twenty n8"></div><div class="letter settled"></div><div class="receipt"></div><div class="tt c rc">In memory of Gareth Pritchard</div><div class="tt c rg">This goes round.</div><div class="dresser"></div><div class="drawer"></div><div class="ledger 1991"></div><div class="kettle"></div><div class="sunglow"></div><div class="p carys members"><i class="hd"></i></div><div class="atm a1"></div><div class="atm a2"></div><div class="atm a3"></div><div class="hatch"></div><div class="fg"></div><div class="stroke t1"></div><div class="stroke t2"></div><div class="stroke t3"></div><div class="label">This goes round.</div></figure>
+            <p>She folded it in four, the way Elsie folded her five-pound notes, and put it in the second drawer of the Welsh dresser, with the first ledger from 1991, in the church hall, in her handwriting, when she was twenty-five.</p>
+            <p>Then she went to put the kettle on, because it was Saturday, and it was June, and somebody would be up the stairs in a minute with an envelope. Somebody always was.</p>
+          </div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>
